@@ -1,0 +1,15 @@
+# Páginas anteriores → secciones o apps nuevas
+/contacto.html                /#contacto           301
+/detalle-minimalista.html     /#estilos            301
+/detalle-natural.html         /#estilos            301
+/detalle-elegante.html        /#estilos            301
+/detalle-vintage.html         /#estilos            301
+/index.html                   /                    301
+/ejemplos/restaurante.html    /apps/restaurante/   301
+/ejemplos/mexicana.html       /apps/restaurante/   301
+/ejemplos/constructor.html    /#demos              302
+/ejemplos/ropa.html           /#demos              302
+/ejemplos/zapatos.html        /#demos              302
+/ejemplos/barberia.html       /#demos              302
+/ejemplos/consultorio.html    /#demos              302
+/ejemplos/*                   /#demos              302
