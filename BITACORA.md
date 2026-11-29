@@ -24,4 +24,11 @@
 - La página `sitio-barberia` ahora enlaza “Reservar” a la app y pasa los servicios elegidos (`#reservar/corte+barba`). `/ejemplos/barberia.html` redirige a la app. Servicio “Apps móviles” del sitio con botón “Ver ejemplo” y tarjeta en demos.
 - Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio (reserva con validación, cambio de hora, cobro +1 sello, cita de mostrador, bloqueo, semana, clientes, alta de servicio, sincronía entre pestañas, preselección, service worker) sin errores de consola.
 - Lighthouse (celular · PC): barberia 99/100/100/100 · 100/100/100/100; sitio 100 · 100; sitio-barberia 100 · 100.
-- Siguiente: `punto-de-venta` (Abarrotes Lupita, app de escritorio).
+
+## 2026-11-29 · Punto de venta Abarrotes Lupita (`punto-de-venta`)
+- Nueva app de escritorio: ventana con barra de título, barra lateral con atajos F1–F12 y barra de estado (cajero, turno, reloj, en línea / sin internet). PWA instalable (`display_override` con controles de ventana) y service worker para abrir sin internet. En celular se adapta con menú desplazable arriba y total fijo abajo.
+- Venta: escáner/buscador (código + Enter, `3*código`, nombre con flechas), granel por kilos o por importe, botones rápidos, + / −, apartar y retomar ventas, cobro en efectivo (billetes rápidos y cambio), tarjeta, transferencia o fiado con límite, ticket 58 mm imprimible y reimpresión; alta inmediata de códigos desconocidos.
+- Inventario con margen, valor, filtros por surtir/agotados, ajustes y CSV; compras con pedido sugerido por proveedor (WhatsApp) y registro de llegada; caja con entradas/salidas, conteo por denominación, diferencia y corte imprimible; reportes de hoy/7/30 días con cancelación de tickets; fiado con abonos y recordatorio; ajustes con respaldo/restauración JSON. README con empaquetado en Electron.
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio (escaneo, búsqueda, granel, cobro con cambio y descuento de existencia, alta desde venta, apartar/retomar, fiado, inventario, compra sugerida, salida de caja, corte, cancelación de ticket, abono, ajustes, sincronía entre pestañas y arranque sin internet) sin errores de consola. Se corrigió una carrera del foco con F2 que perdía el `*` del lector.
+- Lighthouse (celular · PC): punto-de-venta 98/100/100/100 · 100/100/100/100; sitio 100 · 100.
+- Siguiente: `tienda` (Nova Boutique).

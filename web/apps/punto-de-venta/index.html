@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abarrotes Lupita · Punto de venta | Demo DigiPyme</title>
+  <meta name="description" content="Demo de programa de escritorio de DigiPyme: punto de venta para tienda de abarrotes con código de barras, cobro con cambio, ticket, inventario, compras, fiado, corte de caja y reportes. Funciona sin internet.">
+  <meta name="theme-color" content="#12352c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.png" type="image/png">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar" aria-hidden="true">
+      <span class="titlebar__ico"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span class="titlebar__t"><span class="js-name">Abarrotes Lupita</span> — Punto de venta</span>
+      <span class="titlebar__btns"><i></i><i></i><i class="x"></i></span>
+    </div>
+
+    <nav class="side" aria-label="Módulos">
+      <a href="#venta"><kbd>F1</kbd><span>Venta</span></a>
+      <a href="#inventario"><kbd>F3</kbd><span>Inventario</span><b class="side__n js-low" hidden></b></a>
+      <a href="#compras"><kbd>F4</kbd><span>Compras</span></a>
+      <a href="#corte"><kbd>F5</kbd><span>Caja y corte</span></a>
+      <a href="#reportes"><kbd>F6</kbd><span>Reportes</span></a>
+      <a href="#fiado"><kbd>F7</kbd><span>Fiado</span></a>
+      <a href="#ajustes"><kbd>F8</kbd><span>Ajustes</span></a>
+      <button type="button" class="side__help js-help"><kbd>?</kbd><span>Atajos</span></button>
+    </nav>
+
+    <main class="pane js-pane">
+      <!-- ============ VENTA ============ -->
+      <section data-view="venta" class="venta" aria-labelledby="v-title">
+        <div class="venta__left">
+          <h1 id="v-title" class="sr">Venta</h1>
+          <div class="scan">
+            <label class="scan__box"><span class="sr">Código de barras o nombre del producto</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/></svg>
+              <input class="js-scan" type="search" autocomplete="off" placeholder="Escanea o escribe (ej. coca, 3*7501055300075)" aria-describedby="scan-hint" role="combobox" aria-expanded="false" aria-controls="scan-res" aria-autocomplete="list">
+              <kbd>F2</kbd>
+            </label>
+            <ul class="scan__res js-res" id="scan-res" role="listbox" aria-label="Productos encontrados" hidden></ul>
+            <p id="scan-hint" class="sr">Escribe un código de barras y presiona Enter, o escribe parte del nombre y elige con las flechas.</p>
+          </div>
+          <div class="quick js-quick" role="toolbar" aria-label="Productos rápidos"></div>
+          <div class="lines">
+            <table class="tbl lines__t">
+              <thead><tr><th>Producto</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th><th><span class="sr">Quitar</span></th></tr></thead>
+              <tbody class="js-lines"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="venta__right" aria-label="Total de la venta">
+          <div class="total">
+            <span class="total__l">Total</span>
+            <output class="total__v num js-total">$0.00</output>
+            <span class="total__n js-count">0 artículos</span>
+          </div>
+          <button type="button" class="b b--pri b--block big js-pay" disabled><kbd>F9</kbd> Cobrar</button>
+          <div class="two-b">
+            <button type="button" class="b js-clear" disabled><kbd>F10</kbd> Cancelar</button>
+            <button type="button" class="b js-hold" disabled>Apartar</button>
+          </div>
+          <div class="held js-held"></div>
+          <div class="today">
+            <h2>Hoy</h2>
+            <dl class="js-today"></dl>
+            <button type="button" class="b b--sm b--block js-last" disabled><kbd>F12</kbd> Reimprimir último ticket</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============ INVENTARIO ============ -->
+      <section data-view="inventario" aria-labelledby="i-title" hidden>
+        <div class="page-head"><div><h1 id="i-title">Inventario</h1><p class="js-inv-sub"></p></div>
+          <div class="row"><button type="button" class="b js-inv-csv">Exportar CSV</button><button type="button" class="b b--pri js-inv-new">+ Producto</button></div></div>
+        <div class="toolbar">
+          <label class="search"><span class="sr">Buscar producto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in js-iq" type="search" placeholder="Nombre o código"></label>
+          <label><span class="sr">Categoría</span><select class="in js-icat"></select></label>
+          <div class="chips js-ifil" role="toolbar" aria-label="Filtro de existencias"></div>
+        </div>
+        <div class="table-wrap"><table class="tbl tbl--stack"><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="r">Costo</th><th class="r">Precio</th><th class="r">Margen</th><th class="r">Existencia</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-inv"></tbody></table></div>
+      </section>
+
+      <!-- ============ COMPRAS ============ -->
+      <section data-view="compras" aria-labelledby="co-title" hidden>
+        <div class="page-head"><div><h1 id="co-title">Compras a proveedor</h1><p>Registra lo que llega y la existencia sube sola. Arma el pedido con lo que falta.</p></div>
+          <button type="button" class="b b--pri js-buy-new">+ Registrar compra</button></div>
+        <div class="grid grid--2">
+          <div class="card"><div class="card__title"><h2>Pedido sugerido</h2></div><div class="js-sug"></div></div>
+          <div class="card"><div class="card__title"><h2>Últimas compras</h2></div><div class="js-buys"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ CORTE ============ -->
+      <section data-view="corte" aria-labelledby="ct-title" hidden>
+        <div class="page-head"><div><h1 id="ct-title">Caja y corte</h1><p class="js-turno-sub"></p></div>
+          <div class="row"><button type="button" class="b js-cash-in">+ Entrada</button><button type="button" class="b js-cash-out">− Salida</button></div></div>
+        <div class="grid grid--2">
+          <div class="card js-corte"></div>
+          <div class="card"><div class="card__title"><h2>Movimientos del turno</h2></div><div class="js-movs"></div>
+            <div class="card__title" style="margin-top:18px"><h2>Cortes anteriores</h2></div><div class="js-cortes"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ REPORTES ============ -->
+      <section data-view="reportes" aria-labelledby="re-title" hidden>
+        <div class="page-head"><div><h1 id="re-title">Reportes</h1><p>Ventas, utilidad y lo que más se mueve.</p></div>
+          <div class="seg js-per" role="tablist" aria-label="Periodo">
+            <button type="button" role="tab" data-p="1" aria-selected="true">Hoy</button><button type="button" role="tab" data-p="7" aria-selected="false">7 días</button><button type="button" role="tab" data-p="30" aria-selected="false">30 días</button>
+          </div></div>
+        <div class="grid grid--4 js-rkpi"></div>
+        <div class="grid grid--2" style="margin-top:14px">
+          <div class="card"><div class="card__title"><h2 class="js-rchart-t">Ventas por hora</h2></div><div class="cols js-rchart"></div></div>
+          <div class="card"><div class="card__title"><h2>Lo más vendido</h2></div><div class="bars js-rtop"></div></div>
+          <div class="card"><div class="card__title"><h2>Por categoría</h2></div><div class="bars js-rcat"></div></div>
+          <div class="card"><div class="card__title"><h2>Formas de pago</h2></div><div class="bars js-rpay"></div></div>
+        </div>
+        <div class="card" style="margin-top:14px"><div class="card__title"><h2>Tickets</h2><button type="button" class="b b--sm js-rcsv">Exportar CSV</button></div>
+          <div class="table-wrap"><table class="tbl tbl--stack"><thead><tr><th>Folio</th><th>Fecha</th><th>Artículos</th><th>Pago</th><th class="r">Total</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-rtickets"></tbody></table></div>
+          <button type="button" class="b b--sm js-rmore" style="margin-top:10px" hidden>Ver más</button></div>
+      </section>
+
+      <!-- ============ FIADO ============ -->
+      <section data-view="fiado" aria-labelledby="f-title" hidden>
+        <div class="page-head"><div><h1 id="f-title">Fiado</h1><p class="js-fsub"></p></div><button type="button" class="b b--pri js-fnew">+ Cliente</button></div>
+        <div class="grid grid--3 js-flist"></div>
+      </section>
+
+      <!-- ============ AJUSTES ============ -->
+      <section data-view="ajustes" aria-labelledby="aj-title" hidden>
+        <div class="page-head"><div><h1 id="aj-title">Ajustes</h1><p>Datos del ticket y de la caja.</p></div></div>
+        <div class="grid grid--2">
+          <form class="card js-ajform"></form>
+          <div class="card stack">
+            <h2>Instalar en la computadora</h2>
+            <p>Este programa se instala como app de escritorio desde el navegador y abre aunque no haya internet. También se puede entregar como instalador de Windows (.exe).</p>
+            <button type="button" class="b b--pri js-install" hidden>Instalar programa</button>
+            <p class="small muted js-inst-txt">En Chrome o Edge: menú ⋮ → “Instalar Abarrotes Lupita”.</p>
+            <h2>Respaldo</h2>
+            <p>Guarda toda la información en un archivo y recupérala en otra computadora.</p>
+            <div class="row"><button type="button" class="b js-backup">Descargar respaldo</button><label class="b"><input type="file" accept="application/json" class="sr js-restore">Cargar respaldo</label></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="status" aria-label="Estado">
+      <span>Cajero: <b class="js-cajero">Lupita</b></span>
+      <span class="js-st-turno"></span>
+      <span class="status__net js-net">● En línea</span>
+      <span class="js-clock num"></span>
+    </footer>
+  </div>
+  <div class="print-area js-print" aria-hidden="true"></div>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 | Rediseño y mantenimiento (`srv-rediseno`) | `rediseno` · Antes y después | hecho |
 | Redes sociales y videos (`srv-redes`) | sección de videos del sitio (`#negocios`) | hecho |
 | Apps móviles (`srv-movil`) | `barberia` · Blade & Co App | hecho |
-| Apps de escritorio (`srv-escritorio`) | `punto-de-venta` | pendiente |
+| Apps de escritorio (`srv-escritorio`) | `punto-de-venta` · Abarrotes Lupita | hecho |
 | Tiendas en línea (`srv-tienda`) | `tienda` | pendiente |
 | Apps web (`srv-webapp`) | `cotizador` | pendiente |
 | Sistemas y bases de datos (`srv-sistema`) | `taller` | pendiente |
@@ -32,7 +32,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 - [x] `menus` · **Diseñador de menús**: 4 estilos, edición de secciones y platillos, QR, tamaño carta, imprimir/PDF, compartir
 - [x] `rediseno` · **Antes y después**: comparador arrastrable en computadora y celular, tabla de mejoras
 - [x] `barberia` · **Blade & Co App** (app móvil, instalable como PWA con manifest y service worker): reserva de cita (servicio → barbero → día y hora libres), mis citas, tarjeta de puntos; panel del barbero con agenda del día/semana, clientes, servicios y bloqueo de horarios. Que el sitio `sitio-barberia` enlace su botón “Reservar” a esta app. Se presenta dentro de un marco de celular en PC.
-- [ ] `punto-de-venta` · **Abarrotes Lupita** (app de escritorio): interfaz de escritorio (ventana, barra lateral, atajos de teclado F1–F12), venta rápida con buscador y código de barras, cobro con cambio, ticket imprimible, inventario con alertas, compras a proveedor, corte de caja, reportes; instalable como PWA de escritorio y funciona sin internet. README con cómo empaquetarla con Electron.
+- [x] `punto-de-venta` · **Abarrotes Lupita** (app de escritorio): interfaz de escritorio (ventana, barra lateral, atajos de teclado F1–F12), venta rápida con buscador y código de barras, cobro con cambio, ticket imprimible, inventario con alertas, compras a proveedor, corte de caja, reportes; instalable como PWA de escritorio y funciona sin internet. README con cómo empaquetarla con Electron.
 - [ ] `tienda` · **Nova Boutique**: catálogo con filtros (categoría, talla, color, precio), ficha con galería y tallas, carrito, pedido por WhatsApp; panel de inventario por talla, pedidos y estados
 - [ ] `cotizador` · **Cotizador de servicios** (app web): arma cotizaciones con conceptos e IVA, folio, PDF imprimible, envío por WhatsApp, historial y estado (enviada/aceptada/rechazada), catálogo de conceptos
 - [ ] `taller` · **Taller Hernández** (sistema con base de datos): clientes, equipos/vehículos, órdenes de servicio con estados, refacciones usadas (inventario), seguimiento público por folio, fotos (imagen local), aviso por WhatsApp, reportes del mes; README con el esquema de tablas para Supabase
