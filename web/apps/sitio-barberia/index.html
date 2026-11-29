@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blade &amp; Co · Barbería en Tulancingo | Demo de página web DigiPyme</title>
+  <meta name="description" content="Ejemplo de página web de negocio hecha por DigiPyme: barbería con servicios y precios, cotizador de visita, equipo, galería, horario en vivo, ubicación y reservas por WhatsApp.">
+  <meta name="theme-color" content="#16130f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316130f'/%3E%3Cpath d='M9 22l14-12M9 10l14 12' stroke='%23c99a52' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="#inicio" class="logo" aria-label="Blade and Co, inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 28l16-16M12 12l16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Blade <i>&amp;</i> Co</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Secciones">
+        <a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#galeria">Galería</a><a href="#horario">Horario</a><a href="#ubicacion">Ubicación</a>
+      </nav>
+      <a class="bt bt--brass nav__cta js-wa" data-msg="Hola, quiero reservar una cita en Blade & Co." href="#servicios">Reservar</a>
+      <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="status js-status"><span class="dot"></span><span class="js-status-txt">Revisando horario…</span></p>
+          <h1>Cortes clásicos,<br><em>estilo de hoy.</em></h1>
+          <p class="lead">Barbería en el centro de Tulancingo. Corte, barba y afeitado a navaja con toalla caliente, sin prisas y con buena plática.</p>
+          <div class="hero__cta">
+            <a class="bt bt--brass" href="#servicios">Arma tu visita</a>
+            <a class="bt bt--line js-wa" data-msg="Hola, quiero reservar una cita en Blade & Co." href="#ubicacion">Reservar por WhatsApp</a>
+          </div>
+          <ul class="hero__facts">
+            <li><b>12</b> años en el barrio</li>
+            <li><b>3</b> barberos</li>
+            <li><b>45</b> min por servicio</li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="pole"><div class="pole__glass"><div class="pole__stripes"></div></div></div>
+          <div class="chair">
+            <svg viewBox="0 0 240 260"><rect x="40" y="20" width="160" height="110" rx="26" fill="#3a2a1d"/><rect x="54" y="32" width="132" height="86" rx="18" fill="#5a3f2a"/><rect x="24" y="130" width="192" height="44" rx="16" fill="#3a2a1d"/><rect x="10" y="118" width="40" height="18" rx="8" fill="#c99a52"/><rect x="190" y="118" width="40" height="18" rx="8" fill="#c99a52"/><rect x="108" y="174" width="24" height="52" fill="#8d8d8d"/><ellipse cx="120" cy="236" rx="74" ry="14" fill="#8d8d8d"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="servicios">
+      <div class="wrap">
+        <header class="sec__head"><p class="kicker">Servicios</p><h2>Elige y arma tu visita</h2><p>Marca lo que quieres y te decimos el total y el tiempo. Lo mandas por WhatsApp y te apartamos tu lugar.</p></header>
+        <div class="svc-layout">
+          <ul class="svc-list js-services"></ul>
+          <aside class="ticket" aria-live="polite">
+            <h3>Tu visita</h3>
+            <div class="js-sel"><p class="muted">Aún no eliges servicios.</p></div>
+            <label class="field"><span>Barbero</span><select class="in js-barber"><option value="">Cualquiera disponible</option></select></label>
+            <label class="field"><span>¿Qué día te acomoda?</span><select class="in js-day"></select></label>
+            <div class="ticket__total"><span>Total</span><b class="js-total num">$0</b></div>
+            <p class="muted small js-dur">Duración aproximada: 0 min</p>
+            <button class="bt bt--brass bt--block js-send" type="button" disabled>Apartar por WhatsApp</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--dark" id="equipo">
+      <div class="wrap">
+        <header class="sec__head"><p class="kicker">Equipo</p><h2>Manos que saben</h2></header>
+        <div class="team js-team"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="galeria">
+      <div class="wrap">
+        <header class="sec__head"><p class="kicker">Galería</p><h2>Trabajos recientes</h2><p>Toca una foto para verla en grande.</p></header>
+        <div class="gallery js-gallery"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--paper" id="horario">
+      <div class="wrap two">
+        <div>
+          <p class="kicker">Horario</p><h2>Cuándo encontrarnos</h2>
+          <table class="hours"><caption class="sr">Horario de la semana</caption><tbody class="js-hours"></tbody></table>
+        </div>
+        <div id="ubicacion">
+          <p class="kicker">Ubicación</p><h2>Centro de Tulancingo</h2>
+          <div class="map" role="img" aria-label="Mapa ilustrativo de la ubicación">
+            <svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#e8dcc4"/><path d="M0 90h400M0 190h400M120 0v260M290 0v260" stroke="#fffaf0" stroke-width="18"/><path d="M0 40l400 60" stroke="#fffaf0" stroke-width="10"/><rect x="140" y="110" width="130" height="60" rx="6" fill="#cdbb98"/><circle cx="330" cy="60" r="22" fill="#b9c99a"/><text x="205" y="146" text-anchor="middle" font-size="13" fill="#5a4630" font-family="Georgia,serif">Jardín</text><g transform="translate(290 190)"><circle r="20" fill="#16130f"/><path d="M-7 7l14-14M-7-7l14 14" stroke="#c99a52" stroke-width="3" stroke-linecap="round"/></g></svg>
+          </div>
+          <p><b>Calle Hidalgo 214, Centro, Tulancingo, Hgo.</b><br><span class="muted">A media cuadra del jardín principal. Hay estacionamiento en la calle.</span></p>
+          <div class="row"><a class="bt bt--dark" href="https://www.google.com/maps/search/?api=1&query=Centro+Tulancingo+Hidalgo" target="_blank" rel="noopener">Cómo llegar</a><a class="bt bt--line-dark js-wa" data-msg="Hola, ¿tienen lugar hoy?" href="#horario">¿Hay lugar hoy?</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="preguntas">
+      <div class="wrap narrow">
+        <header class="sec__head"><p class="kicker">Preguntas</p><h2>Antes de venir</h2></header>
+        <div class="faq">
+          <details><summary>¿Necesito cita?</summary><p>No es obligatoria, pero con cita no esperas. Puedes apartar por WhatsApp desde esta página.</p></details>
+          <details><summary>¿Aceptan tarjeta?</summary><p>Sí: efectivo, tarjeta y transferencia.</p></details>
+          <details><summary>¿Atienden niños?</summary><p>Claro. El corte infantil es para menores de 12 años.</p></details>
+          <details><summary>¿Venden productos?</summary><p>Tenemos ceras, aceites y bálsamos para barba de marcas mexicanas.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p><b>Blade &amp; Co</b> · Barbería · Tulancingo, Hidalgo</p>
+      <p class="small">Página de ejemplo hecha por DigiPyme. Negocio ficticio.</p>
+    </div>
+  </footer>
+
+  <a class="wa-fab js-wa" data-msg="Hola, quiero reservar una cita en Blade & Co." href="#servicios" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

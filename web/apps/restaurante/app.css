@@ -24,7 +24,7 @@
 .hero-menu .badge--ok { background: #e8f8ee; color: #14532d; }
 .hero-menu .badge--bad { background: #fee2e2; color: #7f1d1d; }
 
-.menu-tools { position: sticky; top: var(--top-h); z-index: 10; background: var(--bg); padding: 10px 0 4px; display: grid; gap: 10px; }
+.menu-tools { position: sticky; top: calc(var(--top-h) + var(--demo-h)); z-index: 10; background: var(--bg); padding: 10px 0 4px; display: grid; gap: 10px; }
 .menu-cat { margin: 22px 0 10px; font-size: 1.35rem; scroll-margin-top: 160px; }
 .dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 .dish { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }

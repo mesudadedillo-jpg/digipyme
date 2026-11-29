@@ -22,7 +22,7 @@
 
   <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -95,12 +95,15 @@
               <a href="#srv-web" class="chip">Página web</a>
               <a href="#srv-landing" class="chip">Landing page</a>
               <a href="#srv-tienda" class="chip">Tienda en línea</a>
-              <a href="#srv-apps" class="chip">App o agenda</a>
+              <a href="#srv-movil" class="chip">App móvil</a>
+              <a href="#srv-escritorio" class="chip">App de escritorio</a>
+              <a href="#srv-webapp" class="chip">App web</a>
               <a href="#srv-sistema" class="chip">Sistema / inventario</a>
               <a href="#srv-qr" class="chip">Menú QR</a>
-              <a href="#srv-diseno" class="chip">Logo y diseño</a>
+              <a href="#srv-menus" class="chip">Diseño de menú</a>
+              <a href="#srv-rediseno" class="chip">Rediseño</a>
+              <a href="#srv-marca" class="chip">Logo y marca</a>
               <a href="#srv-redes" class="chip">Redes y videos</a>
-              <a href="#srv-soporte" class="chip">Arreglar mi página</a>
             </div>
           </nav>
         </div>
@@ -134,65 +137,86 @@
           <article class="card svc reveal" id="srv-web">
             <span class="svc__badge">Más popular</span><div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
             <h3>Páginas web de negocio</h3>
-            <p>Tu negocio visible en Google: información, ubicación, horarios, galería y un botón para que te escriban. Para restaurantes, tiendas, despachos y consultorios.</p>
+            <p>Tu negocio visible en Google: servicios, precios, galería, horario, ubicación y botón de WhatsApp.</p>
             <p class="tags"><span>Negocios locales</span><span>Profesionistas</span><span>SEO</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa una página web para mi negocio." href="#contacto">Quiero una <span aria-hidden="true">→</span></a>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una página web para mi negocio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/sitio-barberia/">Ver ejemplo</a></div>
           </article>
           <article class="card svc reveal" id="srv-landing">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M5 15c-1 1-1.5 3.5-1.5 5.5 2 0 4.5-.5 5.5-1.5M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5z"/><circle cx="15" cy="9" r="1.5"/></svg></div>
             <h3>Landing pages</h3>
-            <p>Una sola página enfocada en vender algo: un lanzamiento, un servicio o una campaña. Rápida y lista para anuncios.</p>
-            <p class="tags"><span>Campañas</span><span>Lanzamientos</span><span>Anuncios</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa una landing page." href="#contacto">Quiero una <span aria-hidden="true">→</span></a>
+            <p>Una página enfocada en una sola oferta o campaña, con registro de interesados y panel para darles seguimiento.</p>
+            <p class="tags"><span>Promociones</span><span>Lanzamientos</span><span>Anuncios</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una landing page." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/landing-gym/">Ver ejemplo</a></div>
           </article>
           <article class="card svc reveal" id="srv-tienda">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div>
             <h3>Tiendas en línea</h3>
-            <p>Catálogo con fotos, precios, filtros y carrito. Tus clientes compran aunque tu local esté cerrado y el pedido te llega por WhatsApp.</p>
+            <p>Catálogo con fotos, tallas y precios, carrito y pedidos por WhatsApp. Vendes aunque tu local esté cerrado.</p>
             <p class="tags"><span>Ropa y calzado</span><span>Productos</span><span>Catálogos</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa una tienda en línea." href="#contacto">Quiero una <span aria-hidden="true">→</span></a>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una tienda en línea." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a></div>
           </article>
-          <article class="card svc reveal" id="srv-apps">
+          <article class="card svc reveal" id="srv-movil">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-            <h3>Apps web y móviles</h3>
-            <p>Agendas de citas, cotizadores, formularios, membresías y portales para tus clientes. Funcionan en celular y en compu.</p>
-            <p class="tags"><span>Citas</span><span>Cotizadores</span><span>Portales</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa una app para mi negocio." href="#contacto">Quiero una <span aria-hidden="true">→</span></a>
+            <h3>Apps móviles</h3>
+            <p>Apps para el celular de tus clientes: citas, membresías, puntos o pedidos. Se instalan desde el navegador.</p>
+            <p class="tags"><span>Android</span><span>iPhone</span><span>Citas</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una app móvil para mi negocio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card svc reveal" id="srv-escritorio">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 8h5M6 11h8"/></svg></div>
+            <h3>Apps de escritorio</h3>
+            <p>Programas para la compu del mostrador: punto de venta, inventario y caja. Funcionan incluso sin internet.</p>
+            <p class="tags"><span>Windows</span><span>Punto de venta</span><span>Sin internet</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa un programa de escritorio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card svc reveal" id="srv-webapp">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+            <h3>Apps web</h3>
+            <p>Herramientas que se usan desde el navegador: cotizadores, agendas, seguimiento de clientes y portales.</p>
+            <p class="tags"><span>Cotizadores</span><span>Agendas</span><span>Portales</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una app web." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a></div>
           </article>
           <article class="card svc reveal" id="srv-sistema">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
             <h3>Sistemas y bases de datos</h3>
-            <p>Deja la libreta y el Excel: inventario, clientes, pedidos y reportes en orden. En la nube o en tu compu de mostrador.</p>
-            <p class="tags"><span>Inventario</span><span>Punto de venta</span><span>Reportes</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa un sistema para controlar mi negocio." href="#contacto">Quiero uno <span aria-hidden="true">→</span></a>
+            <p>Deja la libreta y el Excel: clientes, órdenes, inventario y reportes en orden, en la nube o en tu compu.</p>
+            <p class="tags"><span>Inventario</span><span>Órdenes</span><span>Reportes</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa un sistema para controlar mi negocio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a></div>
           </article>
           <article class="card svc reveal" id="srv-qr">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></div>
             <h3>Menús QR y pedidos</h3>
-            <p>Tus clientes escanean, ven tu menú y piden desde la mesa. Cambias precios cuando quieras, sin reimprimir.</p>
+            <p>Tus clientes escanean, ven tu menú y piden desde la mesa. El pedido llega a cocina al instante.</p>
             <p class="tags"><span>Restaurantes</span><span>Cafeterías</span><span>Fondas</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa un menú QR." href="#contacto">Quiero uno <span aria-hidden="true">→</span></a>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa un menú QR con pedidos." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/restaurante/">Ver ejemplo</a></div>
           </article>
-          <article class="card svc reveal" id="srv-diseno">
+          <article class="card svc reveal" id="srv-menus">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></div>
+            <h3>Diseño de menús</h3>
+            <p>Menús impresos y digitales con tu estilo: elegantes, de pizarra, frescos o mexicanos. Listos para imprimir.</p>
+            <p class="tags"><span>Impresos</span><span>Digitales</span><span>Con QR</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa el diseño de mi menú." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/menus/">Ver ejemplo</a></div>
+          </article>
+          <article class="card svc reveal" id="srv-rediseno">
+            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7h5v10H4zM15 7h5v10h-5z"/></svg></div>
+            <h3>Rediseño y mantenimiento</h3>
+            <p>¿Tu página ya se ve vieja o lenta? La rediseño para que cargue rápido, se vea bien en celular y venda más.</p>
+            <p class="tags"><span>Rediseño</span><span>Velocidad</span><span>Cambios</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, quiero rediseñar o mejorar mi página." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/rediseno/">Ver ejemplo</a></div>
+          </article>
+          <article class="card svc reveal" id="srv-marca">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.2-1.6-.4-1 .3-2.4 1.6-2.4H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></div>
-            <h3>Diseño UI/UX y de marca</h3>
-            <p>Interfaces atractivas y fáciles de usar, además de logo, colores, menús impresos y tarjetas para tu marca.</p>
-            <p class="tags"><span>Interfaces</span><span>Logo</span><span>Menús</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa diseño (interfaz, logo o menú)." href="#contacto">Quiero diseño <span aria-hidden="true">→</span></a>
+            <h3>Logo, marca y UI/UX</h3>
+            <p>Logo, colores, tarjetas e interfaces bonitas y fáciles de usar para que tu marca se vea profesional.</p>
+            <p class="tags"><span>Logo</span><span>Colores</span><span>Interfaces</span></p>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa diseño de logo o marca." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a></div>
           </article>
           <article class="card svc reveal" id="srv-redes">
             <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
             <h3>Redes sociales y videos</h3>
             <p>Perfil listo, publicaciones y videos cortos para Reels, TikTok y estados de WhatsApp.</p>
             <p class="tags"><span>Facebook</span><span>Instagram</span><span>TikTok</span></p>
-            <a class="svc__link" data-wa="Hola, me interesa ayuda con redes sociales o videos." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="card svc reveal" id="srv-soporte">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
-            <h3>Mantenimiento y soporte</h3>
-            <p>¿Ya tienes página y necesita mejoras? La actualizo, la hago más rápida y la arreglo. Sin contratos largos.</p>
-            <p class="tags"><span>Mejoras</span><span>Velocidad</span><span>Cambios</span></p>
-            <a class="svc__link" data-wa="Hola, quiero mejorar o actualizar mi página." href="#contacto">Quiero ayuda <span aria-hidden="true">→</span></a>
+            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa ayuda con redes sociales o videos." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="#negocios">Ver ejemplo</a></div>
           </article>
         </div>
       </div>
@@ -204,32 +228,84 @@
         <header class="section__head reveal">
           <p class="eyebrow">Demos interactivos</p>
           <h2>Mira lo que puedo hacer</h2>
-          <p>No son imágenes: son apps que funcionan. Pruébalas en vivo desde tu celular.</p>
+          <p>No son imágenes: son ejemplos que funcionan. Pruébalos en vivo desde tu celular.</p>
         </header>
+        <div class="demo-filter js-demo-filter" role="toolbar" aria-label="Filtrar ejemplos por servicio"></div>
         <div class="grid demos">
           <!-- DEMOS:INICIO (cada demo nueva se agrega aquí, ver CLAUDE.md) -->
-          <article class="card demo reveal">
-            <a class="demo__shot" href="apps/restaurante/" aria-label="Probar demo: El Fogón">
-              <img src="apps/restaurante/preview.webp" alt="Menú digital de El Fogón en un celular" width="480" height="300" loading="lazy" decoding="async">
+          <article class="card demo reveal" data-tipo="web">
+            <a class="demo__shot" href="apps/sitio-barberia/" aria-label="Ver ejemplo: Blade &amp; Co · Página de negocio">
+              <img src="apps/sitio-barberia/preview.webp" alt="Página web de la barbería Blade and Co" width="640" height="400" loading="lazy" decoding="async">
             </a>
-            <p class="demo__giro">Restaurantes y fondas</p>
-            <h3>El Fogón · Menú QR y pedidos</h3>
-            <ul class="demo__list">
-              <li>Menú con QR por mesa y carrito</li>
-              <li>Pantalla de cocina en tiempo real</li>
-              <li>Ventas del día, productos y códigos QR</li>
-            </ul>
+            <p class="demo__giro"><span class="demo__type">Página web</span> · Barberías</p>
+            <h3>Blade &amp; Co · Página de negocio</h3>
+            <ul class="demo__list"><li>Horario con “abierto ahora” en vivo</li><li>Arma tu visita y aparta por WhatsApp</li><li>Galería, equipo, mapa y preguntas</li></ul>
             <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/restaurante/">Probar demo</a>
-              <a class="svc__link" data-wa="Hola, vi la demo de El Fogón y quiero algo así para mi negocio." href="#contacto">Quiero una así <span aria-hidden="true">→</span></a>
+              <a class="btn btn--primary btn--sm" href="apps/sitio-barberia/">Ver ejemplo</a>
+              <a class="svc__link" data-wa="Hola, vi el ejemplo de página web (Blade & Co) y quiero una así." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card demo reveal" data-tipo="landing">
+            <a class="demo__shot" href="apps/landing-gym/" aria-label="Ver ejemplo: Gym Titán · Promoción de diciembre">
+              <img src="apps/landing-gym/preview.webp" alt="Landing de la promoción de Gym Titán" width="640" height="400" loading="lazy" decoding="async">
+            </a>
+            <p class="demo__giro"><span class="demo__type">Landing page</span> · Gimnasios</p>
+            <h3>Gym Titán · Promoción de diciembre</h3>
+            <ul class="demo__list"><li>Cuenta regresiva y planes con descuento</li><li>Registro de interesados</li><li>Panel de prospectos con estados y CSV</li></ul>
+            <div class="demo__actions">
+              <a class="btn btn--primary btn--sm" href="apps/landing-gym/">Ver ejemplo</a>
+              <a class="svc__link" data-wa="Hola, vi el ejemplo de landing (Gym Titán) y quiero una así." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card demo reveal" data-tipo="qr">
+            <a class="demo__shot" href="apps/restaurante/" aria-label="Ver ejemplo: El Fogón · Menú QR y pedidos">
+              <img src="apps/restaurante/preview.webp" alt="Menú digital de El Fogón" width="640" height="400" loading="lazy" decoding="async">
+            </a>
+            <p class="demo__giro"><span class="demo__type">Menú QR</span> · Restaurantes</p>
+            <h3>El Fogón · Menú QR y pedidos</h3>
+            <ul class="demo__list"><li>QR por mesa, carrito y pedido a cocina</li><li>Pantalla de cocina en tiempo real</li><li>Ventas del día, productos y QR imprimibles</li></ul>
+            <div class="demo__actions">
+              <a class="btn btn--primary btn--sm" href="apps/restaurante/">Ver ejemplo</a>
+              <a class="svc__link" data-wa="Hola, vi la demo de El Fogón y quiero algo así para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card demo reveal" data-tipo="menus">
+            <a class="demo__shot" href="apps/menus/" aria-label="Ver ejemplo: Diseñador de menús">
+              <img src="apps/menus/preview.webp" alt="Diseñador de menús con estilo negro y dorado" width="640" height="400" loading="lazy" decoding="async">
+            </a>
+            <p class="demo__giro"><span class="demo__type">Diseño de menú</span> · Restaurantes y cafeterías</p>
+            <h3>Diseñador de menús</h3>
+            <ul class="demo__list"><li>Cuatro estilos: noche, pizarra, fresco y mexicano</li><li>Edita platillos y precios en vivo</li><li>Imprime, guarda en PDF o comparte</li></ul>
+            <div class="demo__actions">
+              <a class="btn btn--primary btn--sm" href="apps/menus/">Ver ejemplo</a>
+              <a class="svc__link" data-wa="Hola, vi el ejemplo de diseño de menús y quiero el mío." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card demo reveal" data-tipo="rediseno">
+            <a class="demo__shot" href="apps/rediseno/" aria-label="Ver ejemplo: Antes y después de un rediseño">
+              <img src="apps/rediseno/preview.webp" alt="Comparación antes y después de una página" width="640" height="400" loading="lazy" decoding="async">
+            </a>
+            <p class="demo__giro"><span class="demo__type">Rediseño</span> · Cualquier negocio</p>
+            <h3>Antes y después de un rediseño</h3>
+            <ul class="demo__list"><li>Compara arrastrando la barra</li><li>Vista en computadora y celular</li><li>Qué mejoró: velocidad, Google y WhatsApp</li></ul>
+            <div class="demo__actions">
+              <a class="btn btn--primary btn--sm" href="apps/rediseno/">Ver ejemplo</a>
+              <a class="svc__link" data-wa="Hola, quiero que revisen mi página para rediseñarla." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card demo reveal" data-tipo="redes">
+            <a class="demo__shot" href="#negocios" aria-label="Ver ejemplo: Videos para redes sociales">
+              <img src="assets/video/comercios.webp" alt="Video promocional vertical para redes" width="432" height="768" loading="lazy" decoding="async">
+            </a>
+            <p class="demo__giro"><span class="demo__type">Videos</span> · Todos los giros</p>
+            <h3>Videos para redes sociales</h3>
+            <ul class="demo__list"><li>Videos verticales para Reels, TikTok y estados</li><li>Uno por tipo de negocio</li><li>Con efectos de sonido y tu marca</li></ul>
+            <div class="demo__actions">
+              <a class="btn btn--primary btn--sm" href="#negocios">Ver ejemplo</a>
+              <a class="svc__link" data-wa="Hola, me interesan videos para las redes de mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <!-- DEMOS:FIN -->
-          <article class="card demo demo--cta reveal">
-            <h3>¿Tu negocio necesita otra cosa?</h3>
-            <p>Cuéntame tu idea y te preparo una demo a tu medida antes de empezar.</p>
-            <a class="btn btn--wa btn--sm" data-wa="Hola, quiero una demo para mi negocio." href="#contacto">Pedir mi demo</a>
-          </article>
         </div>
       </div>
     </section>
@@ -405,6 +481,6 @@
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
   </a>
 
-  <script src="js/app.js?v=2" defer></script>
+  <script src="js/app.js?v=3" defer></script>
 </body>
 </html>

@@ -8,28 +8,48 @@ La tarea programada toma **lo primero sin marcar**, de arriba hacia abajo. Al te
 - [x] Videos promocionales en `material videos/` y scripts en `herramientas/videos/`
 - [x] Herramientas de prueba en `herramientas/pruebas/`
 
-## Fase 1 · Apps demo funcionales
-Cada una: vista del cliente + panel del negocio, datos de ejemplo, Lighthouse ≥ 95, tarjeta en la sección Demos del sitio.
+## Fase 1 · Un ejemplo funcional por cada servicio (prioridad)
+El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Primero se completan los que faltan, en este orden:
+
+| Servicio (tarjeta en el sitio) | Ejemplo | Estado |
+|---|---|---|
+| Páginas web de negocio (`srv-web`) | `sitio-barberia` · Blade & Co | hecho |
+| Landing pages (`srv-landing`) | `landing-gym` · Gym Titán | hecho |
+| Menús QR y pedidos (`srv-qr`) | `restaurante` · El Fogón | hecho |
+| Diseño de menús (`srv-menus`) | `menus` · Diseñador de menús | hecho |
+| Rediseño y mantenimiento (`srv-rediseno`) | `rediseno` · Antes y después | hecho |
+| Redes sociales y videos (`srv-redes`) | sección de videos del sitio (`#negocios`) | hecho |
+| Apps móviles (`srv-movil`) | `barberia` | pendiente |
+| Apps de escritorio (`srv-escritorio`) | `punto-de-venta` | pendiente |
+| Tiendas en línea (`srv-tienda`) | `tienda` | pendiente |
+| Apps web (`srv-webapp`) | `cotizador` | pendiente |
+| Sistemas y bases de datos (`srv-sistema`) | `taller` | pendiente |
+| Logo, marca y UI/UX (`srv-marca`) | `constructor` | pendiente |
 
 - [x] `restaurante` · **El Fogón**: menú QR por mesa, carrito, pedidos a cocina en tiempo real, pantalla de cocina, ventas del día, productos, QR imprimibles
-- [ ] `barberia` · **Blade & Co**: reserva de cita (servicio → barbero → día y hora libres), confirmación por WhatsApp, agenda del día/semana por barbero, clientes frecuentes, servicios y precios, bloqueo de horarios
-- [ ] `constructor` · **Constructor Visual**: el cliente arma su página eligiendo colores, tipografía, logo (texto o imagen local), secciones y estilo de botones; vista previa en vivo celular/PC; plantillas por giro; envía el resumen por WhatsApp y descarga el HTML
+- [x] `sitio-barberia` · **Blade & Co** (página web): abierto/cerrado en vivo, arma tu visita → WhatsApp, equipo, galería con vista ampliada, horario, mapa, preguntas
+- [x] `landing-gym` · **Gym Titán** (landing): cuenta regresiva, planes con periodo, registro validado, panel de prospectos con estados y CSV
+- [x] `menus` · **Diseñador de menús**: 4 estilos, edición de secciones y platillos, QR, tamaño carta, imprimir/PDF, compartir
+- [x] `rediseno` · **Antes y después**: comparador arrastrable en computadora y celular, tabla de mejoras
+- [ ] `barberia` · **Blade & Co App** (app móvil, instalable como PWA con manifest y service worker): reserva de cita (servicio → barbero → día y hora libres), mis citas, tarjeta de puntos; panel del barbero con agenda del día/semana, clientes, servicios y bloqueo de horarios. Que el sitio `sitio-barberia` enlace su botón “Reservar” a esta app. Se presenta dentro de un marco de celular en PC.
+- [ ] `punto-de-venta` · **Abarrotes Lupita** (app de escritorio): interfaz de escritorio (ventana, barra lateral, atajos de teclado F1–F12), venta rápida con buscador y código de barras, cobro con cambio, ticket imprimible, inventario con alertas, compras a proveedor, corte de caja, reportes; instalable como PWA de escritorio y funciona sin internet. README con cómo empaquetarla con Electron.
 - [ ] `tienda` · **Nova Boutique**: catálogo con filtros (categoría, talla, color, precio), ficha con galería y tallas, carrito, pedido por WhatsApp; panel de inventario por talla, pedidos y estados
-- [ ] `punto-de-venta` · **Abarrotes Lupita**: venta rápida con buscador y código de barras (teclado), cobro con cambio, ticket imprimible, inventario con alertas de mínimo, compras a proveedor, corte de caja, reportes
-- [ ] `consultorio` · **Consultorio Dr. García**: agenda de citas por especialidad, ficha del paciente con historial de consultas, receta imprimible, recordatorios por WhatsApp, horarios
-- [ ] `gimnasio` · **Gym Titán**: socios, membresías y vencimientos, entrada con código/QR, pagos, rutinas asignadas, vista del socio con su avance
-- [ ] `taller` · **Taller Hernández**: órdenes de servicio, estados, seguimiento público por folio, fotos del trabajo (imagen local), aviso por WhatsApp, historial por cliente y equipo
-- [ ] `cursos` · **Academia Digital**: cursos y lecciones, avance del alumno, exámenes con calificación, certificado imprimible, panel del maestro
-- [ ] `inmobiliaria` · **Altavista**: propiedades con filtros, ficha con galería y mapa (SVG), favoritos, agendar visita, panel de propiedades y prospectos
-- [ ] `invitaciones` · **Sofía & Daniel**: invitación con cuenta regresiva, confirmación con acompañantes, enlace personalizado por invitado, panel de invitados y mesas
-- [ ] `reparto` · **Agua Clara**: pedidos de garrafones, clientes frecuentes, ruta del repartidor, estados de entrega, cobranza del día
-- [ ] `cotizador` · **Cotizador de servicios**: arma cotizaciones con conceptos e IVA, folio, PDF imprimible, envío por WhatsApp, historial y estado (enviada/aceptada)
-- [ ] `hotel` · **Cabañas El Bosque**: calendario de disponibilidad, reservas, anticipo, check-in/check-out
+- [ ] `cotizador` · **Cotizador de servicios** (app web): arma cotizaciones con conceptos e IVA, folio, PDF imprimible, envío por WhatsApp, historial y estado (enviada/aceptada/rechazada), catálogo de conceptos
+- [ ] `taller` · **Taller Hernández** (sistema con base de datos): clientes, equipos/vehículos, órdenes de servicio con estados, refacciones usadas (inventario), seguimiento público por folio, fotos (imagen local), aviso por WhatsApp, reportes del mes; README con el esquema de tablas para Supabase
+- [ ] `constructor` · **Constructor Visual** (marca y UI/UX): el cliente elige colores, tipografía, logo (texto o imagen local), secciones y estilo de botones; vista previa en vivo celular/PC; plantillas por giro; envía el resumen por WhatsApp y descarga el HTML
+- [ ] `consultorio` · **Consultorio Dr. García**: agenda por especialidad, ficha del paciente con historial, receta imprimible, recordatorios
+- [ ] `gimnasio` · **Gym Titán App**: socios, membresías y vencimientos, entrada con código/QR, pagos, rutinas, vista del socio
+- [ ] `cursos` · **Academia Digital**: cursos y lecciones, avance, exámenes, certificado imprimible, panel del maestro
+- [ ] `inmobiliaria` · **Altavista**: propiedades con filtros, ficha con galería y mapa (SVG), favoritos, agendar visita, panel de prospectos
+- [ ] `invitaciones` · **Sofía & Daniel**: invitación con cuenta regresiva, confirmación con acompañantes, enlace por invitado, panel de invitados y mesas
+- [ ] `reparto` · **Agua Clara**: pedidos de garrafones, clientes frecuentes, ruta del repartidor, estados, cobranza
+- [ ] `hotel` · **Cabañas El Bosque**: calendario de disponibilidad, reservas, anticipo, check-in/out
 - [ ] `veterinaria` · **Patitas Vet**: mascotas y dueños, vacunas con próximas fechas, consultas, recordatorios
 - [ ] `lavanderia` · **Lava Express**: notas por kilo o prenda, estados, cobro, ticket
-- [ ] `escuela` · **Control escolar**: grupos, asistencia, calificaciones y boletas imprimibles
-- [ ] `crm` · **Seguimiento de clientes**: prospectos en tablero por etapas (arrastrar), notas, recordatorios
+- [ ] `escuela` · **Control escolar**: grupos, asistencia, calificaciones y boletas
+- [ ] `crm` · **Seguimiento de clientes**: tablero por etapas (arrastrar), notas, recordatorios
 - [ ] `encuestas` · **Encuesta QR**: encuesta de satisfacción por QR y panel de resultados
+- [ ] Segundo ejemplo por servicio donde convenga (otra página web de otro giro, otra landing, otro estilo de menú), para que cada servicio tenga variedad
 
 ## Fase 2 · Refinamiento (cuando la Fase 1 esté completa)
 - [ ] Revisar cada app a 360 px y con teclado; corregir lo que se vea apretado o confuso

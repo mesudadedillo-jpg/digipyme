@@ -111,6 +111,24 @@
     });
   });
 
+  // ---------- Filtro de ejemplos por servicio ----------
+  var demoBox = document.querySelector('.js-demo-filter');
+  if (demoBox) {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.demo[data-tipo]'));
+    var types = [];
+    cards.forEach(function (c) { var t = c.dataset.tipo, l = c.querySelector('.demo__type'); if (!types.some(function (x) { return x[0] === t; })) types.push([t, l ? l.textContent : t]); });
+    [['*', 'Todos']].concat(types).forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.t = t[0]; b.textContent = t[1]; b.setAttribute('aria-pressed', String(i === 0));
+      demoBox.appendChild(b);
+    });
+    demoBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-t]'); if (!b) return;
+      demoBox.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      cards.forEach(function (c) { c.hidden = b.dataset.t !== '*' && c.dataset.tipo !== b.dataset.t; if (!c.hidden) c.classList.add('is-in'); });
+    });
+  }
+
   // ---------- Aparecer al hacer scroll ----------
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

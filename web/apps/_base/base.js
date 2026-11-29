@@ -180,10 +180,10 @@
   DP.demoBar = function (opts) {
     var bar = document.createElement('div');
     bar.className = 'demo-bar no-print';
-    bar.innerHTML = '<span>Demo funcional hecha por <b>DigiPyme</b></span>' +
-      '<button type="button">Reiniciar datos</button>' +
-      '<a href="' + DP.esc(opts.back || '../../') + '">Ver más demos</a>';
-    bar.querySelector('button').addEventListener('click', function () {
+    bar.innerHTML = '<span><span class="demo-bar__long">' + DP.esc(opts.label || 'Demo funcional') + ' hecha por </span><b>DigiPyme</b></span>' +
+      (opts.store ? '<button type="button">Reiniciar datos</button>' : '') +
+      '<a href="' + DP.esc(opts.back || '../../#demos') + '">Ver más demos</a>';
+    if (opts.store) bar.querySelector('button').addEventListener('click', function () {
       DP.confirm('Se borrarán los cambios que hiciste y volverán los datos de ejemplo.', 'Reiniciar').then(function (ok) {
         if (ok) { opts.store.reset(); DP.toast('Datos de ejemplo restaurados', 'ok'); if (opts.onReset) opts.onReset(); }
       });
