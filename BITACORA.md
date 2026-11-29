@@ -32,3 +32,13 @@
 - Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio (escaneo, búsqueda, granel, cobro con cambio y descuento de existencia, alta desde venta, apartar/retomar, fiado, inventario, compra sugerida, salida de caja, corte, cancelación de ticket, abono, ajustes, sincronía entre pestañas y arranque sin internet) sin errores de consola. Se corrigió una carrera del foco con F2 que perdía el `*` del lector.
 - Lighthouse (celular · PC): punto-de-venta 98/100/100/100 · 100/100/100/100; sitio 100 · 100.
 - Siguiente: `tienda` (Nova Boutique).
+
+## 2026-11-29 · Tienda en línea Nova Boutique (`tienda`)
+- Nueva app **Nova Boutique** (ropa para mujer, identidad ciruela/crema con títulos con serifa y marcos en arco). Las prendas se dibujan en SVG (11 siluetas, 4 estampados) y cambian de color al elegir otro; vistas de frente, espalda y detalle.
+- Clienta: catálogo con búsqueda, filtros por categoría, talla (con existencia real), color, precio, ofertas y favoritos; hoja de filtros en celular y chips de filtros activos; orden por destacados, novedades, más vendidos y precio. Ficha con galería, tallas agotadas deshabilitadas, “quedan 2”, guía de tallas, apartar o “avísame” por WhatsApp, compartir y relacionados. Bolsa con cupones, recoger/envío local con envío gratis y barra de avance/paquetería, validación y pedido con folio que descuenta existencias y arma el WhatsApp. Mis compras con línea de tiempo, cancelar (regresa existencias) y volver a pedir.
+- Panel: resumen (hoy/7/30 días, por atender, por surtir, ventas por día, lo más vendido, entregas), pedidos con estados, mensajes de WhatsApp por estado, nota imprimible y CSV; inventario con matriz color × talla, alta/edición con vista previa, ocultar, borrar y CSV; ajustes con envíos, cupones y respaldo JSON.
+- Base: los avisos (`DP.toast`) muestran como máximo 3 a la vez.
+- Sitio: tarjeta en demos (filtro “Tienda en línea”) y botón “Ver ejemplo” en el servicio. `/ejemplos/ropa.html` y `/ejemplos/zapatos.html` redirigen a la tienda.
+- Pruebas: recorrido.py sin errores ni desbordes (también 360 y 768 px en todas las vistas); recorrido Playwright propio (filtros, búsqueda, orden, favoritos, ficha con color/talla/cantidad y tope de existencia, cupón, validación, pedido con descuento de existencias, sincronía con el panel en otra pestaña, cancelación, avance de estados, nota, alta/edición/ocultar/borrar producto, cupón nuevo y ajustes) sin errores de consola. Se corrigió que el formulario de ajustes se reescribiera si llegaba un cambio mientras se editaba.
+- Lighthouse (celular · PC): tienda 98/100/100/100 · 100/100/100/100 (también ficha, panel y mis compras con 100 de accesibilidad); sitio 100 · 100.
+- Siguiente: `cotizador` (Cotizador de servicios, app web).

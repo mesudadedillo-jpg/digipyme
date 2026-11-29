@@ -87,6 +87,7 @@
     t.className = 'toast' + (type ? ' toast--' + type : '');
     t.textContent = msg;
     box.appendChild(t);
+    while (box.children.length > 3) box.removeChild(box.firstChild);
     setTimeout(function () { t.remove(); }, 2800);
   };
 

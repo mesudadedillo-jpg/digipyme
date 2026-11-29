@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nova Boutique · Tienda en línea | Demo DigiPyme</title>
+  <meta name="description" content="Demo funcional de DigiPyme: tienda en línea de ropa con filtros por talla y color, ficha con galería, bolsa de compras, pedido por WhatsApp y panel de pedidos e inventario.">
+  <meta name="theme-color" content="#6d1f45">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%236d1f45'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='19' fill='%23f6e7dc'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="has-tabs">
+  <header class="app-top">
+    <a class="app-brand" href="#tienda" aria-label="Nova Boutique, inicio">
+      <span class="app-brand__logo" aria-hidden="true">N</span>
+      <span class="brand-word js-name">Nova Boutique</span>
+    </a>
+    <nav class="app-tabs" aria-label="Secciones de la demo">
+      <a href="#tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg>Tienda</a>
+      <a href="#bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8z"/><path d="M9 10V6a3 3 0 016 0v4"/></svg>Mi bolsa<span class="tab-count js-bag-n" hidden></span></a>
+      <a href="#compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/></svg>Mis compras</a>
+      <a href="#panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Panel<span class="tab-count js-pcount" hidden></span></a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ================= TIENDA ================= -->
+    <section data-view="tienda" aria-labelledby="t-title">
+      <div class="hero">
+        <div class="hero__txt">
+          <p class="hero__kicker">Colección otoño–invierno</p>
+          <h1 id="t-title">Ropa que te hace sentir tú</h1>
+          <p class="hero__sub">Prendas elegidas a mano en <span class="js-name">Nova Boutique</span>, Tulancingo. Aparta por WhatsApp, recoge en tienda o te la llevamos.</p>
+          <div class="row hero__cta"><button type="button" class="b b--pri js-tocat">Ver catálogo</button><button type="button" class="b b--light js-ofertas">Ver ofertas</button></div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 320 300"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7dfe0"/><stop offset="1" stop-color="#e9c6c3"/></linearGradient></defs>
+            <path d="M30 300V130a80 80 0 01160 0v170z" fill="url(#hg)"/><path d="M150 300V110a75 75 0 01150 0v190z" fill="#f2e3d5"/>
+            <path d="M82 104L100 96Q110 110 120 96L138 104L172 140L156 154L140 138L141 236Q110 244 79 236L80 138L64 154L48 140Z" fill="#7a1f3a"/><path d="M100 96L110 124L120 96Z" fill="#4f1426"/>
+            <path d="M208 92L218 88Q226 98 234 88L244 92L249 132Q245 150 243 160L282 262Q226 274 170 262L209 160Q207 150 203 132Z" fill="#3d5d8f"/><circle cx="214" cy="200" r="4" fill="#9db4d8"/><circle cx="240" cy="222" r="4" fill="#9db4d8"/><circle cx="226" cy="244" r="3" fill="#f4c6d0"/><circle cx="252" cy="250" r="3" fill="#9db4d8"/><circle cx="200" cy="240" r="3" fill="#f4c6d0"/>
+            <circle cx="44" cy="70" r="5" fill="#c9a27a"/><circle cx="292" cy="40" r="3" fill="#c9a27a"/></svg>
+        </div>
+      </div>
+      <p class="strip"><span class="js-strip-free">Envío gratis en Tulancingo</span><span>Aparta por WhatsApp</span><span>Cambios de talla en 7 días</span></p>
+
+      <div class="shop" id="catalogo">
+        <aside class="filters js-filters" aria-label="Filtros"></aside>
+        <div class="shop__main">
+          <h2 class="sr">Catálogo</h2>
+          <div class="toolbar">
+            <label class="search"><span class="sr">Buscar prendas</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input class="in js-q" type="search" placeholder="Buscar: vestido, suéter, negro…" autocomplete="off"></label>
+            <button type="button" class="b js-fbtn fbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros<span class="tab-count js-fbtn-n" hidden></span></button>
+            <label class="sortl"><span class="sr">Ordenar por</span><select class="in js-sort"></select></label>
+          </div>
+          <div class="active js-active" aria-live="polite"></div>
+          <p class="muted small js-count" aria-live="polite"></p>
+          <div class="pgrid js-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FICHA ================= -->
+    <section data-view="producto" aria-label="Detalle de la prenda" hidden>
+      <div class="js-detail"></div>
+    </section>
+
+    <!-- ================= BOLSA ================= -->
+    <section data-view="bolsa" aria-labelledby="b-title" hidden>
+      <div class="page-head"><div><h1 id="b-title">Mi bolsa <span class="muted js-cart-n-title"></span></h1><p>Revisa tus prendas, elige cómo recibirlas y envía tu pedido.</p></div></div>
+      <div class="js-cart-empty empty" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8z"/><path d="M9 10V6a3 3 0 016 0v4"/></svg>
+        <p>Tu bolsa está vacía.</p><a class="b b--pri" href="#tienda">Ir a la tienda</a>
+      </div>
+      <div class="cart js-cart-wrap" hidden>
+        <div class="cart__lines card js-lines"></div>
+        <form class="cart__side js-checkout" novalidate>
+          <div class="card">
+            <h2>Resumen</h2>
+            <div class="js-sum"></div>
+            <div class="cup"><label class="sr" for="cup">Cupón de descuento</label><input id="cup" class="in js-cup" placeholder="¿Tienes cupón? Ej. NOVA10" autocomplete="off" autocapitalize="characters"><button type="button" class="b js-cup-apply">Aplicar</button></div>
+            <p class="small ok js-cup-state" aria-live="polite"></p>
+          </div>
+          <div class="card">
+            <h2>Entrega</h2>
+            <fieldset class="ship"><legend class="sr">Forma de entrega</legend>
+              <label><input type="radio" name="entrega" value="recoger" checked><span><b>Recoger en tienda</b><small class="js-ship-rec"></small></span></label>
+              <label><input type="radio" name="entrega" value="local"><span><b>Envío en Tulancingo</b><small class="js-ship-local"></small></span></label>
+              <label><input type="radio" name="entrega" value="paqueteria"><span><b>Paquetería nacional</b><small class="js-ship-paq"></small></span></label>
+            </fieldset>
+            <label class="field"><span>Tu nombre</span><input class="in" name="nombre" autocomplete="name" required maxlength="60"></label>
+            <label class="field"><span>WhatsApp (10 dígitos)</span><input class="in" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="775 123 4567"></label>
+            <div class="js-addr" hidden>
+              <label class="field"><span>Calle y número</span><input class="in" name="direccion" autocomplete="street-address" maxlength="120"></label>
+              <label class="field"><span>Colonia</span><select class="in js-colonia" name="colonia"></select></label>
+            </div>
+            <label class="field"><span>Forma de pago</span><select class="in" name="pago"><option value="transferencia">Transferencia</option><option value="efectivo">Efectivo al recibir</option><option value="tarjeta">Tarjeta en tienda</option></select></label>
+            <label class="field"><span>Nota (opcional)</span><textarea class="in" name="nota" maxlength="200" placeholder="Ej. Es para regalo, ¿me la envuelven?"></textarea></label>
+            <button class="b b--pri b--block b--lg" type="submit">Hacer pedido</button>
+            <p class="small muted center">Después podrás enviarlo por WhatsApp para confirmarlo.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= MIS COMPRAS ================= -->
+    <section data-view="compras" aria-labelledby="c-title" hidden>
+      <div class="page-head"><div><h1 id="c-title">Mis compras</h1><p>Sigue tus pedidos y tus prendas favoritas.</p></div></div>
+      <div class="mine js-mine"></div>
+      <h2 class="sec-title">Mis favoritos <span class="muted js-favn"></span></h2>
+      <div class="pgrid pgrid--4 js-favs"></div>
+    </section>
+
+    <!-- ================= PANEL ================= -->
+    <section data-view="panel" aria-labelledby="p-title" hidden>
+      <div class="page-head">
+        <div><h1 id="p-title">Panel de la tienda</h1><p>Pedidos, inventario por talla y color, y ajustes. Ábrelo en otra pestaña junto a la tienda y haz un pedido para verlo llegar.</p></div>
+        <div class="seg js-pseg" role="tablist" aria-label="Secciones del panel">
+          <button role="tab" type="button" data-tab="resumen" aria-selected="true">Resumen</button>
+          <button role="tab" type="button" data-tab="pedidos" aria-selected="false">Pedidos</button>
+          <button role="tab" type="button" data-tab="inventario" aria-selected="false">Inventario</button>
+          <button role="tab" type="button" data-tab="ajustes" aria-selected="false">Ajustes</button>
+        </div>
+      </div>
+
+      <div data-ptab="resumen" class="stack">
+        <div class="seg js-period" role="tablist" aria-label="Periodo">
+          <button role="tab" type="button" data-p="1" aria-selected="false">Hoy</button>
+          <button role="tab" type="button" data-p="7" aria-selected="true">7 días</button>
+          <button role="tab" type="button" data-p="30" aria-selected="false">30 días</button>
+        </div>
+        <div class="grid grid--4 js-kpis"></div>
+        <div class="grid grid--2">
+          <div class="card"><div class="card__title"><h2>Ventas por día</h2></div><div class="cols js-days"></div></div>
+          <div class="card"><div class="card__title"><h2>Lo más vendido</h2></div><div class="bars js-top"></div></div>
+          <div class="card"><div class="card__title"><h2>Cómo reciben sus pedidos</h2></div><div class="bars js-chan"></div></div>
+          <div class="card"><div class="card__title"><h2>Por surtir</h2><span class="small muted">1 pieza o menos</span></div><div class="js-lowlist"></div></div>
+        </div>
+      </div>
+
+      <div data-ptab="pedidos" hidden>
+        <div class="row row--between ptools">
+          <label class="search grow"><span class="sr">Buscar pedido</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in js-oq" type="search" placeholder="Folio, nombre, teléfono o colonia"></label>
+          <button type="button" class="b js-ocsv">Exportar CSV</button>
+        </div>
+        <div class="chips js-ofilter" role="toolbar" aria-label="Filtrar por estado"></div>
+        <div class="table-wrap"><table class="tbl tbl--stack otable"><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Entrega</th><th class="r">Piezas</th><th>Estado</th><th class="r">Total</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-olist"></tbody></table></div>
+      </div>
+
+      <div data-ptab="inventario" hidden>
+        <div class="row ptools">
+          <label class="search grow"><span class="sr">Buscar producto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in js-iq" type="search" placeholder="Buscar producto"></label>
+          <label><span class="sr">Categoría</span><select class="in js-icat"></select></label>
+          <button type="button" class="chip js-ilow" aria-pressed="false">Por surtir</button>
+          <button type="button" class="b js-icsv">CSV</button>
+          <button type="button" class="b b--pri js-inew">+ Nuevo producto</button>
+        </div>
+        <p class="small muted js-isum"></p>
+        <div class="table-wrap"><table class="tbl tbl--stack itable"><thead><tr><th>Producto</th><th class="r">Precio</th><th>Existencia por talla</th><th class="r">Total</th><th>En tienda</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-ilist"></tbody></table></div>
+      </div>
+
+      <div data-ptab="ajustes" hidden>
+        <div class="grid grid--2">
+          <form class="card js-settings" novalidate>
+            <h2>Datos de la tienda</h2>
+            <label class="field"><span>Nombre</span><input class="in" name="nombre" required maxlength="40"></label>
+            <label class="field"><span>WhatsApp para pedidos</span><input class="in" name="whatsapp" type="tel" inputmode="numeric"></label>
+            <label class="field"><span>Dirección</span><input class="in" name="direccion"></label>
+            <label class="field"><span>Horario</span><input class="in" name="horario"></label>
+            <div class="grid grid--3 g2">
+              <label class="field"><span>Envío local</span><input class="in" name="envioLocal" type="number" min="0" inputmode="numeric"></label>
+              <label class="field"><span>Paquetería</span><input class="in" name="envioPaq" type="number" min="0" inputmode="numeric"></label>
+              <label class="field"><span>Envío gratis desde</span><input class="in" name="gratisDesde" type="number" min="0" inputmode="numeric"></label>
+            </div>
+            <label class="row field"><span class="switch"><input type="checkbox" name="mostrarAgotados"><span></span></span><span>Mostrar prendas agotadas en la tienda</span></label>
+            <button class="b b--pri" type="submit">Guardar cambios</button>
+          </form>
+          <div class="stack">
+            <div class="card">
+              <h2>Cupones de descuento</h2>
+              <ul class="cupones js-cupones"></ul>
+              <div class="row cupnew">
+                <label class="grow"><span class="sr">Código del cupón</span><input class="in js-ncode" placeholder="Código, ej. BUENFIN" maxlength="16" autocapitalize="characters"></label>
+                <label><span class="sr">Porcentaje de descuento</span><input class="in js-npct" type="number" min="1" max="80" placeholder="%" inputmode="numeric"></label>
+                <button type="button" class="b js-cupadd">Agregar</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Respaldo</h2>
+              <p class="muted small">Descarga todos tus productos y pedidos en un archivo, o restaura uno anterior.</p>
+              <div class="row"><button type="button" class="b js-backup">Descargar respaldo</button><button type="button" class="b js-restore">Restaurar</button><input type="file" class="js-restore-file" accept="application/json,.json" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="print-area js-print" aria-hidden="true"></div>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
