@@ -16,3 +16,12 @@
 - Base: la barra de demo ahora es fija con espacio reservado (CLS 0 en todas las apps); opción `label` y sin botón de reinicio en páginas sin datos.
 - Lighthouse (celular · PC), todas 100/100/100/100 en ambas: sitio, restaurante, sitio-barberia, landing-gym, menus, rediseno.
 - Siguiente: ejemplos faltantes en este orden: app móvil (barberia), escritorio (punto-de-venta), tienda, app web (cotizador), sistema (taller), marca (constructor).
+
+## 2026-11-29 · App móvil Blade & Co (`barberia`)
+- Nueva app **Blade & Co App** (PWA instalable con manifest, íconos y service worker; abre sin internet). En PC se muestra dentro de un marco de celular con QR para abrirla en el teléfono.
+- Cliente: reserva en 4 pasos con horarios libres reales (por barbero o “el que esté libre”, anticipación mínima, días de descanso y bloqueos), confirmación con folio, .ics y WhatsApp; mis citas (cambiar hora, cancelar, repetir); tarjeta de sellos con premio y QR de cliente.
+- Barbero: agenda por día y semana, huecos libres, cita de mostrador, bloqueos, cobro con forma de pago y canje de premio (suma/resta sellos), no vino, recordatorio por WhatsApp; clientes con filtros, ficha, historial y CSV; negocio con resumen 7/30 días, servicios, equipo, horario y ajustes.
+- La página `sitio-barberia` ahora enlaza “Reservar” a la app y pasa los servicios elegidos (`#reservar/corte+barba`). `/ejemplos/barberia.html` redirige a la app. Servicio “Apps móviles” del sitio con botón “Ver ejemplo” y tarjeta en demos.
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio (reserva con validación, cambio de hora, cobro +1 sello, cita de mostrador, bloqueo, semana, clientes, alta de servicio, sincronía entre pestañas, preselección, service worker) sin errores de consola.
+- Lighthouse (celular · PC): barberia 99/100/100/100 · 100/100/100/100; sitio 100 · 100; sitio-barberia 100 · 100.
+- Siguiente: `punto-de-venta` (Abarrotes Lupita, app de escritorio).

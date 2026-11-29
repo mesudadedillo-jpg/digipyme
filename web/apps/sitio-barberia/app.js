@@ -71,6 +71,7 @@
     $('.js-total').textContent = DP.money(total);
     $('.js-dur').textContent = 'Duración aproximada: ' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min');
     $('.js-send').disabled = !sel.length;
+    $('.js-app').href = '../barberia/#reservar' + (sel.length ? '/' + sel.map(function (s) { return s.id; }).join('+') : '');
     return { sel: sel, total: total, mins: mins };
   }
   $('.js-services').addEventListener('change', calc);
