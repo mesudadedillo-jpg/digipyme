@@ -22,7 +22,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 | Apps móviles (`srv-movil`) | `barberia` · Blade & Co App | hecho |
 | Apps de escritorio (`srv-escritorio`) | `punto-de-venta` · Abarrotes Lupita | hecho |
 | Tiendas en línea (`srv-tienda`) | `tienda` · Nova Boutique | hecho |
-| Apps web (`srv-webapp`) | `cotizador` | pendiente |
+| Apps web (`srv-webapp`) | `cotizador` · Obras Ramírez | hecho |
 | Sistemas y bases de datos (`srv-sistema`) | `taller` | pendiente |
 | Logo, marca y UI/UX (`srv-marca`) | `constructor` | pendiente |
 
@@ -34,7 +34,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 - [x] `barberia` · **Blade & Co App** (app móvil, instalable como PWA con manifest y service worker): reserva de cita (servicio → barbero → día y hora libres), mis citas, tarjeta de puntos; panel del barbero con agenda del día/semana, clientes, servicios y bloqueo de horarios. Que el sitio `sitio-barberia` enlace su botón “Reservar” a esta app. Se presenta dentro de un marco de celular en PC.
 - [x] `punto-de-venta` · **Abarrotes Lupita** (app de escritorio): interfaz de escritorio (ventana, barra lateral, atajos de teclado F1–F12), venta rápida con buscador y código de barras, cobro con cambio, ticket imprimible, inventario con alertas, compras a proveedor, corte de caja, reportes; instalable como PWA de escritorio y funciona sin internet. README con cómo empaquetarla con Electron.
 - [x] `tienda` · **Nova Boutique**: catálogo con filtros (categoría, talla, color, precio), ficha con galería y tallas, carrito, pedido por WhatsApp; panel de inventario por talla, pedidos y estados
-- [ ] `cotizador` · **Cotizador de servicios** (app web): arma cotizaciones con conceptos e IVA, folio, PDF imprimible, envío por WhatsApp, historial y estado (enviada/aceptada/rechazada), catálogo de conceptos
+- [x] `cotizador` · **Cotizador de servicios** (Obras Ramírez) (app web): arma cotizaciones con conceptos e IVA, folio, PDF imprimible, envío por WhatsApp, historial y estado (enviada/aceptada/rechazada), catálogo de conceptos
 - [ ] `taller` · **Taller Hernández** (sistema con base de datos): clientes, equipos/vehículos, órdenes de servicio con estados, refacciones usadas (inventario), seguimiento público por folio, fotos (imagen local), aviso por WhatsApp, reportes del mes; README con el esquema de tablas para Supabase
 - [ ] `constructor` · **Constructor Visual** (marca y UI/UX): el cliente elige colores, tipografía, logo (texto o imagen local), secciones y estilo de botones; vista previa en vivo celular/PC; plantillas por giro; envía el resumen por WhatsApp y descarga el HTML
 - [ ] `consultorio` · **Consultorio Dr. García**: agenda por especialidad, ficha del paciente con historial, receta imprimible, recordatorios

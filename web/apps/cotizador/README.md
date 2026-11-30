@@ -1,0 +1,20 @@
+# Obras Ramírez · cotizador de servicios (app web)
+
+Cotizador para un negocio de construcción, impermeabilización y mantenimiento en Tulancingo. Sirve igual para cualquier giro que cotiza por conceptos (herrería, eventos, imprenta, instalaciones, carpintería): solo se cambia el catálogo.
+
+**Vistas**
+- `#cotizaciones` (inicio, panel del negocio): cotizado y aceptado del mes, tasa de aceptación de 90 días y anticipos por cobrar; “Para hoy” con las respuestas recientes de clientes y las enviadas sin respuesta por más de 2 días (botón de seguimiento por WhatsApp con mensaje armado); gráfica de 6 meses cotizado contra aceptado; lista con búsqueda, filtros por estado (borrador, enviada, vencida, aceptada, rechazada) con conteos, orden por fecha, monto o vencimiento, y CSV. Cada cotización abre una ficha con su historial (creada, enviada, abierta por el cliente, respuesta, anticipo) y acciones: ver/imprimir, vista del cliente, editar, duplicar, enviar, seguimiento, renovar si venció, marcar aceptada o rechazada (con motivo), anticipo recibido, regresar a enviada y borrar.
+- `#nueva`: editor en tres pasos. Cliente (buscador de clientes guardados o alta en el momento), conceptos del catálogo o libres con cantidad, unidad y precio, reordenar y quitar; descuento %, IVA activable, anticipo %, vigencia, tiempo de entrega y condiciones. Totales en vivo y **utilidad estimada** con los costos del catálogo (no sale en la cotización). Validaciones (nombre, trabajo, WhatsApp de 10 dígitos, correo, cantidades). El borrador se guarda solo y sobrevive a recargas. Guardar, guardar y ver PDF, o guardar y enviar por WhatsApp (marca la cotización como enviada).
+- `#ver/<id>`: documento tamaño carta con logo, folio, fechas, cliente, conceptos, totales, condiciones, anticipo, firmas y **QR** a la vista del cliente; sello de aceptada/rechazada/vencida. Imprimir o guardar como PDF.
+- `#cliente/<id>`: lo que el cliente abre desde WhatsApp en su celular. Total, anticipo, días de vigencia, qué incluye y condiciones; **Aceptar cotización** (nombre y casilla de conformidad, comentario de cuándo empezar), tengo una duda (WhatsApp al negocio), descargar PDF y no me interesa (motivo). Al abrirla queda registrado “la abrió hace…” en el panel; si está vencida pide una actualización.
+- `#catalogo`: conceptos por categoría con unidad, precio, costo, margen y cuántas veces se usó; alta, edición, borrado, búsqueda y CSV.
+- `#clientes`: directorio con búsqueda y orden (reciente, nombre, más contratado); ficha editable con historial de cotizaciones, nueva cotización para ese cliente, WhatsApp, borrar y CSV.
+- `#ajustes`: datos del negocio, IVA, vigencia, anticipo, prefijo del folio, tiempo de entrega, condiciones y cómo pagar el anticipo; respaldo y restauración en JSON.
+
+**Datos** (localStorage, prefijo `dp:cotizador:`): `cotizaciones`, `clientes`, `catalogo`, `folio`, `ajustes`, `editor` (borrador en curso). Todo se sincroniza entre pestañas: abre el panel en una y la vista del cliente en otra, acepta la cotización y el panel avisa al momento.
+
+**Pasar a una base real (Supabase)**
+- Tablas: `clientes` (id, nombre, telefono, email, colonia, direccion, rfc, notas), `conceptos` (id, nombre, categoria, unidad, precio, costo, descripcion), `cotizaciones` (id, folio único, cliente_id, cliente_snapshot jsonb, titulo, descuento_pct, iva, iva_pct, anticipo_pct, vigencia_dias, entrega, notas, estado, creada, enviada, vista, anticipo_pagado) y `cotizacion_lineas` (cotizacion_id, concepto_id, orden, descripcion, detalle, unidad, cantidad, precio, costo). `respuestas` (cotizacion_id, tipo, nombre, motivo, comentario, creada).
+- El folio se genera con una secuencia en la base para que dos usuarios no repitan número.
+- La vista del cliente usa un enlace con un identificador largo (uuid) y una función `rpc` que solo devuelve esa cotización y solo permite aceptarla o rechazarla; con RLS el cliente nunca lee costos ni otras cotizaciones.
+- El panel escucha `postgres_changes` en `cotizaciones` para avisar en cuanto un cliente responde. El PDF puede generarse también en una Edge Function si se quiere mandar por correo.
