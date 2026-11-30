@@ -9,3 +9,58 @@
 - Lighthouse (celular / PC):
   - Sitio: 100/100/100/100 · 100/100/100/100
   - El Fogón: 99/100/100/100 · 100/100/100/100
+
+## 2026-11-29 · Ejemplos por servicio
+- Sitio: 12 servicios (se separaron **Apps móviles**, **Apps de escritorio** y **Apps web**; se agregaron **Diseño de menús** y **Rediseño y mantenimiento**). Cada servicio con ejemplo tiene botón **Ver ejemplo**. La sección de demos tiene filtro por servicio. Se quitó la tarjeta de “demo personalizada”.
+- Nuevos ejemplos funcionales: **Blade & Co** (página web), **Gym Titán** (landing + panel de prospectos), **Diseñador de menús** (4 estilos, imprimir/PDF), **Antes y después** (rediseño, computadora/celular).
+- Base: la barra de demo ahora es fija con espacio reservado (CLS 0 en todas las apps); opción `label` y sin botón de reinicio en páginas sin datos.
+- Lighthouse (celular · PC), todas 100/100/100/100 en ambas: sitio, restaurante, sitio-barberia, landing-gym, menus, rediseno.
+- Siguiente: ejemplos faltantes en este orden: app móvil (barberia), escritorio (punto-de-venta), tienda, app web (cotizador), sistema (taller), marca (constructor).
+
+## 2026-11-29 · App móvil Blade & Co (`barberia`)
+- Nueva app **Blade & Co App** (PWA instalable con manifest, íconos y service worker; abre sin internet). En PC se muestra dentro de un marco de celular con QR para abrirla en el teléfono.
+- Cliente: reserva en 4 pasos con horarios libres reales (por barbero o “el que esté libre”, anticipación mínima, días de descanso y bloqueos), confirmación con folio, .ics y WhatsApp; mis citas (cambiar hora, cancelar, repetir); tarjeta de sellos con premio y QR de cliente.
+- Barbero: agenda por día y semana, huecos libres, cita de mostrador, bloqueos, cobro con forma de pago y canje de premio (suma/resta sellos), no vino, recordatorio por WhatsApp; clientes con filtros, ficha, historial y CSV; negocio con resumen 7/30 días, servicios, equipo, horario y ajustes.
+- La página `sitio-barberia` ahora enlaza “Reservar” a la app y pasa los servicios elegidos (`#reservar/corte+barba`). `/ejemplos/barberia.html` redirige a la app. Servicio “Apps móviles” del sitio con botón “Ver ejemplo” y tarjeta en demos.
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio (reserva con validación, cambio de hora, cobro +1 sello, cita de mostrador, bloqueo, semana, clientes, alta de servicio, sincronía entre pestañas, preselección, service worker) sin errores de consola.
+- Lighthouse (celular · PC): barberia 99/100/100/100 · 100/100/100/100; sitio 100 · 100; sitio-barberia 100 · 100.
+
+## 2026-11-29 · Punto de venta Abarrotes Lupita (`punto-de-venta`)
+- Nueva app de escritorio: ventana con barra de título, barra lateral con atajos F1–F12 y barra de estado (cajero, turno, reloj, en línea / sin internet). PWA instalable (`display_override` con controles de ventana) y service worker para abrir sin internet. En celular se adapta con menú desplazable arriba y total fijo abajo.
+- Venta: escáner/buscador (código + Enter, `3*código`, nombre con flechas), granel por kilos o por importe, botones rápidos, + / −, apartar y retomar ventas, cobro en efectivo (billetes rápidos y cambio), tarjeta, transferencia o fiado con límite, ticket 58 mm imprimible y reimpresión; alta inmediata de códigos desconocidos.
+- Inventario con margen, valor, filtros por surtir/agotados, ajustes y CSV; compras con pedido sugerido por proveedor (WhatsApp) y registro de llegada; caja con entradas/salidas, conteo por denominación, diferencia y corte imprimible; reportes de hoy/7/30 días con cancelación de tickets; fiado con abonos y recordatorio; ajustes con respaldo/restauración JSON. README con empaquetado en Electron.
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio (escaneo, búsqueda, granel, cobro con cambio y descuento de existencia, alta desde venta, apartar/retomar, fiado, inventario, compra sugerida, salida de caja, corte, cancelación de ticket, abono, ajustes, sincronía entre pestañas y arranque sin internet) sin errores de consola. Se corrigió una carrera del foco con F2 que perdía el `*` del lector.
+- Lighthouse (celular · PC): punto-de-venta 98/100/100/100 · 100/100/100/100; sitio 100 · 100.
+- Siguiente: `tienda` (Nova Boutique).
+
+## 2026-11-29 · Tienda en línea Nova Boutique (`tienda`)
+- Nueva app **Nova Boutique** (ropa para mujer, identidad ciruela/crema con títulos con serifa y marcos en arco). Las prendas se dibujan en SVG (11 siluetas, 4 estampados) y cambian de color al elegir otro; vistas de frente, espalda y detalle.
+- Clienta: catálogo con búsqueda, filtros por categoría, talla (con existencia real), color, precio, ofertas y favoritos; hoja de filtros en celular y chips de filtros activos; orden por destacados, novedades, más vendidos y precio. Ficha con galería, tallas agotadas deshabilitadas, “quedan 2”, guía de tallas, apartar o “avísame” por WhatsApp, compartir y relacionados. Bolsa con cupones, recoger/envío local con envío gratis y barra de avance/paquetería, validación y pedido con folio que descuenta existencias y arma el WhatsApp. Mis compras con línea de tiempo, cancelar (regresa existencias) y volver a pedir.
+- Panel: resumen (hoy/7/30 días, por atender, por surtir, ventas por día, lo más vendido, entregas), pedidos con estados, mensajes de WhatsApp por estado, nota imprimible y CSV; inventario con matriz color × talla, alta/edición con vista previa, ocultar, borrar y CSV; ajustes con envíos, cupones y respaldo JSON.
+- Base: los avisos (`DP.toast`) muestran como máximo 3 a la vez.
+- Sitio: tarjeta en demos (filtro “Tienda en línea”) y botón “Ver ejemplo” en el servicio. `/ejemplos/ropa.html` y `/ejemplos/zapatos.html` redirigen a la tienda.
+- Pruebas: recorrido.py sin errores ni desbordes (también 360 y 768 px en todas las vistas); recorrido Playwright propio (filtros, búsqueda, orden, favoritos, ficha con color/talla/cantidad y tope de existencia, cupón, validación, pedido con descuento de existencias, sincronía con el panel en otra pestaña, cancelación, avance de estados, nota, alta/edición/ocultar/borrar producto, cupón nuevo y ajustes) sin errores de consola. Se corrigió que el formulario de ajustes se reescribiera si llegaba un cambio mientras se editaba.
+- Lighthouse (celular · PC): tienda 98/100/100/100 · 100/100/100/100 (también ficha, panel y mis compras con 100 de accesibilidad); sitio 100 · 100.
+- Siguiente: `cotizador` (Cotizador de servicios, app web).
+
+## 2026-11-30 · Cotizador de servicios Obras Ramírez (`cotizador`)
+- Nueva app web **Obras Ramírez · Cotizador** (construcción, impermeabilización y mantenimiento; identidad grafito y naranja de obra, franja de seguridad, papel cuadriculado, títulos condensados y folio en monoespaciada).
+- Panel: cotizado/aceptado del mes, tasa de aceptación, anticipos por cobrar; “Para hoy” con respuestas recientes y seguimiento por WhatsApp a las enviadas sin respuesta; gráfica de 6 meses cotizado vs. aceptado; lista con búsqueda, filtros por estado (incluye vencidas automáticas), orden y CSV; ficha con historial (creada, enviada, abierta, respuesta, anticipo) y acciones (editar, duplicar, enviar, renovar, aceptar/rechazar con motivo, anticipo recibido, borrar).
+- Editor: cliente guardado o nuevo (se da de alta solo), conceptos del catálogo o libres, reordenar, descuento, IVA, anticipo, vigencia, condiciones, utilidad estimada privada, validaciones y borrador que sobrevive a recargas. Documento carta imprimible/PDF con QR y sello de estado.
+- Vista del cliente (`#cliente/<id>`): la abre desde WhatsApp, ve total, vigencia y conceptos, acepta con nombre y conformidad, pregunta por WhatsApp, descarga PDF o rechaza con motivo; el panel registra “la abrió hace…” y avisa en vivo cuando responde.
+- Catálogo (29 conceptos con costo y margen, CRUD, CSV), clientes (14, ficha con historial, CRUD, CSV) y ajustes (datos, IVA, vigencia, anticipo, folio, condiciones, respaldo JSON).
+- Sitio: tarjeta en demos (filtro “App web”) y botón “Ver ejemplo” en el servicio Apps web.
+- Pruebas: recorrido.py sin errores ni desbordes (también 360 y 768 px); recorrido Playwright propio en celular y PC (validaciones, cliente nuevo, catálogo, concepto libre con HTML escapado, totales con descuento e IVA, reordenar, borrador tras recarga, envío por WhatsApp, PDF con QR, aceptación desde otra pestaña con aviso en el panel, anticipo, filtros, rechazo, duplicar, borrar, CRUD de catálogo y clientes, buscador de clientes, ajustes, impresión y reinicio) sin errores de consola. Se corrigió un salto de diseño (CLS) al cargar el panel y un desborde de botones en la vista del cliente a 360 px.
+- Lighthouse (celular · PC): sitio 100 · 100; cotizador 98/100/100/100 · 100/100/100/100 (también #nueva, #ver, #catalogo y #clientes con 100 de accesibilidad; #cliente 97 · 100 en rendimiento).
+- Siguiente: `taller` (Taller Hernández, sistema con base de datos).
+
+## 2026-11-30 · Sistema Taller Hernández (`taller`)
+- Nuevo sistema **Taller Hernández** (mecánica automotriz; identidad azul marino de overol, amarillo de taller y placas tipo matrícula).
+- Órdenes: tablero con en el taller / listos / por autorizar / cobrado del mes, filtros por estado, búsqueda por placas, tarjetas con avance y atrasadas, CSV. Detalle con 6 etapas, diagnóstico, mano de obra con precios sugeridos, refacciones que descuentan y regresan inventario, fotos (reducidas a 640 px), pagos y saldo, utilidad, historial, WhatsApp por etapa, orden imprimible, cancelar/reabrir/borrar. Reglas: no hay presupuesto sin diagnóstico ni entrega con saldo sin cobrar.
+- Recepción con búsqueda por placas o alta de cliente+vehículo (valida teléfono y placas repetidas). Refacciones con mínimos, alertas, entradas y CSV. Clientes con vehículos, historial y CSV. Reportes por periodo (cobrado, entregados, ticket, días en taller, mano de obra vs refacciones, trabajos top, formas de pago).
+- Portal del cliente (`#seguimiento`): consulta con folio + últimos 4 del WhatsApp; etapas con fecha, diagnóstico, presupuesto, fotos, saldo y **autorización en línea** que avisa al taller en vivo.
+- README con esquema SQL para Supabase (tablas, Storage para fotos, `rpc` de inventario y de seguimiento con RLS).
+- Base: `.bar__fill` ahora es `display:block` (las barras de los reportes se veían vacías cuando el relleno era un `span`); se volvieron a revisar barberia, restaurante, tienda, punto-de-venta y cotizador sin problemas.
+- Pruebas: recorrido.py sin errores ni desbordes (también 360 y 768 px); recorrido Playwright propio en celular y PC (recepción con validación y WhatsApp, escape de HTML, flujo completo de 6 etapas, bloqueo sin diagnóstico, refacción descuenta inventario, foto, autorización desde el portal en otra pestaña con aviso, pago con validación, cobro y entrega, impresión, cancelación que regresa piezas, búsqueda, recibir vehículo existente, CRUD de refacciones con entradas, cliente + vehículo, reportes y reinicio) sin errores de consola. Se corrigió que guardar un campo de la orden repintara la vista y borrara lo que se empezaba a escribir en otro.
+- Lighthouse (celular · PC): taller 99/100/100/100 · 100/100/100/100 (orden, recibir, refacciones 100, clientes, reportes y portal: todas 99–100 en celular y 100 en PC, accesibilidad 100).
+- Siguiente: `constructor` (Constructor Visual, marca y UI/UX).

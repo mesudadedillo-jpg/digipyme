@@ -8,8 +8,8 @@
 /ejemplos/restaurante.html    /apps/restaurante/   301
 /ejemplos/mexicana.html       /apps/restaurante/   301
 /ejemplos/constructor.html    /#demos              302
-/ejemplos/ropa.html           /#demos              302
-/ejemplos/zapatos.html        /#demos              302
-/ejemplos/barberia.html       /#demos              302
+/ejemplos/ropa.html           /apps/tienda/        301
+/ejemplos/zapatos.html        /apps/tienda/        301
+/ejemplos/barberia.html       /apps/barberia/      301
 /ejemplos/consultorio.html    /#demos              302
 /ejemplos/*                   /#demos              302

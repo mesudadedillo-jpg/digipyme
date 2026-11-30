@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blade &amp; Co App · Citas, puntos y agenda | Demo DigiPyme</title>
+  <meta name="description" content="Demo de app móvil de DigiPyme para barberías: el cliente reserva su cita y junta sellos; el barbero ve su agenda, clientes, servicios y reportes. Se instala en el celular.">
+  <meta name="theme-color" content="#16130f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Blade &amp; Co">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="has-tabs">
+  <div class="stage">
+    <aside class="stage__info" aria-labelledby="info-title">
+      <p class="kick">App móvil · Barberías</p>
+      <h2 id="info-title">Blade &amp; Co, en el celular de tus clientes</h2>
+      <p>Tus clientes reservan solos, sin llamadas: eligen servicio, barbero y hora libre. Juntan sellos y regresan. Tú ves tu agenda del día desde el teléfono.</p>
+      <ul class="ticks">
+        <li>Reserva en 4 pasos con horarios libres reales</li>
+        <li>Mis citas: cambiar hora, cancelar y agregar al calendario</li>
+        <li>Tarjeta de sellos con recompensa</li>
+        <li>Agenda del barbero por día y semana, bloqueos y cobro</li>
+        <li>Clientes, servicios, equipo, horario y reportes</li>
+        <li>Se instala como app y abre sin internet</li>
+      </ul>
+      <div class="qr-open">
+        <div class="qr-open__code js-openqr" aria-hidden="true"></div>
+        <p><b>Ábrela en tu celular</b><br>Escanea el código con la cámara. Lo que hagas aquí y allá se guarda en cada aparato.</p>
+      </div>
+      <div class="row">
+        <button class="b b--pri js-install" type="button" hidden>Instalar app</button>
+        <a class="b" href="../sitio-barberia/">Ver la página web</a>
+      </div>
+      <p class="small muted">Tip: abre esta demo en dos pestañas, una como cliente y otra como barbero, y reserva una cita para verla llegar a la agenda.</p>
+    </aside>
+
+    <div class="phone">
+      <div class="phone__screen js-screen">
+        <header class="app-top">
+          <a class="app-brand" href="#reservar">
+            <span class="app-brand__logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 27l14-14M13 13l14 14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+            <span class="js-name">Blade &amp; Co</span>
+          </a>
+          <a class="mode js-mode" href="#agenda">Soy barbero</a>
+        </header>
+
+        <main class="app-main">
+          <!-- ============ CLIENTE: RESERVAR ============ -->
+          <section data-view="reservar" aria-labelledby="r-title">
+            <div class="js-book"></div>
+          </section>
+
+          <!-- ============ CLIENTE: MIS CITAS ============ -->
+          <section data-view="citas" aria-labelledby="c-title" hidden>
+            <div class="head"><h1 id="c-title">Mis citas</h1><p class="muted js-hello"></p></div>
+            <div class="js-mine"></div>
+          </section>
+
+          <!-- ============ CLIENTE: PUNTOS ============ -->
+          <section data-view="puntos" aria-labelledby="p-title" hidden>
+            <div class="head"><h1 id="p-title">Mi tarjeta</h1><p class="muted">Cada visita suma un sello.</p></div>
+            <div class="js-card"></div>
+          </section>
+
+          <!-- ============ BARBERO: AGENDA ============ -->
+          <section data-view="agenda" aria-labelledby="a-title" hidden>
+            <div class="head head--row">
+              <div><h1 id="a-title">Agenda</h1><p class="muted js-agenda-sub"></p></div>
+              <div class="seg js-aseg" role="tablist" aria-label="Vista de la agenda">
+                <button type="button" role="tab" data-m="dia" aria-selected="true">Día</button>
+                <button type="button" role="tab" data-m="semana" aria-selected="false">Semana</button>
+              </div>
+            </div>
+            <div class="days js-adays" role="toolbar" aria-label="Elegir día"></div>
+            <div class="chips js-abarbers" role="toolbar" aria-label="Filtrar por barbero"></div>
+            <div class="grid kpis js-akpis"></div>
+            <div class="row actions">
+              <button class="b b--pri js-walkin" type="button">+ Cita</button>
+              <button class="b js-block" type="button">Bloquear horario</button>
+            </div>
+            <div class="js-alist"></div>
+          </section>
+
+          <!-- ============ BARBERO: CLIENTES ============ -->
+          <section data-view="clientes" aria-labelledby="k-title" hidden>
+            <div class="head head--row">
+              <div><h1 id="k-title">Clientes</h1><p class="muted js-kcount"></p></div>
+              <button class="b b--pri b--sm js-knew" type="button">+ Cliente</button>
+            </div>
+            <label class="search"><span class="sr">Buscar cliente</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input class="in js-kq" type="search" placeholder="Nombre o teléfono" autocomplete="off">
+            </label>
+            <div class="chips js-kfilter" role="toolbar" aria-label="Filtrar clientes"></div>
+            <div class="js-klist"></div>
+            <button class="b b--sm js-kcsv" type="button">Exportar CSV</button>
+          </section>
+
+          <!-- ============ BARBERO: NEGOCIO ============ -->
+          <section data-view="negocio" aria-labelledby="n-title" hidden>
+            <div class="head"><h1 id="n-title">Negocio</h1><p class="muted">Ventas, servicios, equipo y horario.</p></div>
+            <div class="seg seg--full js-nseg" role="tablist" aria-label="Secciones del negocio">
+              <button type="button" role="tab" data-t="resumen" aria-selected="true">Resumen</button>
+              <button type="button" role="tab" data-t="servicios" aria-selected="false">Servicios</button>
+              <button type="button" role="tab" data-t="equipo" aria-selected="false">Equipo</button>
+              <button type="button" role="tab" data-t="horario" aria-selected="false">Horario</button>
+              <button type="button" role="tab" data-t="ajustes" aria-selected="false">Ajustes</button>
+            </div>
+            <div class="js-npanel"></div>
+          </section>
+        </main>
+
+        <nav class="app-tabs js-tabs" aria-label="Secciones de la app">
+          <a href="#reservar" data-side="cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="4" r="2"/><circle cx="18" cy="4" r="2"/></svg>Reservar</a>
+          <a href="#citas" data-side="cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mis citas<span class="tab-dot js-mine-n" hidden></span></a>
+          <a href="#puntos" data-side="cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Puntos</a>
+          <a href="#agenda" data-side="barbero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Agenda<span class="tab-dot js-today-n" hidden></span></a>
+          <a href="#clientes" data-side="barbero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5"/><circle cx="17" cy="9" r="3"/><path d="M17 14.5c2.7.3 4.4 2 5 4.5"/></svg>Clientes</a>
+          <a href="#negocio" data-side="barbero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Negocio</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseñador de menús · Demo DigiPyme</title>
+  <meta name="description" content="Ejemplo del servicio de diseño de menús de DigiPyme: elige un estilo, escribe tus platillos y precios, y descarga tu menú listo para imprimir o compartir.">
+  <meta name="theme-color" content="#1b1a17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Cpath d='M10 7h12v18H10z' fill='none' stroke='%23d4a94f' stroke-width='2'/%3E%3Cpath d='M13 12h6M13 16h6M13 20h4' stroke='%23d4a94f' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="app-top no-print">
+    <a class="app-brand" href="#" aria-label="Diseñador de menús"><span class="app-brand__logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span>Diseñador de menús</span></a>
+    <div class="seg mob-tabs" role="tablist" aria-label="Vista">
+      <button type="button" role="tab" data-pane="edit" aria-selected="true">Editar</button>
+      <button type="button" role="tab" data-pane="view" aria-selected="false">Ver menú</button>
+    </div>
+    <div class="top-actions">
+      <button class="b b--sm js-wa-share" type="button">Compartir</button>
+      <button class="b b--pri b--sm js-print" type="button">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="studio" data-pane="edit">
+    <aside class="editor no-print" aria-label="Editor del menú">
+      <section class="ed-block">
+        <h2>Estilo</h2>
+        <div class="tpls js-tpls" role="radiogroup" aria-label="Plantilla"></div>
+        <div class="row" style="margin-top:12px">
+          <label class="row small"><span class="switch"><input type="checkbox" class="js-cols"><span></span></span> Dos columnas</label>
+          <label class="row small"><span class="switch"><input type="checkbox" class="js-qr"><span></span></span> Código QR</label>
+        </div>
+      </section>
+      <section class="ed-block">
+        <h2>Tu negocio</h2>
+        <label class="field"><span>Nombre</span><input class="in" data-k="negocio"></label>
+        <label class="field"><span>Frase o eslogan</span><input class="in" data-k="eslogan"></label>
+        <label class="field"><span>Pie del menú</span><input class="in" data-k="pie" placeholder="Ej. Pregunta por nuestros platillos del día"></label>
+        <label class="field"><span>WhatsApp para pedidos</span><input class="in" data-k="whatsapp" inputmode="tel"></label>
+      </section>
+      <section class="ed-block">
+        <div class="row row--between"><h2>Platillos</h2><button class="b b--sm js-add-sec" type="button">+ Sección</button></div>
+        <div class="js-secs"></div>
+      </section>
+    </aside>
+
+    <section class="viewer" aria-label="Vista previa del menú">
+      <div class="sheet-fit js-fit"><div class="sheet js-sheet"></div></div>
+    </section>
+  </main>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

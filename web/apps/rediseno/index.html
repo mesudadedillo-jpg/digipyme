@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rediseño de páginas · Antes y después | Demo DigiPyme</title>
+  <meta name="description" content="Ejemplo del servicio de rediseño de DigiPyme: compara una página antigua contra su rediseño, en celular y en computadora.">
+  <meta name="theme-color" content="#030d22">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030d22'/%3E%3Cpath d='M16 6v20' stroke='%232ee6c5' stroke-width='3'/%3E%3Cpath d='M6 12h7v8H6zM19 12h7v8h-7z' fill='%231e7bff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="intro">
+    <div class="wrap">
+      <p class="kicker">Rediseño y mantenimiento</p>
+      <h1>Misma información, otra página.</h1>
+      <p class="lead">Así se ve la página de un negocio antes y después de un rediseño. Arrastra la barra para comparar y cambia entre computadora y celular.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="seg js-device" role="tablist" aria-label="Dispositivo">
+        <button type="button" role="tab" data-d="pc" aria-selected="true">Computadora</button>
+        <button type="button" role="tab" data-d="movil" aria-selected="false">Celular</button>
+      </div>
+      <div class="legend"><span class="lg lg--a">Antes</span><span class="lg lg--b">Después</span></div>
+    </div>
+
+    <div class="stage js-stage" data-d="pc">
+      <div class="frame js-frame">
+        <!-- ANTES: página antigua (no se adapta al celular) -->
+        <div class="layer before" aria-label="Página antes del rediseño">
+          <div class="old js-old">
+            <table class="old__top" role="presentation"><tr><td><span class="old__logo">FERRETERIA EL TORNILLO</span></td><td class="old__r">Tel. 77 5 123 45 67 &nbsp;|&nbsp; <u>Contacto</u> | <u>Productos</u> | <u>Nosotros</u></td></tr></table>
+            <p class="old__marquee">*** BIENVENIDOS A NUESTRA PAGINA WEB *** OFERTAS TODO EL MES ***</p>
+            <table class="old__body" role="presentation"><tr>
+              <td class="old__side"><b>MENU</b><br><u>Inicio</u><br><u>Herramientas</u><br><u>Pinturas</u><br><u>Plomeria</u><br><u>Electricidad</u><br><u>Ubicacion</u><br><br><span class="old__counter">Visitas: 004512</span></td>
+              <td class="old__main">
+                <h2>Bienvenido</h2>
+                <p>Ferreteria El Tornillo es una empresa dedicada a la venta de articulos de ferreteria, tlapaleria, pinturas, material electrico y de plomeria con mas de 20 años de experiencia en el ramo sirviendo a la comunidad de Tulancingo y sus alrededores con los mejores precios y la mejor atencion. Contamos con un amplio surtido de productos de las mejores marcas. Visitenos en nuestra sucursal ubicada en Av. Juarez # 410 Col. Centro, o llamenos al telefono que aparece en la parte superior de esta pagina para mayores informes. Horario de Lunes a Sabado de 8 a 7.</p>
+                <div class="old__img">[ FOTO ]</div>
+                <p class="old__small">Pagina optimizada para Internet Explorer 6 a 1024x768. Ultima actualizacion: 12/03/2011</p>
+              </td>
+            </tr></table>
+          </div>
+        </div>
+        <!-- DESPUÉS: rediseño -->
+        <div class="layer after js-after" aria-label="Página después del rediseño">
+          <div class="new">
+            <header class="new__top"><b class="new__logo"><span>ET</span>El Tornillo</b><a class="new__btn new__btn--sm" href="#comparar">WhatsApp</a></header>
+            <section class="new__hero">
+              <p class="new__tag">Ferretería · Tulancingo</p>
+              <h2>Todo para tu obra, a una cuadra de ti.</h2>
+              <p>Herramienta, pintura, plomería y material eléctrico. Te lo apartamos por WhatsApp y pasas por él.</p>
+              <div class="new__ctas"><a class="new__btn" href="#comparar">Pedir por WhatsApp</a><a class="new__btn new__btn--ghost" href="#comparar">Cómo llegar</a></div>
+              <p class="new__open">● Abierto hoy de 8:00 am a 7:00 pm</p>
+            </section>
+            <section class="new__cats">
+              <div><i style="background:#f59f00"></i><b>Herramientas</b><span>Manuales y eléctricas</span></div>
+              <div><i style="background:#1e7bff"></i><b>Pinturas</b><span>Igualamos tu color</span></div>
+              <div><i style="background:#12b886"></i><b>Plomería</b><span>Tubería y conexiones</span></div>
+              <div><i style="background:#e8590c"></i><b>Electricidad</b><span>Cable, focos, apagadores</span></div>
+            </section>
+            <section class="new__info"><div><b>Av. Juárez 410, Centro</b><span>Lunes a sábado · 8:00 am a 7:00 pm</span></div><a class="new__btn new__btn--dark" href="#comparar">Ver en el mapa</a></section>
+          </div>
+        </div>
+        <div class="handle js-handle" aria-hidden="true"><span></span></div>
+        <input class="range js-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: mueve para ver más de cada versión">
+      </div>
+    </div>
+
+    <section class="results" id="comparar">
+      <h2>Qué cambió</h2>
+      <div class="table-wrap"><table class="tbl tbl--stack"><thead><tr><th>Aspecto</th><th>Antes</th><th>Después</th></tr></thead>
+        <tbody>
+          <tr><td><b>Velocidad (Lighthouse)</b></td><td data-l="Antes"><span class="score score--bad">38</span></td><td data-l="Después"><span class="score score--ok">100</span></td></tr>
+          <tr><td><b>Accesibilidad</b></td><td data-l="Antes"><span class="score score--mid">62</span></td><td data-l="Después"><span class="score score--ok">100</span></td></tr>
+          <tr><td><b>SEO (Google)</b></td><td data-l="Antes"><span class="score score--mid">70</span></td><td data-l="Después"><span class="score score--ok">100</span></td></tr>
+          <tr><td><b>Se ve bien en celular</b></td><td data-l="Antes">No, hay que hacer zoom</td><td data-l="Después">Sí, se adapta sola</td></tr>
+          <tr><td><b>Botón de WhatsApp</b></td><td data-l="Antes">No</td><td data-l="Después">Sí, con mensaje listo</td></tr>
+          <tr><td><b>Horario y ubicación</b></td><td data-l="Antes">Escondidos en un párrafo</td><td data-l="Después">A la vista, con “Abierto hoy”</td></tr>
+        </tbody></table></div>
+      <p class="muted small">Cifras ilustrativas de un caso típico. En tu página medimos los valores reales antes de empezar.</p>
+      <div class="cta-box">
+        <div><h3>¿Tu página ya se ve vieja o lenta?</h3><p>Mándame el enlace y te digo qué se puede mejorar.</p></div>
+        <a class="b b--wa js-wa" href="#comparar">Revisar mi página</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

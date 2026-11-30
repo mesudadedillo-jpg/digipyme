@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taller Hernández · Sistema de órdenes de servicio | Demo DigiPyme</title>
+  <meta name="description" content="Demo funcional de DigiPyme: sistema para taller mecánico con clientes y vehículos, órdenes de servicio con estados, refacciones con inventario, fotos, seguimiento público por folio, aviso por WhatsApp y reportes del mes.">
+  <meta name="theme-color" content="#0b2240">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2240'/%3E%3Cpath d='M20.5 6.5a5.5 5.5 0 00-6.9 7L6.4 20.7a2.2 2.2 0 003.1 3.1l7.2-7.2a5.5 5.5 0 007-6.9l-3.2 3.2-2.9-.8-.8-2.9z' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="has-tabs boot">
+  <header class="app-top">
+    <a class="app-brand" href="#ordenes" aria-label="Taller Hernández, órdenes">
+      <span class="app-brand__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 3.5a4.5 4.5 0 00-5.6 5.7L3.8 15.3a1.8 1.8 0 002.6 2.6l6.1-6.1a4.5 4.5 0 005.7-5.6l-2.7 2.7-2.4-.6-.6-2.4z" fill="currentColor"/></svg></span>
+      <span class="brand-txt"><b class="js-name">Taller Hernández</b><small>Mecánica automotriz</small></span>
+    </a>
+    <nav class="app-tabs" aria-label="Secciones del sistema">
+      <a href="#ordenes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>Órdenes<span class="tab-count js-tcount is-zero"></span></a>
+      <a href="#nueva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Recibir</a>
+      <a href="#inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>Refacciones<span class="tab-count tab-count--warn js-icount is-zero"></span></a>
+      <a href="#clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M7.5 12l1-3h7l1 3"/><circle cx="8" cy="18.5" r="1.5"/><circle cx="16" cy="18.5" r="1.5"/></svg>Clientes</a>
+      <a href="#reportes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reportes</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- ================= ÓRDENES ================= -->
+    <section data-view="ordenes" aria-labelledby="o-title">
+      <div class="page-head">
+        <div><p class="kicker">Piso del taller</p><h1 id="o-title">Órdenes de servicio</h1><p>Cada vehículo, en qué va y cuánto se debe.</p></div>
+        <div class="row"><a class="b" href="#seguimiento">Portal del cliente</a><a class="b b--pri" href="#nueva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Recibir vehículo</a></div>
+      </div>
+      <div class="grid grid--4 kpis js-kpis"></div>
+      <div class="toolbar">
+        <label class="search grow"><span class="sr">Buscar orden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in js-oq" type="search" placeholder="Folio, placas, cliente o modelo" autocomplete="off"></label>
+        <button type="button" class="b js-ocsv">Exportar CSV</button>
+      </div>
+      <div class="chips js-ofilter" role="toolbar" aria-label="Filtrar por estado"></div>
+      <p class="muted small js-ocount" aria-live="polite"></p>
+      <div class="olist js-olist"></div>
+    </section>
+
+    <!-- ================= DETALLE ================= -->
+    <section data-view="orden" aria-label="Orden de servicio" hidden><div class="js-orden"></div></section>
+
+    <!-- ================= RECIBIR ================= -->
+    <section data-view="nueva" aria-labelledby="n-title" hidden>
+      <div class="page-head"><div><p class="kicker">Recepción</p><h1 id="n-title">Recibir vehículo</h1><p>Busca por placas o cliente; si es nuevo, captura sus datos aquí mismo.</p></div></div>
+      <form class="recv js-recv" novalidate></form>
+    </section>
+
+    <!-- ================= INVENTARIO ================= -->
+    <section data-view="inventario" aria-labelledby="i-title" hidden>
+      <div class="page-head">
+        <div><p class="kicker">Almacén</p><h1 id="i-title">Refacciones</h1><p>Existencias que se descuentan solas al usarlas en una orden.</p></div>
+        <div class="row"><button type="button" class="b js-icsv">CSV</button><button type="button" class="b b--pri js-inew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva refacción</button></div>
+      </div>
+      <div class="toolbar">
+        <label class="search grow"><span class="sr">Buscar refacción</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in js-iq" type="search" placeholder="Nombre o código" autocomplete="off"></label>
+        <button type="button" class="chip js-ilow" aria-pressed="false">Por surtir</button>
+      </div>
+      <p class="muted small js-isum" aria-live="polite"></p>
+      <div class="table-wrap"><table class="tbl tbl--stack itable"><thead><tr><th>Refacción</th><th class="r">Precio</th><th class="r">Costo</th><th class="r">Existencia</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-ilist"></tbody></table></div>
+    </section>
+
+    <!-- ================= CLIENTES ================= -->
+    <section data-view="clientes" aria-labelledby="c-title" hidden>
+      <div class="page-head">
+        <div><p class="kicker">Directorio</p><h1 id="c-title">Clientes y vehículos</h1><p>Historial de servicio por cliente y por auto.</p></div>
+        <div class="row"><button type="button" class="b js-ccsv">CSV</button><button type="button" class="b b--pri js-cnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</button></div>
+      </div>
+      <div class="toolbar"><label class="search grow"><span class="sr">Buscar cliente</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in js-cq" type="search" placeholder="Nombre, teléfono, placas o modelo" autocomplete="off"></label></div>
+      <p class="muted small js-ccount" aria-live="polite"></p>
+      <div class="clist js-clist"></div>
+    </section>
+
+    <!-- ================= REPORTES ================= -->
+    <section data-view="reportes" aria-labelledby="r-title" hidden>
+      <div class="page-head">
+        <div><p class="kicker">Números del taller</p><h1 id="r-title">Reportes</h1><p>Lo que entró, lo que se entregó y lo que más se hace.</p></div>
+        <div class="row"><label><span class="sr">Periodo</span><select class="in js-rper"><option value="mes">Este mes</option><option value="ant">Mes pasado</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label><button type="button" class="b js-rprint">Imprimir</button></div>
+      </div>
+      <div class="js-rep"></div>
+    </section>
+
+    <!-- ================= PORTAL DEL CLIENTE ================= -->
+    <section data-view="seguimiento" aria-label="Seguimiento de tu vehículo" hidden><div class="js-pub"></div></section>
+  </main>
+  <datalist id="marcas"></datalist>
+  <datalist id="trabajos"></datalist>
+  <div class="print-area js-print" aria-hidden="true"></div>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

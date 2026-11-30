@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym Titán · Diciembre sin inscripción | Demo de landing page DigiPyme</title>
+  <meta name="description" content="Ejemplo de landing page hecha por DigiPyme: promoción de gimnasio con cuenta regresiva, planes, formulario de registro y panel de prospectos.">
+  <meta name="theme-color" content="#111317">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a1f'/%3E%3Cpath d='M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6' stroke='%23111317' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- ============ LANDING ============ -->
+  <div class="view-landing">
+    <div class="promo" role="note">
+      <b>Diciembre sin inscripción</b>
+      <span class="promo__clock" aria-label="Tiempo restante de la promoción"><span class="js-d">00</span>d <span class="js-h">00</span>h <span class="js-m">00</span>m <span class="js-s">00</span>s</span>
+    </div>
+
+    <header class="top wrap">
+      <a class="logo" href="#inicio" aria-label="Gym Titán, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6" stroke="#111317" stroke-width="3" stroke-linecap="round"/></svg>GYM TITÁN</a>
+      <a class="cta cta--sm" href="#registro">Quiero mi lugar</a>
+    </header>
+
+    <main>
+      <section class="hero wrap" id="inicio">
+        <div class="hero__text">
+          <p class="tag">Tulancingo · Col. Centro</p>
+          <h1>Empieza el año <span>antes que todos.</span></h1>
+          <p class="lead">Inscríbete en diciembre y <b>no pagas inscripción</b>. Pesas, cardio y clases grupales con entrenadores que sí te corrigen la técnica.</p>
+          <ul class="checks">
+            <li>Rutina personalizada al entrar</li>
+            <li>Clases incluidas: spinning, funcional y box</li>
+            <li>Abierto de 6:00 am a 10:00 pm</li>
+          </ul>
+        </div>
+
+        <form class="form js-form" id="registro" novalidate>
+          <h2>Aparta tu lugar</h2>
+          <p class="form__sub">Te escribimos para agendar tu primera clase de prueba sin costo.</p>
+          <label class="field"><span>Nombre</span><input class="in" name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+          <label class="field"><span>WhatsApp</span><input class="in" name="tel" inputmode="tel" autocomplete="tel" required placeholder="10 dígitos" maxlength="14"></label>
+          <label class="field"><span>Plan que te interesa</span><select class="in" name="plan"><option>Mensual</option><option selected>Trimestral</option><option>Anual</option><option>Aún no sé</option></select></label>
+          <fieldset class="field goals"><legend>Tu objetivo</legend>
+            <label><input type="radio" name="objetivo" value="Bajar de peso" checked><span>Bajar de peso</span></label>
+            <label><input type="radio" name="objetivo" value="Ganar músculo"><span>Ganar músculo</span></label>
+            <label><input type="radio" name="objetivo" value="Salud y energía"><span>Salud y energía</span></label>
+          </fieldset>
+          <p class="form__err" role="alert" hidden></p>
+          <button class="cta cta--block" type="submit">Quiero mi clase gratis</button>
+          <p class="form__note">Sin compromiso. Solo te contactamos para agendar.</p>
+        </form>
+      </section>
+
+      <section class="band">
+        <div class="wrap benefits">
+          <div><b>+600 m²</b><span>de piso de entrenamiento</span></div>
+          <div><b>40</b><span>clases a la semana</span></div>
+          <div><b>6 am</b><span>para los madrugadores</span></div>
+          <div><b>0</b><span>pesos de inscripción en diciembre</span></div>
+        </div>
+      </section>
+
+      <section class="sec wrap" id="planes">
+        <h2 class="sec__t">Elige tu plan</h2>
+        <div class="seg billing js-billing" role="tablist" aria-label="Periodo de pago">
+          <button role="tab" type="button" data-p="m" aria-selected="false">Mensual</button>
+          <button role="tab" type="button" data-p="t" aria-selected="true">Trimestral</button>
+          <button role="tab" type="button" data-p="a" aria-selected="false">Anual</button>
+        </div>
+        <div class="plans js-plans"></div>
+      </section>
+
+      <section class="sec wrap" id="clases">
+        <h2 class="sec__t">Clases de la semana</h2>
+        <div class="table-wrap"><table class="tbl classes"><thead><tr><th>Hora</th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th></tr></thead><tbody class="js-classes"></tbody></table></div>
+      </section>
+
+      <section class="sec wrap narrow" id="preguntas">
+        <h2 class="sec__t">Preguntas rápidas</h2>
+        <details><summary>¿Hasta cuándo es la promoción?</summary><p>Hasta el 31 de diciembre a medianoche. El contador de arriba te dice cuánto falta.</p></details>
+        <details><summary>¿Puedo ir a ver el gimnasio antes?</summary><p>Sí. Regístrate y te agendamos una clase de prueba sin costo.</p></details>
+        <details><summary>¿Tienen regaderas y lockers?</summary><p>Sí, con agua caliente. Trae tu candado o te prestamos uno.</p></details>
+        <details><summary>¿Puedo congelar mi plan?</summary><p>En planes trimestrales y anuales puedes congelar hasta 30 días.</p></details>
+      </section>
+
+      <section class="final">
+        <div class="wrap">
+          <h2>Tu próximo año empieza con una clase.</h2>
+          <a class="cta" href="#registro">Apartar mi lugar</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <p>Gym Titán · Tulancingo, Hgo. · Negocio ficticio, landing de ejemplo hecha por DigiPyme.</p>
+      <a href="#prospectos">Panel de prospectos (dueño)</a>
+    </footer>
+    <a class="sticky-cta" href="#registro">Quiero mi clase gratis</a>
+  </div>
+
+  <!-- ============ PANEL DE PROSPECTOS ============ -->
+  <div class="view-panel" hidden>
+    <header class="app-top">
+      <a class="app-brand" href="#inicio"><span class="app-brand__logo" aria-hidden="true">GT</span><span>Prospectos · Gym Titán</span></a>
+      <a class="b b--sm" style="margin-left:auto" href="#inicio">Ver landing</a>
+    </header>
+    <main class="app-main">
+      <div class="page-head"><div><h1>Prospectos de la promoción</h1><p>Cada registro de la landing llega aquí. Contáctalos por WhatsApp y marca su avance.</p></div>
+        <button class="b js-csv" type="button">Exportar CSV</button></div>
+      <div class="grid grid--4 js-kpis" style="margin-bottom:16px"></div>
+      <div class="chips js-filter" role="toolbar" aria-label="Filtrar por estado" style="margin-bottom:12px"></div>
+      <div class="table-wrap"><table class="tbl tbl--stack"><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Plan</th><th>Objetivo</th><th>Registro</th><th>Estado</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-leads"></tbody></table></div>
+    </main>
+  </div>
+
+  <script src="../_base/base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
