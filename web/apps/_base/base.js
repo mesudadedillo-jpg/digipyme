@@ -85,10 +85,12 @@
     if (!box) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
     var t = document.createElement('div');
     t.className = 'toast' + (type ? ' toast--' + type : '');
-    t.textContent = msg;
+    var ico = type === 'bad' ? '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>' : type === 'ok' ? '<path d="M5 12l5 5L19 7"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>';
+    t.innerHTML = '<svg class="toast__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico + '</svg><span></span><i class="toast__bar" aria-hidden="true"></i>';
+    t.querySelector('span').textContent = msg;
     box.appendChild(t);
     while (box.children.length > 3) box.removeChild(box.firstChild);
-    setTimeout(function () { t.remove(); }, 2800);
+    setTimeout(function () { t.classList.add('is-out'); setTimeout(function () { t.remove(); }, 260); }, 2800);
   };
 
   /* ---------- modal ----------
@@ -144,7 +146,11 @@
     function go() {
       var name = (location.hash || '#' + opts.home).slice(1).split('/')[0];
       if (!views.some(function (v) { return v.dataset.view === name; })) name = opts.home;
-      views.forEach(function (v) { v.hidden = v.dataset.view !== name; });
+      views.forEach(function (v) {
+        var show = v.dataset.view === name;
+        if (show && v.hidden) { v.classList.remove('dp-enter'); void v.offsetWidth; v.classList.add('dp-enter'); clearTimeout(v._dpT); v._dpT = setTimeout(function () { v.classList.remove('dp-enter'); }, 700); }
+        v.hidden = !show;
+      });
       DP.$$('.app-tabs a').forEach(function (a) {
         if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
@@ -181,7 +187,7 @@
   DP.demoBar = function (opts) {
     var bar = document.createElement('div');
     bar.className = 'demo-bar no-print';
-    bar.innerHTML = '<span><span class="demo-bar__long">' + DP.esc(opts.label || 'Demo funcional') + ' hecha por </span><b>DigiPyme</b></span>' +
+    bar.innerHTML = '<span class="demo-bar__live" aria-hidden="true"></span><span><span class="demo-bar__long">' + DP.esc(opts.label || 'Demo funcional') + ' hecha por </span><b>DigiPyme</b></span>' +
       (opts.store ? '<button type="button">Reiniciar datos</button>' : '') +
       '<a href="' + DP.esc(opts.back || '../../#demos') + '">Ver más demos</a>';
     if (opts.store) bar.querySelector('button').addEventListener('click', function () {
@@ -222,6 +228,20 @@
     a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/csv;charset=utf-8' }));
     a.download = filename; document.body.appendChild(a); a.click(); a.remove();
   };
+
+  /* ---------- onda al tocar (botones, chips, pestañas) ---------- */
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest && e.target.closest('.b, .chip, .app-tabs a, .seg button');
+      if (!el || el.disabled) return;
+      var r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, w = document.createElement('span');
+      w.className = 'dp-ripple'; w.setAttribute('aria-hidden', 'true');
+      w.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+      var box = document.createElement('span'); box.className = 'dp-ripple-box'; box.setAttribute('aria-hidden', 'true'); box.appendChild(w);
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      el.appendChild(box); setTimeout(function () { box.remove(); }, 600);
+    }, { passive: true });
+  }
 
   window.DP = DP;
 })();

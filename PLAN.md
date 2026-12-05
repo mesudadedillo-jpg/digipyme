@@ -51,6 +51,11 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 - [ ] `encuestas` · **Encuesta QR**: encuesta de satisfacción por QR y panel de resultados
 - [ ] Segundo ejemplo por servicio donde convenga (otra página web de otro giro, otra landing, otro estilo de menú), para que cada servicio tenga variedad
 
+## Rediseño total (pedido de Joshua, 5 dic 2026: “rehaz todo, absolutamente todo”) · PRIORIDAD
+- [x] Sitio principal rehecho desde cero con Bootstrap 5 a la medida, futurista oscuro, demos que se prueban dentro del sitio
+- [x] Base común de las apps v2 (`_base`): barra de demo futurista, transiciones de vista, aparición escalonada, botones con onda, ventanas con resorte/hoja, avisos con ícono y tiempo, pestañas de vidrio
+- [ ] Rediseñar pantalla por pantalla cada app (mismas funciones y datos, diseño nuevo de mayor nivel, conservando la identidad del giro), una por ejecución, en este orden: `restaurante`, `barberia`, `punto-de-venta`, `tienda`, `cotizador`, `taller`, `constructor`, `sitio-barberia`, `landing-gym`, `menus`, `rediseno`. Para cada una: revisar capturas de todas sus vistas a 390 y 1366 px, rehacer encabezados/hero, tarjetas, listas y paneles con más jerarquía y movimiento, volver a correr su recorrido, Lighthouse ≥ 95 y nueva `preview.webp`.
+
 ## Fase 2 · Refinamiento (cuando la Fase 1 esté completa)
 - [ ] Revisar cada app a 360 px y con teclado; corregir lo que se vea apretado o confuso
 - [ ] Lighthouse 100 en las cuatro categorías para todas las apps (celular y PC)

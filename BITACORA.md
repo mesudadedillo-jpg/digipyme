@@ -85,3 +85,22 @@
 - Pruebas: sin errores de consola ni desbordes a 360, 390, 768 y 1366 px; menú móvil revisado.
 - Lighthouse del sitio (celular · PC): 100/100/100/100 · 100/100/100/100.
 - Siguiente: `consultorio` (Consultorio Dr. García).
+
+## 2026-12-05 · Sitio principal rehecho con Bootstrap 5 (pedido de Joshua: “rehaz todo”)
+- Se rehízo el sitio desde cero sobre **Bootstrap 5.3 compilado a la medida** (`web/vendor/bootstrap/`, script `herramientas/bootstrap/compilar.sh`; solo componentes y utilidades usados, 125 KB sin comprimir / ~20 KB con gzip). Archivos nuevos: `css/site.css` y `js/site.js` (se quitaron `styles.css` y `app.js`).
+- Diseño futurista oscuro con los colores de la marca:
+  - Inicio con aurora, retícula de neón en perspectiva, partículas que reaccionan al cursor, terminal que decodifica los servicios y una ventana de navegador 3D con **carrusel de las demos reales** (cada una con botón “Probar”), teléfono con el video, chips flotantes y contadores.
+  - Servicios en **mosaico tipo bento** con capturas de sus demos, numeración técnica y botón “Probar ejemplo”.
+  - **“Probar aquí”**: cualquier demo se abre dentro del sitio en una ventana (modal de Bootstrap) con vista computadora/celular, “Abrir aparte” y WhatsApp con el nombre de la demo.
+  - Filtro de demos, pestañas por giro con video, estilos, línea de tiempo que se llena, preguntas en acordeón de Bootstrap, formulario con validación de Bootstrap y aviso (toast), menú lateral (offcanvas) en celular, scrollspy, botón de volver arriba.
+  - Luz que sigue al cursor en tarjetas, borde de neón giratorio, botones magnéticos y con brillo, apariciones escalonadas. Los efectos pesados arrancan con la primera interacción y todo se desactiva con “reducir movimiento”.
+- Pruebas: recorrido.py sin errores; recorrido Playwright propio a 360, 390, 768 y 1366 px (sin desbordes, menú lateral, demo en ventana con cambio a celular y cierre, filtro, pestañas y video, acordeón, validación y mensaje de WhatsApp, buscador rápido, cinta de demos) sin errores de consola.
+- Lighthouse (celular · PC): 97/100/100/100 · 100/100/100/100.
+- Siguiente: base común de las apps sobre Bootstrap con el mismo lenguaje futurista y luego cada app.
+
+## 2026-12-05 · Base común de apps v2
+- `_base` con nuevo lenguaje visual y de movimiento para las 11 apps (cada una conserva su paleta de giro): barra de demo DigiPyme futurista con punto en vivo y línea de escaneo; transición al cambiar de vista con contenido escalonado (solo al entrar, no al repintar listas); botones con degradado, elevación y onda al tocar; foco de campos con resplandor de la marca; chips, segmentos y pestañas con indicador animado y vidrio en celular; ventanas con resorte en PC y hoja que sube con agarradera en celular; avisos con ícono, salida suave y barra de tiempo; KPIs con franja de color; barras de reportes que crecen; estados vacíos que flotan. Todo respeta “reducir movimiento”.
+- Se evaluó cargar Bootstrap dentro de las apps: sus clases `.card`, `.row`, `.modal` y `.toast` chocan con las de `_base` y rompen ventanas y acomodos, así que las apps siguen con `_base` (mismo lenguaje que el sitio) y Bootstrap queda para el sitio.
+- Pruebas: recorrido.py de las 11 apps sin errores ni desbordes; recorrido completo del Constructor en celular y PC sin errores.
+- Lighthouse celular · PC: restaurante 100 · 100, barberia 99 · 100, punto-de-venta 99 · 100, tienda 98 · 100, cotizador 99 · 100, taller 99 · 100, constructor 98 · 100, landing-gym 100 · 100, menus 100 · 100, rediseno 100 · 100, sitio-barberia 100 · 100 (accesibilidad, buenas prácticas y SEO 100 en todas).
+- Siguiente: rediseño pantalla por pantalla de cada app (ver PLAN.md, “Rediseño total”), empezando por `restaurante`.

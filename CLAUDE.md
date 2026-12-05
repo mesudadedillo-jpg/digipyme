@@ -6,7 +6,8 @@ Este repositorio es el material de trabajo de **DigiPyme** (Joshua, Tulancingo, 
 
 ```
 web/                      ← lo que se publica (Netlify publica esta carpeta, ver netlify.toml)
-  index.html, css/, js/, assets/   sitio principal de DigiPyme
+  index.html, css/site.css, js/site.js, assets/   sitio principal de DigiPyme (Bootstrap 5 + capa propia)
+  vendor/bootstrap/       Bootstrap 5.3 compilado a la medida (herramientas/bootstrap/compilar.sh); no editar a mano
   apps/_base/             base compartida de las apps (base.css, base.js, vendor/)
   apps/<slug>/            una app demo: index.html, app.css, app.js, preview.webp, README.md
 material videos/          videos terminados (promocionales, clips, demos reales, capturas)
@@ -22,7 +23,7 @@ MI-Portafolio/            material anterior de Joshua: no modificar
 - **Funcional de verdad**, no maqueta: se pueden crear, editar y borrar datos; los cambios se guardan (localStorage vía `DP.store`) y se sincronizan entre pestañas. Trae datos de ejemplo realistas de México (nombres, precios en MXN, colonias de Tulancingo) y un botón para reiniciarlos (`DP.demoBar`).
 - **Dos lados como mínimo:** lo que ve el cliente final (reservar, pedir, comprar, consultar) y el panel del negocio (administración, agenda, inventario, reportes). Navegación por hash (`DP.router`) con pestañas abajo en celular. Las páginas web y landings de ejemplo también llevan algo funcional (cotizador, registro con panel, estado abierto/cerrado).
 - **La barra de demo** (`DP.demoBar`) es fija arriba y `base.css` ya le reserva espacio (`--demo-h`); elementos `sticky` deben usar `top: var(--demo-h)` (o sumarlo) para no quedar debajo.
-- **HTML, CSS y JS puros**, sin compilación ni frameworks ni CDNs externos. Si hace falta una librería, se copia a `web/apps/_base/vendor/` con su licencia y se carga solo cuando se use. Funciona sin internet.
+- **Bootstrap 5 local** (`web/vendor/bootstrap/`, compilado con solo lo que se usa) + CSS y JS propios. Sin CDNs externos ni frameworks de JS. Si hace falta otra librería, se copia a `web/apps/_base/vendor/` con su licencia y se carga solo cuando se use. Funciona sin internet. Si una clase de utilidad de Bootstrap no existe en el compilado, agrégala en `herramientas/bootstrap/digipyme.scss` y recompila.
 - **Identidad propia por giro:** paleta, tipografía (fuentes del sistema o una sola woff2 local) y detalles visuales del negocio. Nada de aspecto genérico. Usar componentes de `_base` (botones, tarjetas, tablas, modales, chips, KPIs) y extenderlos en `app.css`.
 - **Celular primero:** probar a 360, 390, 768 y 1366 px; nada se desborda; botones de 44 px; formularios de 16 px.
 - **Lighthouse ≥ 95 en las cuatro categorías, en celular y PC** (la meta es 100). Contraste AA, etiquetas en todos los campos, foco visible, sin errores de consola.
@@ -38,10 +39,10 @@ MI-Portafolio/            material anterior de Joshua: no modificar
 4. `bash herramientas/pruebas/lighthouse.sh apps/<slug>/` → corregir hasta ≥ 95 en todo.
 5. `python3 herramientas/pruebas/preview.py apps/<slug>/ "#vista"` → genera `preview.webp`.
 6. En `web/index.html`:
-   - Agregar su tarjeta entre `<!-- DEMOS:INICIO -->` y `<!-- DEMOS:FIN -->` (mismo formato que las existentes), con `data-tipo` igual al servicio (`web`, `landing`, `tienda`, `movil`, `escritorio`, `webapp`, `sistema`, `qr`, `menus`, `rediseno`, `marca`, `redes`) y el nombre del servicio en `<span class="demo__type">`. El filtro de la sección se arma solo.
-   - En la tarjeta del servicio (`id="srv-..."`) agregar o actualizar el enlace `<a class="svc__ex" href="apps/<slug>/">Ver ejemplo</a>` dentro de `.svc__actions`. **Todo servicio debe terminar con su ejemplo.**
+   - Agregar su tarjeta entre `<!-- DEMOS:INICIO -->` y `<!-- DEMOS:FIN -->` (mismo formato que las existentes: `article.col.demo` con botones `.js-try` que abren la demo en la ventana “Probar aquí”), con `data-tipo` igual al servicio (`web`, `landing`, `tienda`, `movil`, `escritorio`, `webapp`, `sistema`, `qr`, `menus`, `rediseno`, `marca`, `redes`) y el nombre del servicio en `<span class="demo__type">`. El filtro de la sección se arma solo.
+   - En la tarjeta del servicio (`id="srv-..."`, dentro de `.bento`) agregar o actualizar el botón `<button class="btn btn-sm btn-outline-info js-try" data-src="apps/<slug>/" data-name="...">Probar ejemplo</button>` dentro de `.svc__actions`. **Todo servicio debe terminar con su ejemplo.** Si la app es de las principales, agregarla también al carrusel del inicio y a la cinta `.ticker`.
    - Si existía una ruta vieja en `web/_redirects`, apuntarla a la app.
-   - Subir la versión `?v=` de `css/styles.css` o `js/app.js` si se modificaron.
+   - Subir la versión `?v=` de `css/site.css` o `js/site.js` si se modificaron.
 7. Marcar la casilla en `PLAN.md`, agregar entrada en `BITACORA.md` (fecha, qué se hizo, puntajes de Lighthouse).
 8. Commit con mensaje claro en español y push a la rama `digipyme-apps`.
 
