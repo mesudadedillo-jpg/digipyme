@@ -1,121 +1,157 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gym Titán · Diciembre sin inscripción | Demo de landing page DigiPyme</title>
   <meta name="description" content="Ejemplo de landing page hecha por DigiPyme: promoción de gimnasio con cuenta regresiva, planes, formulario de registro y panel de prospectos.">
-  <meta name="theme-color" content="#111317">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a1f'/%3E%3Cpath d='M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6' stroke='%23111317' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../_base/base.css">
-  <link rel="stylesheet" href="app.css">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6ff00'/%3E%3Cpath d='M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6' stroke='%230b0b0c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap-apps.min.css?v=2">
+  <link rel="stylesheet" href="../_base/bs.css?v=2">
+  <link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
   <!-- ============ LANDING ============ -->
   <div class="view-landing">
     <div class="promo" role="note">
-      <b>Diciembre sin inscripción</b>
-      <span class="promo__clock" aria-label="Tiempo restante de la promoción"><span class="js-d">00</span>d <span class="js-h">00</span>h <span class="js-m">00</span>m <span class="js-s">00</span>s</span>
+      <div class="container d-flex flex-wrap align-items-center justify-content-center gap-3">
+        <b class="promo__t">Diciembre sin inscripción</b>
+        <div class="clock" aria-label="Tiempo restante de la promoción">
+          <span><b class="js-d">00</b><small>días</small></span><span><b class="js-h">00</b><small>hrs</small></span><span><b class="js-m">00</b><small>min</small></span><span><b class="js-s">00</b><small>seg</small></span>
+        </div>
+      </div>
     </div>
 
-    <header class="top wrap">
-      <a class="logo" href="#inicio" aria-label="Gym Titán, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6" stroke="#111317" stroke-width="3" stroke-linecap="round"/></svg>GYM TITÁN</a>
-      <a class="cta cta--sm" href="#registro">Quiero mi lugar</a>
-    </header>
+    <nav class="navbar gt-nav">
+      <div class="container">
+        <a class="navbar-brand logo" href="#inicio" aria-label="Gym Titán, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c6ff00"/><path d="M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6" stroke="#0b0b0c" stroke-width="3" stroke-linecap="round"/></svg>GYM TITÁN</a>
+        <a class="btn btn-dark" href="#registro">Quiero mi lugar</a>
+      </div>
+    </nav>
 
     <main>
-      <section class="hero wrap" id="inicio">
-        <div class="hero__text">
-          <p class="tag">Tulancingo · Col. Centro</p>
-          <h1>Empieza el año <span>antes que todos.</span></h1>
-          <p class="lead">Inscríbete en diciembre y <b>no pagas inscripción</b>. Pesas, cardio y clases grupales con entrenadores que sí te corrigen la técnica.</p>
-          <ul class="checks">
-            <li>Rutina personalizada al entrar</li>
-            <li>Clases incluidas: spinning, funcional y box</li>
-            <li>Abierto de 6:00 am a 10:00 pm</li>
-          </ul>
+      <section class="hero" id="inicio">
+        <div class="hero__stripes" aria-hidden="true"></div>
+        <div class="container position-relative">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              <p class="tag"><span class="tag__dot"></span>Tulancingo · Col. Centro</p>
+              <h1 class="hero__t">Empieza el año <span>antes que todos.</span></h1>
+              <p class="lead hero__lead">Inscríbete en diciembre y <b>no pagas inscripción</b>. Pesas, cardio y clases grupales con entrenadores que sí te corrigen la técnica.</p>
+              <ul class="list-unstyled ticks">
+                <li>Rutina personalizada al entrar</li>
+                <li>Clases incluidas: spinning, funcional y box</li>
+                <li>Abierto de 6:00 am a 10:00 pm</li>
+              </ul>
+            </div>
+            <div class="col-lg-5">
+              <form class="card reg js-form" id="registro" novalidate><div class="card-body p-4">
+                <h2 class="h3 mb-1">Aparta tu lugar</h2>
+                <p class="text-body-secondary small mb-3">Te escribimos para agendar tu primera clase de prueba sin costo.</p>
+                <div class="form-floating mb-3"><input class="form-control" id="f-nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre"><label for="f-nombre">Nombre</label><div class="invalid-feedback">Escribe tu nombre.</div></div>
+                <div class="form-floating mb-3"><input class="form-control" id="f-tel" name="tel" inputmode="tel" autocomplete="tel" required placeholder="10 dígitos" maxlength="14"><label for="f-tel">WhatsApp (10 dígitos)</label><div class="invalid-feedback">Escribe tu WhatsApp a 10 dígitos.</div></div>
+                <div class="form-floating mb-3"><select class="form-select" id="f-plan" name="plan"><option>Mensual</option><option selected>Trimestral</option><option>Anual</option><option>Aún no sé</option></select><label for="f-plan">Plan que te interesa</label></div>
+                <fieldset class="mb-3"><legend class="form-label small fw-semibold mb-2">Tu objetivo</legend>
+                  <div class="d-flex flex-wrap gap-2">
+                    <input type="radio" class="btn-check" name="objetivo" id="o1" value="Bajar de peso" checked><label class="btn btn-outline-dark btn-sm" for="o1">Bajar de peso</label>
+                    <input type="radio" class="btn-check" name="objetivo" id="o2" value="Ganar músculo"><label class="btn btn-outline-dark btn-sm" for="o2">Ganar músculo</label>
+                    <input type="radio" class="btn-check" name="objetivo" id="o3" value="Salud y energía"><label class="btn btn-outline-dark btn-sm" for="o3">Salud y energía</label>
+                  </div>
+                </fieldset>
+                <button class="btn btn-primary btn-lg w-100" type="submit">Quiero mi clase gratis</button>
+                <p class="small text-body-secondary text-center mt-2 mb-0">Sin compromiso. Solo te contactamos para agendar.</p>
+              </div></form>
+            </div>
+          </div>
         </div>
-
-        <form class="form js-form" id="registro" novalidate>
-          <h2>Aparta tu lugar</h2>
-          <p class="form__sub">Te escribimos para agendar tu primera clase de prueba sin costo.</p>
-          <label class="field"><span>Nombre</span><input class="in" name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
-          <label class="field"><span>WhatsApp</span><input class="in" name="tel" inputmode="tel" autocomplete="tel" required placeholder="10 dígitos" maxlength="14"></label>
-          <label class="field"><span>Plan que te interesa</span><select class="in" name="plan"><option>Mensual</option><option selected>Trimestral</option><option>Anual</option><option>Aún no sé</option></select></label>
-          <fieldset class="field goals"><legend>Tu objetivo</legend>
-            <label><input type="radio" name="objetivo" value="Bajar de peso" checked><span>Bajar de peso</span></label>
-            <label><input type="radio" name="objetivo" value="Ganar músculo"><span>Ganar músculo</span></label>
-            <label><input type="radio" name="objetivo" value="Salud y energía"><span>Salud y energía</span></label>
-          </fieldset>
-          <p class="form__err" role="alert" hidden></p>
-          <button class="cta cta--block" type="submit">Quiero mi clase gratis</button>
-          <p class="form__note">Sin compromiso. Solo te contactamos para agendar.</p>
-        </form>
       </section>
 
       <section class="band">
-        <div class="wrap benefits">
-          <div><b>+600 m²</b><span>de piso de entrenamiento</span></div>
-          <div><b>40</b><span>clases a la semana</span></div>
-          <div><b>6 am</b><span>para los madrugadores</span></div>
-          <div><b>0</b><span>pesos de inscripción en diciembre</span></div>
+        <div class="container"><div class="row row-cols-2 row-cols-lg-4 g-0 text-center">
+          <div class="col"><div class="stat"><b>+600 m²</b><span>de piso de entrenamiento</span></div></div>
+          <div class="col"><div class="stat"><b>40</b><span>clases a la semana</span></div></div>
+          <div class="col"><div class="stat"><b>6 am</b><span>para los madrugadores</span></div></div>
+          <div class="col"><div class="stat"><b>$0</b><span>de inscripción en diciembre</span></div></div>
+        </div></div>
+      </section>
+
+      <section class="sec" id="planes">
+        <div class="container">
+          <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <h2 class="sec__t mb-0">Elige tu plan</h2>
+            <div class="btn-group billing js-billing" role="group" aria-label="Periodo de pago">
+              <button type="button" class="btn btn-outline-dark" data-p="m" aria-pressed="false">Mensual</button>
+              <button type="button" class="btn btn-outline-dark active" data-p="t" aria-pressed="true">Trimestral <span class="badge text-bg-dark">-10%</span></button>
+              <button type="button" class="btn btn-outline-dark" data-p="a" aria-pressed="false">Anual <span class="badge text-bg-dark">-20%</span></button>
+            </div>
+          </div>
+          <div class="row row-cols-1 row-cols-md-3 g-4 js-plans"></div>
         </div>
       </section>
 
-      <section class="sec wrap" id="planes">
-        <h2 class="sec__t">Elige tu plan</h2>
-        <div class="seg billing js-billing" role="tablist" aria-label="Periodo de pago">
-          <button role="tab" type="button" data-p="m" aria-selected="false">Mensual</button>
-          <button role="tab" type="button" data-p="t" aria-selected="true">Trimestral</button>
-          <button role="tab" type="button" data-p="a" aria-selected="false">Anual</button>
+      <section class="sec sec--gray" id="clases">
+        <div class="container">
+          <h2 class="sec__t">Clases de la semana</h2>
+          <div class="d-flex flex-wrap gap-2 mb-3 legend"><span class="cls cls--spin">Spinning</span><span class="cls cls--fun">Funcional</span><span class="cls cls--box">Box</span><span class="cls cls--yoga">Yoga</span></div>
+          <div class="card"><div class="table-responsive"><table class="table classes mb-0 text-center align-middle"><thead><tr><th scope="col">Hora</th><th scope="col">Lun</th><th scope="col">Mar</th><th scope="col">Mié</th><th scope="col">Jue</th><th scope="col">Vie</th><th scope="col">Sáb</th></tr></thead><tbody class="js-classes"></tbody></table></div></div>
         </div>
-        <div class="plans js-plans"></div>
       </section>
 
-      <section class="sec wrap" id="clases">
-        <h2 class="sec__t">Clases de la semana</h2>
-        <div class="table-wrap"><table class="tbl classes"><thead><tr><th>Hora</th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th></tr></thead><tbody class="js-classes"></tbody></table></div>
-      </section>
-
-      <section class="sec wrap narrow" id="preguntas">
-        <h2 class="sec__t">Preguntas rápidas</h2>
-        <details><summary>¿Hasta cuándo es la promoción?</summary><p>Hasta el 31 de diciembre a medianoche. El contador de arriba te dice cuánto falta.</p></details>
-        <details><summary>¿Puedo ir a ver el gimnasio antes?</summary><p>Sí. Regístrate y te agendamos una clase de prueba sin costo.</p></details>
-        <details><summary>¿Tienen regaderas y lockers?</summary><p>Sí, con agua caliente. Trae tu candado o te prestamos uno.</p></details>
-        <details><summary>¿Puedo congelar mi plan?</summary><p>En planes trimestrales y anuales puedes congelar hasta 30 días.</p></details>
+      <section class="sec" id="preguntas">
+        <div class="container narrow">
+          <h2 class="sec__t">Preguntas rápidas</h2>
+          <div class="accordion gt-faq" id="faq">
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="false" aria-controls="q1">¿Hasta cuándo es la promoción?</button></h3><div id="q1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Hasta el 31 de diciembre a medianoche. El contador de arriba te dice cuánto falta.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">¿Puedo ir a ver el gimnasio antes?</button></h3><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sí. Regístrate y te agendamos una clase de prueba sin costo.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">¿Tienen regaderas y lockers?</button></h3><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sí, con agua caliente. Trae tu candado o te prestamos uno.</div></div></div>
+            <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">¿Puedo congelar mi plan?</button></h3><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">En planes trimestrales y anuales puedes congelar hasta 30 días.</div></div></div>
+          </div>
+        </div>
       </section>
 
       <section class="final">
-        <div class="wrap">
+        <div class="container text-center">
           <h2>Tu próximo año empieza con una clase.</h2>
-          <a class="cta" href="#registro">Apartar mi lugar</a>
+          <a class="btn btn-primary btn-lg px-5" href="#registro">Apartar mi lugar</a>
         </div>
       </section>
     </main>
 
-    <footer class="foot wrap">
-      <p>Gym Titán · Tulancingo, Hgo. · Negocio ficticio, landing de ejemplo hecha por DigiPyme.</p>
-      <a href="#prospectos">Panel de prospectos (dueño)</a>
+    <footer class="foot">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <p class="mb-0">Gym Titán · Tulancingo, Hgo. · Negocio ficticio, landing de ejemplo hecha por DigiPyme.</p>
+        <a href="#prospectos">Panel de prospectos (dueño) →</a>
+      </div>
     </footer>
-    <a class="sticky-cta" href="#registro">Quiero mi clase gratis</a>
+    <a class="btn btn-primary sticky-cta" href="#registro">Quiero mi clase gratis</a>
   </div>
 
   <!-- ============ PANEL DE PROSPECTOS ============ -->
-  <div class="view-panel" hidden>
-    <header class="app-top">
-      <a class="app-brand" href="#inicio"><span class="app-brand__logo" aria-hidden="true">GT</span><span>Prospectos · Gym Titán</span></a>
-      <a class="b b--sm" style="margin-left:auto" href="#inicio">Ver landing</a>
-    </header>
-    <main class="app-main">
-      <div class="page-head"><div><h1>Prospectos de la promoción</h1><p>Cada registro de la landing llega aquí. Contáctalos por WhatsApp y marca su avance.</p></div>
-        <button class="b js-csv" type="button">Exportar CSV</button></div>
-      <div class="grid grid--4 js-kpis" style="margin-bottom:16px"></div>
-      <div class="chips js-filter" role="toolbar" aria-label="Filtrar por estado" style="margin-bottom:12px"></div>
-      <div class="table-wrap"><table class="tbl tbl--stack"><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Plan</th><th>Objetivo</th><th>Registro</th><th>Estado</th><th><span class="sr">Acciones</span></th></tr></thead><tbody class="js-leads"></tbody></table></div>
+  <div class="view-panel" data-bs-theme="dark" hidden>
+    <nav class="navbar panel-nav">
+      <div class="container-xl">
+        <a class="navbar-brand logo logo--sm" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c6ff00"/><path d="M7 16h18M9 11v10M23 11v10M5 13v6M27 13v6" stroke="#0b0b0c" stroke-width="3" stroke-linecap="round"/></svg>Prospectos</a>
+        <a class="btn btn-sm btn-outline-light" href="#inicio">Ver landing</a>
+      </div>
+    </nav>
+    <main class="container-xl py-4">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div><p class="kicker mb-1">Promoción de diciembre</p><h1 class="h2 mb-1">Prospectos de la landing</h1><p class="text-body-secondary mb-0">Cada registro llega aquí. Contáctalos por WhatsApp y marca su avance.</p></div>
+        <button class="btn btn-outline-light js-csv" type="button">Exportar CSV</button>
+      </div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4 js-kpis"></div>
+      <div class="card mb-4"><div class="card-body">
+        <div class="d-flex justify-content-between small mb-2"><span>Embudo de la promoción</span><span class="text-body-secondary js-funnel-t"></span></div>
+        <div class="progress-stacked funnel js-funnel"></div>
+      </div></div>
+      <div class="nav nav-pills gap-2 mb-3 js-filter" role="toolbar" aria-label="Filtrar por estado"></div>
+      <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th scope="col">Nombre</th><th scope="col">WhatsApp</th><th scope="col" class="d-none d-md-table-cell">Plan</th><th scope="col" class="d-none d-lg-table-cell">Objetivo</th><th scope="col" class="d-none d-md-table-cell">Registro</th><th scope="col">Estado</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead><tbody class="js-leads"></tbody></table></div></div>
     </main>
   </div>
 
-  <script src="../_base/base.js"></script>
-  <script src="app.js"></script>
+  <script src="../_base/base.js?v=3"></script>
+  <script src="app.js?v=2"></script>
+  <script src="../../vendor/bootstrap/bootstrap.bundle.min.js?v=1" defer></script>
 </body>
 </html>

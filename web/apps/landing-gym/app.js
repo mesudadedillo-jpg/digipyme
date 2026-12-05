@@ -4,7 +4,7 @@
   var h = DP.h, $ = DP.$, $$ = DP.$$;
   var WA = '527750000000';
   var ESTADOS = ['Nuevo', 'Contactado', 'Clase agendada', 'Inscrito', 'No interesado'];
-  var ESTADO_BADGE = { 'Nuevo': 'badge--brand', 'Contactado': 'badge--warn', 'Clase agendada': 'badge--warn', 'Inscrito': 'badge--ok', 'No interesado': '' };
+  var ESTADO_COLOR = { 'Nuevo': '#c6ff00', 'Contactado': '#facc15', 'Clase agendada': '#38bdf8', 'Inscrito': '#22c55e', 'No interesado': '#c4c7cc' };
 
   var S = DP.store('landing-gym', function (s) {
     var now = Date.now(), d = 3600e3;
@@ -41,16 +41,16 @@
     var P = PER[per];
     DP.html($('.js-plans'), h`${PLANES.map(function (p) {
       var total = Math.round(p.m * P.meses * (1 - P.desc)), ahorro = p.m * P.meses - total;
-      return h`<article class="plan ${p.best ? 'is-best' : ''}"><h3>${p.n}</h3>
+      return h`<div class="col"><article class="${'card plan h-100 lift' + (p.best ? ' is-best' : '')}">${p.best ? h`<span class="plan__flag">El más elegido</span>` : ''}<div class="card-body p-4 d-flex flex-column"><h3 class="plan__n">${p.n}</h3>
         <div class="plan__price num">${DP.money(total).replace('.00', '')} <small>${P.t}</small></div>
-        <div class="plan__save">${ahorro ? 'Ahorras ' + DP.money(ahorro).replace('.00', '') : ''}</div>
-        <ul>${p.f.map(function (f) { return h`<li>${f}</li>`; })}</ul>
-        <a class="cta cta--block" href="#registro" data-plan="${per === 'm' ? 'Mensual' : per === 't' ? 'Trimestral' : 'Anual'}">Elegir ${p.n}</a></article>`;
+        <div class="plan__save">${ahorro ? 'Ahorras ' + DP.money(ahorro).replace('.00', '') : 'Sin permanencia'}</div>
+        <ul class="list-unstyled ticks ticks--sm flex-grow-1">${p.f.map(function (f) { return h`<li>${f}</li>`; })}</ul>
+        <a class="${'btn btn-lg w-100 ' + (p.best ? 'btn-primary' : 'btn-dark')}" href="#registro" data-plan="${per === 'm' ? 'Mensual' : per === 't' ? 'Trimestral' : 'Anual'}">Elegir ${p.n}</a></div></article></div>`;
     })}`);
   }
   $('.js-billing').addEventListener('click', function (e) {
     var b = e.target.closest('[data-p]'); if (!b) return;
-    per = b.dataset.p; $$('.js-billing button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); renderPlans();
+    per = b.dataset.p; $$('.js-billing button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); x.classList.toggle('active', x === b); }); renderPlans();
   });
   $('.js-plans').addEventListener('click', function (e) { var a = e.target.closest('[data-plan]'); if (a) $('.js-form select[name="plan"]').value = a.dataset.plan; });
   renderPlans();
@@ -62,18 +62,19 @@
 
   /* ---------- registro ---------- */
   var form = $('.js-form');
+  form.addEventListener('input', function (e) { e.target.classList && e.target.classList.remove('is-invalid'); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = DP.formData(form), err = $('.form__err', form), tel = String(f.tel).replace(/\D/g, '');
+    var f = { nombre: form.nombre.value.trim(), tel: form.tel.value, plan: form.plan.value }, tel = String(f.tel).replace(/\D/g, '');
     f.objetivo = $('input[name="objetivo"]:checked', form).value;
-    if (!f.nombre) { err.textContent = 'Escribe tu nombre.'; err.hidden = false; form.nombre.focus(); return; }
-    if (tel.length < 10) { err.textContent = 'Escribe tu WhatsApp a 10 dígitos.'; err.hidden = false; form.tel.focus(); return; }
-    err.hidden = true;
+    form.nombre.classList.toggle('is-invalid', !f.nombre); form.tel.classList.toggle('is-invalid', tel.length < 10);
+    if (!f.nombre) { form.nombre.focus(); return; }
+    if (tel.length < 10) { form.tel.focus(); return; }
     S.update('leads', function (l) { l.unshift({ id: DP.uid(), nombre: f.nombre, tel: tel.slice(-10), plan: f.plan, objetivo: f.objetivo, estado: 'Nuevo', ts: Date.now() }); return l; }, []);
     var name = f.nombre.split(' ')[0];
-    DP.html(form, h`<p class="big">¡Listo, ${name}!</p><h2>Tu lugar está apartado</h2><p class="form__sub">Te escribimos por WhatsApp para agendar tu clase de prueba. Si quieres, adelántate:</p>
-      <a class="cta cta--block" target="_blank" rel="noopener" href="${DP.wa(WA, 'Hola, soy ' + f.nombre + '. Me registré en la promoción de diciembre (plan ' + f.plan + ', objetivo: ' + f.objetivo + '). ¿Qué día puedo ir a mi clase de prueba?')}">Escribir por WhatsApp</a>
-      <p class="form__note">El dueño ya lo ve en su <a href="#prospectos">panel de prospectos</a>.</p>`);
+    DP.html(form, h`<div class="card-body p-4 text-center done"><div class="done__ok" aria-hidden="true">✓</div><p class="done__hi">¡Listo, ${name}!</p><h2 class="h3">Tu lugar está apartado</h2><p class="text-body-secondary">Te escribimos por WhatsApp para agendar tu clase de prueba. Si quieres, adelántate:</p>
+      <a class="btn btn-wa btn-lg w-100" target="_blank" rel="noopener" href="${DP.wa(WA, 'Hola, soy ' + f.nombre + '. Me registré en la promoción de diciembre (plan ' + f.plan + ', objetivo: ' + f.objetivo + '). ¿Qué día puedo ir a mi clase de prueba?')}">${DP.icon('wa')}Escribir por WhatsApp</a>
+      <p class="small text-body-secondary mt-3 mb-0">El dueño ya lo ve en su <a href="#prospectos">panel de prospectos</a>.</p></div>`);
     form.classList.add('is-done');
     form.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -84,15 +85,18 @@
     var L = S.get('leads', []);
     var ins = L.filter(function (l) { return l.estado === 'Inscrito'; }).length;
     var nuevos = L.filter(function (l) { return l.estado === 'Nuevo'; }).length;
-    var kpi = function (a, b, c) { return h`<div class="kpi"><div class="kpi__label">${a}</div><div class="kpi__value">${b}</div><div class="kpi__hint">${c}</div></div>`; };
+    var kpi = function (a, b, c) { return h`<div class="col"><div class="card kpi-gt h-100"><div class="card-body"><div class="small text-body-secondary">${a}</div><div class="kpi-gt__v num">${b}</div><div class="small text-body-secondary">${c}</div></div></div></div>`; };
     DP.html($('.js-kpis'), h`${[kpi('Prospectos', String(L.length), 'desde la landing'), kpi('Por contactar', String(nuevos), 'estado Nuevo'), kpi('Inscritos', String(ins), 'ya pagaron'), kpi('Conversión', (L.length ? Math.round(ins / L.length * 100) : 0) + '%', 'inscritos / prospectos')]}`);
-    DP.html($('.js-filter'), h`${['Todos'].concat(ESTADOS).map(function (e) { return h`<button type="button" class="chip" data-f="${e}" aria-pressed="${String(e === filtro)}">${e}</button>`; })}`);
+    DP.html($('.js-filter'), h`${['Todos'].concat(ESTADOS).map(function (e) { var n = e === 'Todos' ? L.length : L.filter(function (l) { return l.estado === e; }).length; return h`<button type="button" class="${'nav-link' + (e === filtro ? ' active' : '')}" data-f="${e}" aria-pressed="${String(e === filtro)}">${e} <span class="badge rounded-pill text-bg-secondary">${n}</span></button>`; })}`);
+    var tot = L.length || 1;
+    $('.js-funnel-t').textContent = L.length + ' prospectos';
+    DP.html($('.js-funnel'), h`${ESTADOS.map(function (e) { var n = L.filter(function (l) { return l.estado === e; }).length; return n ? h`<div class="progress" role="progressbar" aria-label="${e}" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${tot}" style="${'width:' + (n / tot * 100) + '%'}" title="${e + ': ' + n}"><div class="progress-bar" style="${'background:' + ESTADO_COLOR[e]}">${e} · ${n}</div></div>` : ''; })}`);
     var list = L.filter(function (l) { return filtro === 'Todos' || l.estado === filtro; });
     DP.html($('.js-leads'), list.length ? h`${list.map(function (l) {
-      return h`<tr><td><b>${l.nombre}</b></td><td data-l="WhatsApp" class="num">${l.tel}</td><td data-l="Plan">${l.plan}</td><td data-l="Objetivo">${l.objetivo}</td><td data-l="Registro">${DP.ago(l.ts)}</td>
-        <td><label class="sr" for="st-${l.id}">Estado de ${l.nombre}</label><select class="in" id="st-${l.id}" data-st="${l.id}" style="min-height:36px;padding:4px 8px">${ESTADOS.map(function (e) { return h`<option ${DP.raw(e === l.estado ? 'selected' : '')}>${e}</option>`; })}</select></td>
-        <td class="r"><a class="b b--wa b--sm" target="_blank" rel="noopener" href="${DP.wa('52' + l.tel, 'Hola ' + l.nombre.split(' ')[0] + ', te escribimos de Gym Titán por tu registro en la promoción de diciembre. ¿Qué día te acomoda tu clase de prueba?')}">WhatsApp</a></td></tr>`;
-    })}` : h`<tr><td colspan="7"><div class="empty">No hay prospectos en este estado.</div></td></tr>`);
+      return h`<tr><td><span class="dot-st" style="${'background:' + ESTADO_COLOR[l.estado]}"></span><b>${l.nombre}</b></td><td class="num">${l.tel}</td><td class="d-none d-md-table-cell">${l.plan}</td><td class="d-none d-lg-table-cell">${l.objetivo}</td><td class="d-none d-md-table-cell text-body-secondary">${DP.ago(l.ts)}</td>
+        <td><label class="visually-hidden" for="${'st-' + l.id}">Estado de ${l.nombre}</label><select class="form-select form-select-sm" id="${'st-' + l.id}" data-st="${l.id}">${ESTADOS.map(function (e) { return h`<option ${DP.raw(e === l.estado ? 'selected' : '')}>${e}</option>`; })}</select></td>
+        <td class="text-end"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${DP.wa('52' + l.tel, 'Hola ' + l.nombre.split(' ')[0] + ', te escribimos de Gym Titán por tu registro en la promoción de diciembre. ¿Qué día te acomoda tu clase de prueba?')}" aria-label="${'WhatsApp a ' + l.nombre}">${DP.icon('wa')}<span class="d-none d-sm-inline">WhatsApp</span></a></td></tr>`;
+    })}` : h`<tr><td colspan="7"><div class="empty-state">No hay prospectos en este estado.</div></td></tr>`);
   }
   $('.js-filter').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filtro = b.dataset.f; renderPanel(); } });
   $('.js-leads').addEventListener('change', function (e) {
@@ -109,7 +113,7 @@
   function route() {
     var panel = location.hash === '#prospectos';
     $('.view-landing').hidden = panel; $('.view-panel').hidden = !panel;
-    document.body.style.background = panel ? '#f3f4f6' : '#111317';
+    document.body.classList.toggle('is-panel', panel); document.documentElement.setAttribute('data-bs-theme', panel ? 'dark' : 'light');
     if (panel) { renderPanel(); window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', route); route();

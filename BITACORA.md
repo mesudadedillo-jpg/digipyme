@@ -118,3 +118,10 @@
 - Base: se volvieron a incluir acordeón y carrusel en el Bootstrap de apps; regla en `bs.css` que quita el `backdrop-filter` de una navbar con offcanvas en celular (si no, el menú lateral se desborda).
 - Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright a 360, 390 y 1366 px (menú lateral, cotizador de visita con total y duración, enlace a la app, mensaje de WhatsApp, galería con “Lo quiero”, acordeón, carrusel, horario de hoy) sin errores.
 - Lighthouse (celular · PC): 97/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Gym Titán rehecha con Bootstrap
+- Concepto “póster deportivo” claro: blanco, negro y verde lima eléctrico con tipografía condensada gigante. Reloj de la promoción en bloques, franjas animadas, formulario con etiquetas flotantes (form-floating) y objetivo con btn-check, validación de Bootstrap, confirmación con WhatsApp armado; planes en tarjetas con selector de periodo (btn-group) y plan destacado; horario de clases con leyenda de colores; acordeón; botón fijo en celular.
+- Panel de prospectos oscuro: KPIs, embudo apilado por estado (progress-stacked), filtros con conteo, tabla con selector de estado y WhatsApp, CSV.
+- Base: los SVG dentro de botones, insignias y pestañas tienen tamaño por defecto; `.table-responsive` es contenedor posicionado (los textos solo para lectores dentro de tablas ensanchaban la página en celular).
+- Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (reloj, periodo de planes, plan elegido en el formulario, validaciones, registro con HTML escapado, WhatsApp, aparición en el panel abierto en otra pestaña, filtros, cambio de estado, CSV, acordeón) sin errores.
+- Lighthouse (celular · PC): landing 98/100/100/100 · 100/100/100/100; panel 96/100/100/100 · 100/100/100/100.
