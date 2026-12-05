@@ -10,3 +10,5 @@ Menú digital con QR por mesa, pedidos en tiempo real y panel del restaurante.
 **Datos** (localStorage, prefijo `dp:restaurante:`): `productos`, `pedidos`, `ajustes`, `folio`, `carrito`, `misPedidos`. Se sincronizan entre pestañas: abre el menú y la cocina lado a lado.
 
 **Pasar a una base real:** las tablas equivalen a `productos` y `pedidos` (con `items` como JSON). Reemplazar `S.get/S.set` por consultas a Supabase y escuchar cambios con `supabase.channel(...).on('postgres_changes', ...)` para la cocina.
+
+**Diseño (diciembre 2026):** rehecha con Bootstrap 5 (`../../vendor/bootstrap/bootstrap-apps.min.css` + `../_base/bs.css`), tema oscuro “brasas”: portada con chispas y lo más pedido, menú en tarjetas con buscador y categorías fijas, carrito en panel lateral (offcanvas) con cantidades, indicaciones, mesa o para llevar, seguimiento del pedido con barra de progreso, cocina en tablero de tres columnas con tiempos por color, y administración con pestañas, KPIs, más vendidos con barras, ventas por hora, tabla de pedidos, productos con interruptor de disponible, QR por mesa y ajustes.

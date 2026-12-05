@@ -24,21 +24,21 @@
   /* ---------- editor ---------- */
   function renderEditor() {
     var m = M();
-    DP.html($('.js-tpls'), h`${TPLS.map(function (t) { return h`<button type="button" role="radio" class="tpl tpl--${t.id}" aria-checked="${String(m.plantilla === t.id)}" data-tpl="${t.id}"><i></i><span>${t.n}</span></button>`; })}`);
+    DP.html($('.js-tpls'), h`${TPLS.map(function (t) { return h`<div class="col"><input type="radio" class="btn-check" name="tpl" id="${'tpl-' + t.id}" value="${t.id}" data-tplr ${DP.raw(m.plantilla === t.id ? 'checked' : '')}><label class="${'tpl-card tpl--' + t.id}" for="${'tpl-' + t.id}"><i></i><span>${t.n}</span></label></div>`; })}`);
     $('.js-cols').checked = !!m.dos; $('.js-qr').checked = !!m.qr;
     $$('[data-k]').forEach(function (el) { if (document.activeElement !== el) el.value = m[el.dataset.k] || ''; });
     DP.html($('.js-secs'), h`${m.secciones.map(function (s, si) {
-      return h`<div class="sec-ed" data-sec="${s.id}">
-        <div class="sec-ed__head"><input class="in" data-sname value="${s.nombre}" aria-label="Nombre de la sección">
-          <button type="button" class="b b--sm b--icon" data-up="${s.id}" aria-label="Subir sección" ${DP.raw(si === 0 ? 'disabled' : '')}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
-          <button type="button" class="b b--sm b--icon b--bad" data-delsec="${s.id}" aria-label="Eliminar sección ${s.nombre}">${DP.icon('trash')}</button></div>
-        ${s.items.map(function (x) {
-          return h`<div class="item-ed" data-item="${x.id}"><input class="in" data-f="nombre" value="${x.nombre}" aria-label="Platillo">
-            <input class="in num" data-f="precio" type="number" min="0" step="0.5" value="${x.precio}" aria-label="Precio de ${x.nombre}">
-            <button type="button" class="b b--sm b--icon b--ghost b--bad" data-delitem="${x.id}" aria-label="Quitar ${x.nombre}">${DP.icon('x')}</button>
-            <input class="in in--desc" data-f="desc" value="${x.desc}" placeholder="Descripción (opcional)" aria-label="Descripción de ${x.nombre}"></div>`;
+      return h`<div class="card sec-card" data-sec="${s.id}">
+        <div class="card-header"><input class="form-control" data-sname value="${s.nombre}" aria-label="Nombre de la sección">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-up="${s.id}" aria-label="Subir sección" ${DP.raw(si === 0 ? 'disabled' : '')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button type="button" class="btn btn-sm btn-outline-danger" data-delsec="${s.id}" aria-label="${'Eliminar sección ' + s.nombre}">${DP.icon('trash')}</button></div>
+        <div class="card-body py-1 px-2">${s.items.map(function (x) {
+          return h`<div class="item-ed" data-item="${x.id}"><input class="form-control" data-f="nombre" value="${x.nombre}" aria-label="Platillo">
+            <div class="input-group"><span class="input-group-text">$</span><input class="form-control num" data-f="precio" type="number" min="0" step="0.5" value="${x.precio}" aria-label="${'Precio de ' + x.nombre}"></div>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-delitem="${x.id}" aria-label="${'Quitar ' + x.nombre}">${DP.icon('x')}</button>
+            <input class="form-control in--desc" data-f="desc" value="${x.desc}" placeholder="Descripción (opcional)" aria-label="${'Descripción de ' + x.nombre}"></div>`;
         })}
-        <button type="button" class="b b--sm b--ghost" data-additem="${s.id}">+ Platillo</button></div>`;
+        <button type="button" class="btn btn-sm btn-link text-decoration-none px-0" data-additem="${s.id}">+ Platillo</button></div></div>`;
     })}`);
   }
 
@@ -46,7 +46,7 @@
   var qrCache = {};
   function renderSheet() {
     var m = M(), sheet = $('.js-sheet');
-    sheet.className = 'sheet js-sheet t-' + m.plantilla;
+    sheet.className = 'sheet js-sheet t-' + m.plantilla + (sheet.classList.contains('is-swap') ? ' is-swap' : '');
     var waLink = DP.wa(m.whatsapp || '', 'Hola, vi su menú y quiero hacer un pedido.');
     DP.html(sheet, h`<div class="m"><header class="m__head"><h2 class="m__name">${m.negocio || 'Tu negocio'}</h2>${m.eslogan ? h`<p class="m__slogan">${m.eslogan}</p>` : ''}</header>
       <div class="m__body ${m.dos ? 'is-2' : ''}">${m.secciones.map(function (s) {
@@ -86,11 +86,11 @@
   document.addEventListener('change', function (e) {
     if (e.target.classList.contains('js-cols')) { save(function (m) { m.dos = e.target.checked; }); renderSheet(); }
     if (e.target.classList.contains('js-qr')) { save(function (m) { m.qr = e.target.checked; }); renderSheet(); }
+    if (e.target.hasAttribute('data-tplr')) { save(function (m) { m.plantilla = e.target.value; }); renderSheet(); var sh = $('.js-sheet'); sh.classList.remove('is-swap'); void sh.offsetWidth; sh.classList.add('is-swap'); }
   });
   document.addEventListener('click', function (e) {
     var t;
-    if ((t = e.target.closest('[data-tpl]'))) { save(function (m) { m.plantilla = t.dataset.tpl; }); renderEditor(); renderSheet(); }
-    else if ((t = e.target.closest('[data-additem]'))) {
+    if ((t = e.target.closest('[data-additem]'))) {
       var sid = t.dataset.additem, nid = DP.uid();
       save(function (m) { m.secciones.forEach(function (s) { if (s.id === sid) s.items.push({ id: nid, nombre: '', precio: '', desc: '' }); }); });
       renderEditor(); renderSheet(); var f = $('[data-item="' + nid + '"] input'); if (f) f.focus();
@@ -110,7 +110,7 @@
       renderEditor(); renderSheet(); var fs = $('[data-sec="' + ns + '"] [data-sname]'); if (fs) { fs.focus(); fs.select(); }
     }
     else if ((t = e.target.closest('.mob-tabs [data-pane]'))) {
-      $$('.mob-tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); });
+      $$('.mob-tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); b.classList.toggle('active', b === t); });
       $('.studio').dataset.pane = t.dataset.pane; fit(); window.scrollTo(0, 0);
     }
     else if (e.target.closest('.js-print')) { window.print(); }
@@ -126,4 +126,5 @@
 
   DP.demoBar({ label: 'Diseño de menús de ejemplo', store: S, back: '../../#demos', onReset: function () { renderEditor(); renderSheet(); } });
   renderEditor(); renderSheet();
+  document.body.classList.remove('boot');
 })();
