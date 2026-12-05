@@ -144,7 +144,7 @@
         kg.addEventListener('input', function () { imp.value = ''; show(); });
         imp.addEventListener('input', function () { kg.value = imp.value ? Math.round(+imp.value / p.precio * 10000) / 10000 : ''; show(); });
         b.addEventListener('click', function (e) { var x = e.target.closest('[data-kg]'); if (x) { kg.value = x.dataset.kg; imp.value = ''; show(); kg.focus(); } });
-        b.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.parentNode.querySelector('.modal__foot .b--pri').click(); } });
+        b.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.parentNode.querySelector('.dp-modal__foot .b--pri').click(); } });
         show(); setTimeout(function () { kg.select(); }, 40);
       },
       actions: [{ label: 'Cancelar', value: null }, { label: 'Agregar', kind: 'pri', value: function (b) { var v = +$('[name="kg"]', b).value; if (!(v > 0)) { DP.toast('Escribe los kilos', 'bad'); return false; } return v; } }] })
@@ -283,7 +283,7 @@
         if (x.dataset.bill) { rec.value = x.dataset.bill === 'exacto' ? tot : x.dataset.bill; upd(); rec.focus(); }
       });
       b.addEventListener('input', upd); b.addEventListener('change', upd);
-      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); b.parentNode.querySelector('.modal__foot .b--ok').click(); } });
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); b.parentNode.querySelector('.dp-modal__foot .b--ok').click(); } });
       upd(); setTimeout(function () { rec.focus(); }, 40);
     }, actions: [{ label: 'Regresar', value: null }, { label: 'Cobrar e imprimir', kind: 'ok', value: function (b) {
       var d = DP.formData(b);
@@ -327,7 +327,7 @@
   }
   function showTicket(v, fresh) {
     DP.modal({ title: fresh ? 'Venta registrada' : 'Ticket ' + v.f, body: h`${fresh && v.m === 'Efectivo' ? h`<div class="change" style="margin-bottom:14px"><span>Cambio a entregar</span><b class="num">${DP.money(v.cam)}</b></div>` : ''}${ticketHTML(v)}`,
-      onOpen: function (b) { b.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.parentNode.querySelector('.modal__foot .b--pri').click(); } }); },
+      onOpen: function (b) { b.parentNode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); b.parentNode.querySelector('.dp-modal__foot .b--pri').click(); } }); },
       actions: [{ label: 'Imprimir', value: 'print' }, { label: fresh ? 'Nueva venta' : 'Cerrar', kind: 'pri', value: null }] })
       .then(function (r) { if (r === 'print') printHTML(ticketHTML(v)); if (fresh) DP.toast('Venta ' + v.f + ' cobrada', 'ok'); if (view === 'venta') scan.focus(); });
   }

@@ -671,7 +671,7 @@
       var m = $('.js-s-minus', b), p = $('.js-s-plus', b), kb = $('.js-k-book', b);
       if (m) m.addEventListener('click', function () { step(-1); });
       if (p) p.addEventListener('click', function () { step(1); });
-      if (kb) kb.addEventListener('click', function () { dlg.close(); setTimeout(function () { citaForm(null); setTimeout(function () { var s = $('dialog.modal [name="cid"]'); if (s) { s.value = k.id; s.dispatchEvent(new Event('change', { bubbles: true })); } }, 60); }, 30); });
+      if (kb) kb.addEventListener('click', function () { dlg.close(); setTimeout(function () { citaForm(null); setTimeout(function () { var s = $('dialog.dp-modal [name="cid"]'); if (s) { s.value = k.id; s.dispatchEvent(new Event('change', { bubbles: true })); } }, 60); }, 30); });
     } }).then(function (d) {
       if (!d) return;
       if (d === 'del') {

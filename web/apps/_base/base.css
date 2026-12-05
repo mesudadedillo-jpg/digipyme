@@ -177,29 +177,29 @@ textarea.in { min-height: 84px; resize: vertical; }
 .empty svg { width: 56px; height: 56px; margin: 0 auto 10px; opacity: .5; }
 
 /* ---------- modal / hoja ---------- */
-dialog.modal { border: 0; padding: 0; border-radius: var(--r-lg); width: min(560px, calc(100% - 24px)); max-height: min(88dvh, 820px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); }
-dialog.modal::backdrop { background: rgba(8, 14, 28, .5); backdrop-filter: blur(2px); }
-.modal__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 16px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.modal__head h2 { margin: 0; font-size: 1.15rem; flex: 1; }
-.modal__body { padding: 18px; overflow: auto; }
-.modal__foot { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; padding: 14px 18px; background: var(--surface); border-top: 1px solid var(--line); }
-.modal[open] { animation: pop .18s ease-out; display: flex; flex-direction: column; }
+dialog.dp-modal { border: 0; padding: 0; border-radius: var(--r-lg); width: min(560px, calc(100% - 24px)); max-height: min(88dvh, 820px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); }
+dialog.dp-modal::backdrop { background: rgba(8, 14, 28, .5); backdrop-filter: blur(2px); }
+.dp-modal__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 16px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.dp-modal__head h2 { margin: 0; font-size: 1.15rem; flex: 1; }
+.dp-modal__body { padding: 18px; overflow: auto; }
+.dp-modal__foot { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; padding: 14px 18px; background: var(--surface); border-top: 1px solid var(--line); }
+.dp-modal[open] { animation: pop .18s ease-out; display: flex; flex-direction: column; }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
 @media (max-width: 640px) {
-  dialog.modal { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; }
-  .modal__foot .b { flex: 1; }
+  dialog.dp-modal { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; }
+  .dp-modal__foot .b { flex: 1; }
 }
 
 /* ---------- aviso flotante ---------- */
-.toasts { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 100; display: grid; gap: 8px; width: min(420px, calc(100% - 24px)); pointer-events: none; }
-body.has-tabs .toasts { bottom: calc(90px + env(safe-area-inset-bottom)); }
-.toast { padding: 12px 16px; border-radius: 12px; background: #111827; color: #fff; font-weight: 600; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); animation: pop .2s ease-out; display: flex; gap: 10px; align-items: center; }
-.toast--ok { background: #065f46; }
-.toast--bad { background: #991b1b; }
+.dp-toasts { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 100; display: grid; gap: 8px; width: min(420px, calc(100% - 24px)); pointer-events: none; }
+body.has-tabs .dp-toasts { bottom: calc(90px + env(safe-area-inset-bottom)); }
+.dp-toast { padding: 12px 16px; border-radius: 12px; background: #111827; color: #fff; font-weight: 600; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); animation: pop .2s ease-out; display: flex; gap: 10px; align-items: center; }
+.dp-toast--ok { background: #065f46; }
+.dp-toast--bad { background: #991b1b; }
 
 /* ---------- impresión ---------- */
 @media print {
-  .demo-bar, .app-top, .app-tabs, .no-print, .toasts { display: none !important; }
+  .demo-bar, .app-top, .app-tabs, .no-print, .dp-toasts { display: none !important; }
   body { background: #fff; padding-top: 0; }
   .app-main { margin: 0; width: 100%; }
   .card { box-shadow: none; break-inside: avoid; }
@@ -284,21 +284,21 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--brand) 4
 .tbl tbody tr:hover { background: color-mix(in srgb, var(--brand) 5%, transparent); }
 
 /* ventanas: resorte en PC y hoja que sube en celular */
-.modal[open] { animation: dpPop .32s var(--spring); }
+.dp-modal[open] { animation: dpPop .32s var(--spring); }
 @keyframes dpPop { from { opacity: 0; transform: translateY(16px) scale(.96); } }
-dialog.modal::backdrop { backdrop-filter: blur(4px); animation: dpFade .25s ease; }
+dialog.dp-modal::backdrop { backdrop-filter: blur(4px); animation: dpFade .25s ease; }
 @keyframes dpFade { from { opacity: 0; } }
 @media (max-width: 640px) {
-  .modal[open] { animation: dpSheet .34s var(--ease); }
-  .modal__head::before { content: ""; position: absolute; left: 50%; top: 6px; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+  .dp-modal[open] { animation: dpSheet .34s var(--ease); }
+  .dp-modal__head::before { content: ""; position: absolute; left: 50%; top: 6px; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
 }
 @keyframes dpSheet { from { transform: translateY(40%); opacity: .4; } }
 
 /* avisos con ícono y barra de tiempo */
-.toast { position: relative; overflow: hidden; backdrop-filter: blur(10px); animation: dpToast .35s var(--spring); transition: opacity .25s, transform .25s; }
-.toast.is-out { opacity: 0; transform: translateY(10px) scale(.97); }
-.toast__i { width: 20px; height: 20px; flex: none; }
-.toast__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, .45); transform-origin: 0 50%; animation: dpBar 2.8s linear forwards; }
+.dp-toast { position: relative; overflow: hidden; backdrop-filter: blur(10px); animation: dpToast .35s var(--spring); transition: opacity .25s, transform .25s; }
+.dp-toast.is-out { opacity: 0; transform: translateY(10px) scale(.97); }
+.dp-toast__i { width: 20px; height: 20px; flex: none; }
+.dp-toast__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, .45); transform-origin: 0 50%; animation: dpBar 2.8s linear forwards; }
 @keyframes dpToast { from { opacity: 0; transform: translateY(18px) scale(.94); } }
 @keyframes dpBar { to { transform: scaleX(0); } }
 
