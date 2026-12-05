@@ -74,3 +74,14 @@
 - Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio en celular y PC (plantilla, escape de HTML, símbolo, paletas, HEX inválido, contraste bajo y arreglo, letras, botones, secciones, servicios/razones, deshacer/rehacer, recarga, vista PC escalada, logo propio con colores, descargas HTML/SVG/PNG, envío con validaciones, aviso en vivo en el estudio en otra pestaña, estados, notas, CSV, copia al editor, duplicar/renombrar/borrar, reinicio) sin errores de consola. Se corrigió que rehacer se perdiera tras deshacer.
 - Lighthouse (celular · PC): inicio 97/100/100/100 · 100/100/100/100; editor 98 · 100; hoja de marca 99 · 100; estudio 98 · 100 (accesibilidad 100 en todas).
 - Siguiente: rediseño futurista del sitio principal (pedido de Joshua), luego `consultorio`.
+
+## 2026-12-05 · Rediseño futurista del sitio principal (pedido de Joshua)
+- Joshua pidió un sitio más futurista y con animaciones acordes a lo que se promociona. Se rehízo la capa visual sin cambiar el contenido:
+  - Inicio: aurora de luz animada, retícula de neón en perspectiva que avanza, red de partículas conectadas que reacciona al cursor (se pausa fuera de pantalla), título con degradado en movimiento, terminal que “decodifica” los servicios (páginas web, tiendas, apps, menús QR, puntos de venta…), teléfono con inclinación 3D, halo giratorio y órbita de íconos de servicios, contadores que suben.
+  - Cinta “demos en vivo” que corre con enlaces a las 10 apps (se pausa al pasar el mouse o con el teclado).
+  - Encabezado en cápsula de vidrio, subrayado de neón en el menú, barra de progreso de lectura.
+  - Tarjetas de vidrio con luz que sigue al cursor y borde de neón giratorio, servicios numerados (01 // … 12 //) con íconos en tres tonos, demos con barrido de escáner y etiqueta “Pruébalo en vivo”, títulos con destello al aparecer, apariciones con desenfoque escalonado, línea del proceso que se llena y enciende cada paso, formulario con borde de neón vivo, botones con brillo.
+  - Todo se desactiva con “reducir movimiento”; la luz del cursor y la inclinación solo con mouse.
+- Pruebas: sin errores de consola ni desbordes a 360, 390, 768 y 1366 px; menú móvil revisado.
+- Lighthouse del sitio (celular · PC): 100/100/100/100 · 100/100/100/100.
+- Siguiente: `consultorio` (Consultorio Dr. García).
