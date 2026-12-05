@@ -104,3 +104,38 @@
 - Pruebas: recorrido.py de las 11 apps sin errores ni desbordes; recorrido completo del Constructor en celular y PC sin errores.
 - Lighthouse celular · PC: restaurante 100 · 100, barberia 99 · 100, punto-de-venta 99 · 100, tienda 98 · 100, cotizador 99 · 100, taller 99 · 100, constructor 98 · 100, landing-gym 100 · 100, menus 100 · 100, rediseno 100 · 100, sitio-barberia 100 · 100 (accesibilidad, buenas prácticas y SEO 100 en todas).
 - Siguiente: rediseño pantalla por pantalla de cada app (ver PLAN.md, “Rediseño total”), empezando por `restaurante`.
+
+## 2026-12-05 · Apps con Bootstrap: base nueva y El Fogón rehecho
+- Joshua aclaró que quería las apps **rehechas por completo con Bootstrap**, no retocadas. Se armó la base: `vendor/bootstrap/bootstrap-apps.min.css` (compilado a la medida, `herramientas/bootstrap/apps.scss`) + `_base/bs.css` que conecta el color de cada app (`--brand`, `--brand-rgb`, `--brand-ink`, `--brand-text`) con botones, pills, formularios, progreso y listas de Bootstrap; navegación `.app-nav` con pestañas abajo en celular; barra de demo, ventanas y avisos. En `_base` se renombraron `.modal`/`.toast` a `.dp-modal`/`.dp-toast` para no chocar con Bootstrap (las apps viejas siguen funcionando igual).
+- **El Fogón** rehecho desde cero: tema oscuro “brasas” (carbón, naranja fuego y ámbar, títulos con serifa tipo slab), portada con chispas animadas y “lo más pedido hoy”, buscador y categorías fijos, menú en tarjetas de Bootstrap, carrito en panel lateral (offcanvas) con cantidades, indicaciones, mesa o para llevar con validación, seguimiento con barra de progreso animada, cocina en tablero de tres columnas con tiempos por color, administración con pestañas, KPIs con ícono, más vendidos con barras, ventas por hora con barras de fuego, tabla de pedidos, productos con interruptores, QR por mesa y ajustes.
+- Correcciones de base encontradas en las pruebas: la barra inferior quedaba arriba por el `backdrop-filter` del encabezado; el espacio inferior lo anulaba `py-3`; la barra de demo tapaba el panel lateral.
+- Pruebas: recorrido.py sin errores; recorrido Playwright propio en celular y PC (filtros, búsqueda con HTML escapado, agregar/quitar, agotado, carrito con nota escapada, validación de nombre, envío a cocina, cocina en otra pestaña con avance de estados reflejado en el seguimiento, WhatsApp, CSV, alta/edición/disponible/borrado de producto con validación, QR por mesa, ajustes, mesa por QR, cerrado y reinicio) sin errores; las otras 10 apps siguen sin errores ni desbordes y el Constructor pasa su recorrido.
+- Lighthouse El Fogón (celular · PC): 97/100/100/100 · 100/100/100/100 (#admin 96–97 · 100).
+- Siguiente: rehacer `barberia` con Bootstrap.
+
+## 2026-12-05 · Blade & Co (página) rehecha con Bootstrap
+- Concepto “barbería de autor”: negro carbón, latón y crema con títulos tipo Didot. Navbar con menú lateral en celular, portada con estado abierto/cerrado en vivo y carrusel de trabajos en marco de arco con poste de barbería animado, cinta de servicios, servicios como lista con casillas y resumen de visita fijo (barbero, día, total, duración, enlace a la app con los servicios elegidos y WhatsApp), equipo en tarjetas, galería en mosaico con vista ampliada, horario y ubicación en tarjetas de papel, preguntas en acordeón de Bootstrap.
+- Base: se volvieron a incluir acordeón y carrusel en el Bootstrap de apps; regla en `bs.css` que quita el `backdrop-filter` de una navbar con offcanvas en celular (si no, el menú lateral se desborda).
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright a 360, 390 y 1366 px (menú lateral, cotizador de visita con total y duración, enlace a la app, mensaje de WhatsApp, galería con “Lo quiero”, acordeón, carrusel, horario de hoy) sin errores.
+- Lighthouse (celular · PC): 97/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Gym Titán rehecha con Bootstrap
+- Concepto “póster deportivo” claro: blanco, negro y verde lima eléctrico con tipografía condensada gigante. Reloj de la promoción en bloques, franjas animadas, formulario con etiquetas flotantes (form-floating) y objetivo con btn-check, validación de Bootstrap, confirmación con WhatsApp armado; planes en tarjetas con selector de periodo (btn-group) y plan destacado; horario de clases con leyenda de colores; acordeón; botón fijo en celular.
+- Panel de prospectos oscuro: KPIs, embudo apilado por estado (progress-stacked), filtros con conteo, tabla con selector de estado y WhatsApp, CSV.
+- Base: los SVG dentro de botones, insignias y pestañas tienen tamaño por defecto; `.table-responsive` es contenedor posicionado (los textos solo para lectores dentro de tablas ensanchaban la página en celular).
+- Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (reloj, periodo de planes, plan elegido en el formulario, validaciones, registro con HTML escapado, WhatsApp, aparición en el panel abierto en otra pestaña, filtros, cambio de estado, CSV, acordeón) sin errores.
+- Lighthouse (celular · PC): landing 98/100/100/100 · 100/100/100/100; panel 96/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Diseñador de menús rehecho con Bootstrap
+- Concepto “estudio gráfico”: papel cálido, tinta y rojo jitomate. Navbar oscura, editor en acordeón de 3 pasos (tarjetas de plantilla con btn-check, interruptores, datos del negocio, secciones como tarjetas con platillos y precio en input-group), hoja carta sobre mesa de corte con animación al cambiar de estilo; en celular pestañas Editar/Ver y barra inferior de acciones. Se conservaron los 4 estilos del menú.
+- Se ocultó el estudio hasta el primer render (clase `boot`) porque el llenado del editor provocaba un salto de diseño (CLS 0.75).
+- Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (plantilla, columnas, QR, nombre con HTML escapado, agregar/editar/quitar platillo con precio decimal, nueva sección, subir y borrar sección, compartir por WhatsApp, vista en celular, persistencia tras recarga) sin errores.
+- Lighthouse (celular · PC): 98/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Antes y después rehecha con Bootstrap
+- Con el lenguaje futurista de DigiPyme: comparador en marco de navegador/teléfono con manija de neón y barra de dirección, selector de dispositivo (btn-group), puntajes que suben con barras animadas al hacer scroll, tabla de cambios y nuevo formulario “Revisar mi página” (validación de Bootstrap, preocupaciones con btn-check, WhatsApp armado). Las dos páginas de ejemplo (2011 y rediseño) se conservan.
+- Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (comparador, cambio a celular, puntajes animados, validación y mensaje de WhatsApp) sin errores.
+- Lighthouse (celular · PC): 98/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Vercel
+- El proyecto nuevo de Vercel daba 404 porque buscaba el sitio en la raíz del repositorio. Se agregó `vercel.json` (sin compilación, publica `web/`, mismas redirecciones y cabeceras que Netlify).

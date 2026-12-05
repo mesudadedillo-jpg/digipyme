@@ -78,50 +78,72 @@
       case 'Bebidas': shape = '<path d="M34 24h28l-4 50H38z" fill="#fff" opacity=".7"/><path d="M36 40h24l-3 32H39z" fill="' + b + '"/><rect x="52" y="14" width="3" height="30" rx="1.5" fill="#fff" transform="rotate(14 53 30)"/>'; break;
       default: shape = '<ellipse cx="48" cy="66" rx="30" ry="8" fill="#fff"/><path d="M28 64l6-26h28l6 26z" fill="#f2c26b"/><path d="M34 38h28l-2-6H36z" fill="' + b + '"/>';
     }
-    return DP.raw('<svg viewBox="0 0 96 96" role="img" aria-label="' + DP.esc(p.nombre) + '"><rect width="96" height="96" fill="' + a + '"/><circle cx="80" cy="14" r="22" fill="#fff" opacity=".25"/>' + shape + '</svg>');
+    return DP.raw('<svg viewBox="0 0 96 96" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + DP.esc(p.nombre) + '"><rect width="96" height="96" fill="' + a + '"/><circle cx="80" cy="14" r="22" fill="#fff" opacity=".25"/>' + shape + '</svg>');
   }
 
   /* =====================================================
      MENÚ CLIENTE
      ===================================================== */
   var catSel = 'Todo', query = '';
+  var ICO = {
+    plus: DP.raw('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'),
+    minus: DP.raw('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>'),
+    edit: DP.raw('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>'),
+    trash: DP.raw('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'),
+    clock: DP.raw('<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')
+  };
   function renderHeader() {
     var a = settings();
     $$('.js-name').forEach(function (el) { el.textContent = a.nombre; });
     $('.js-horario').textContent = a.horario;
-    var open = $('.js-open'); open.textContent = a.abierto ? 'Abierto' : 'Cerrado por ahora'; open.className = 'js-open badge ' + (a.abierto ? 'badge--ok' : 'badge--bad');
+    var open = $('.js-open'); open.textContent = a.abierto ? 'Abierto' : 'Cerrado por ahora'; open.className = 'badge rounded-pill js-open ' + (a.abierto ? 'text-bg-success' : 'text-bg-danger');
     $('.js-mesa-badge').textContent = MESA ? 'Mesa ' + MESA : 'Pedido para llevar';
     document.title = a.nombre + ' · Menú QR, pedidos y cocina | Demo DigiPyme';
   }
+  function renderStars() {
+    var cnt = {}; S.get('pedidos', []).forEach(function (o) { o.items.forEach(function (i) { cnt[i.pid] = (cnt[i.pid] || 0) + i.cant; }); });
+    var top = prods().filter(function (p) { return p.disponible; }).sort(function (a, b) { return (cnt[b.id] || 0) - (cnt[a.id] || 0); }).slice(0, 3);
+    DP.html($('.js-stars'), h`${top.map(function (p, i) {
+      return h`<button type="button" class="star-dish" data-inc="${p.id}" aria-label="${'Agregar ' + p.nombre}"><span class="star-dish__n">${i + 1}</span><span class="star-dish__art">${dishArt(p)}</span><span class="flex-grow-1 text-start"><b>${p.nombre}</b><small class="d-block">${DP.money(p.precio)}</small></span><span class="star-dish__add">${ICO.plus}</span></button>`;
+    })}`);
+  }
   function renderCats() {
-    DP.html($('.js-cats'), h`${['Todo'].concat(CATS).map(function (c) { return h`<button type="button" class="chip" aria-pressed="${String(c === catSel)}" data-cat="${c}">${c}</button>`; })}`);
+    DP.html($('.js-cats'), h`${['Todo'].concat(CATS).map(function (c) { return h`<button type="button" class="${'nav-link' + (c === catSel ? ' active' : '')}" aria-pressed="${String(c === catSel)}" data-cat="${c}">${c}</button>`; })}`);
+  }
+  function stepper(p, cant, size) {
+    return h`<div class="${'btn-group stepper ' + (size || '')}" role="group" aria-label="${'Cantidad de ' + p.nombre}"><button type="button" class="btn btn-outline-primary" data-dec="${p.id}" aria-label="Quitar uno">${ICO.minus}</button><output class="btn btn-outline-primary disabled num" aria-live="polite">${cant}</output><button type="button" class="btn btn-primary" data-inc="${p.id}" aria-label="Agregar uno">${ICO.plus}</button></div>`;
   }
   function renderMenu() {
     var cart = S.get('carrito', []), q = DP.norm(query);
     var list = prods().filter(function (p) { return (catSel === 'Todo' || p.cat === catSel) && (!q || DP.norm(p.nombre + ' ' + p.desc).indexOf(q) >= 0); });
-    if (!list.length) { DP.html($('.js-menu'), h`<div class="empty">${DP.icon('search')}<p>No encontramos “${query}”. Prueba con otra palabra.</p></div>`); return; }
+    if (!list.length) { DP.html($('.js-menu'), h`<div class="empty-state">${DP.icon('search')}<p>No encontramos “${query}”. Prueba con otra palabra.</p></div>`); return; }
     var html = CATS.filter(function (c) { return list.some(function (p) { return p.cat === c; }); }).map(function (c) {
-      return h`<h2 class="menu-cat">${c}</h2><div class="dishes">${list.filter(function (p) { return p.cat === c; }).map(function (p) {
+      var items = list.filter(function (p) { return p.cat === c; });
+      return h`<section class="menu-sec" aria-label="${c}"><div class="menu-sec__head"><h2>${c}</h2><span class="badge rounded-pill tag-fire">${items.length}</span></div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">${items.map(function (p) {
         var inCart = cart.filter(function (x) { return x.pid === p.id; })[0];
-        var ctrl = !p.disponible ? h`<span class="badge">Agotado</span>`
-          : inCart ? h`<div class="stepper" aria-label="Cantidad de ${p.nombre}"><button type="button" data-dec="${p.id}" aria-label="Quitar uno">${DP.icon('minus')}</button><output>${inCart.cant}</output><button type="button" data-inc="${p.id}" aria-label="Agregar uno">${DP.icon('plus')}</button></div>`
-          : h`<button type="button" class="b b--pri b--sm" data-inc="${p.id}" aria-label="Agregar ${p.nombre}">${DP.icon('plus')} Agregar</button>`;
-        return h`<article class="dish ${p.disponible ? '' : 'is-off'}"><div class="dish__img">${dishArt(p)}</div><div>
-          <h3>${p.nombre} ${p.tags.map(function (t) { return h`<span class="badge ${t === 'Picante' ? 'badge--bad' : 'badge--brand'}">${t}</span>`; })}</h3>
-          <p>${p.desc}</p><div class="dish__foot"><span class="dish__price num">${DP.money(p.precio)}</span>${ctrl}</div></div></article>`;
-      })}</div>`;
+        var ctrl = !p.disponible ? h`<span class="badge badge-off">Agotado</span>`
+          : inCart ? stepper(p, inCart.cant, 'btn-group-sm')
+          : h`<button type="button" class="btn btn-primary btn-sm" data-inc="${p.id}" aria-label="${'Agregar ' + p.nombre}">${ICO.plus}Agregar</button>`;
+        return h`<div class="col"><article class="${'card dish lift h-100' + (p.disponible ? '' : ' is-off') + (inCart ? ' in-cart' : '')}"><div class="dish__art">${dishArt(p)}</div>
+          <div class="card-body d-flex flex-column"><h3 class="h6 dish__name">${p.nombre}</h3>
+          <div class="d-flex flex-wrap gap-1 mb-1">${p.tags.map(function (t) { return h`<span class="${'badge rounded-pill ' + (t === 'Picante' ? 'text-bg-danger' : t === 'Nuevo' ? 'text-bg-warning' : 'tag-fire')}">${t}</span>`; })}</div>
+          <p class="small text-body-secondary mb-2">${p.desc}</p>
+          <div class="d-flex align-items-center justify-content-between gap-2 mt-auto"><span class="dish__price num">${DP.money(p.precio)}</span>${ctrl}</div></div></article></div>`;
+      })}</div></section>`;
     });
     DP.html($('.js-menu'), h`${html}`);
   }
   function addToCart(pid, delta) {
     if (!settings().abierto) { DP.toast('Por ahora no estamos recibiendo pedidos', 'bad'); return; }
-    var p = prods().filter(function (x) { return x.id === pid; })[0]; if (!p) return;
+    var p = prods().filter(function (x) { return x.id === pid; })[0]; if (!p || !p.disponible) return;
     S.update('carrito', function (c) {
       var l = c.filter(function (x) { return x.pid === pid; })[0];
       if (!l && delta > 0) c.push({ pid: pid, cant: 1, nota: '' });
       else if (l) { l.cant += delta; if (l.cant <= 0) c = c.filter(function (x) { return x !== l; }); }
       return c;
     }, []);
+    if (delta > 0) { var fab = $('.js-cartbar'); fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
   }
   function cartLines() {
     var P = prods();
@@ -129,77 +151,64 @@
   }
   function renderCartBar() {
     var lines = cartLines(), n = lines.reduce(function (a, l) { return a + l.cant; }, 0);
-    var bar = $('.js-cartbar'); bar.hidden = !n || location.hash.replace('#', '') && location.hash !== '#menu';
+    var bar = $('.js-cartbar'); bar.hidden = !n || (location.hash && location.hash !== '#menu');
     $('.js-cart-n').textContent = n;
     $('.js-cart-total').textContent = DP.money(lines.reduce(function (a, l) { return a + l.cant * l.p.precio; }, 0));
   }
-  function openCart() {
-    var body = document.createElement('div');
-    function draw() {
-      var lines = cartLines(); if (!lines.length) { DP.html(body, h`<div class="empty">${DP.icon('cart')}<p>Tu pedido está vacío.</p></div>`); return; }
-      var total = lines.reduce(function (a, l) { return a + l.cant * l.p.precio; }, 0);
-      DP.html(body, h`${lines.map(function (l) {
-        return h`<div class="cart-line"><div><b>${l.p.nombre}</b><div class="muted small num">${DP.money(l.p.precio)} c/u</div></div>
-          <div class="stepper"><button type="button" data-dec="${l.p.id}" aria-label="Quitar uno">${DP.icon('minus')}</button><output>${l.cant}</output><button type="button" data-inc="${l.p.id}" aria-label="Agregar uno">${DP.icon('plus')}</button></div>
-          <input class="in" data-note="${l.p.id}" value="${l.nota}" placeholder="Indicaciones (ej. sin cebolla)" aria-label="Indicaciones para ${l.p.nombre}"></div>`;
-      })}
-      <div class="cart-total"><span>Total</span><span class="num">${DP.money(total)}</span></div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-      <div class="opt" role="radiogroup" aria-label="Tipo de pedido">
-        <label><input type="radio" name="tipo" value="mesa" ${DP.raw(MESA ? 'checked' : '')}><span>En mesa</span></label>
-        <label><input type="radio" name="tipo" value="llevar" ${DP.raw(MESA ? '' : 'checked')}><span>Para llevar</span></label>
+  var cartTipo = MESA ? 'mesa' : 'llevar';
+  function renderCart() {
+    var body = $('.js-cart-body'), foot = $('.js-cart-foot'), lines = cartLines();
+    if (!lines.length) { DP.html(body, h`<div class="empty-state">${DP.icon('cart')}<p>Tu pedido está vacío.<br>Agrega algo del menú.</p></div>`); DP.html(foot, h``); return; }
+    var focus = document.activeElement && document.activeElement.closest('.js-cart-body, .js-cart-foot') ? document.activeElement : null;
+    var keep = focus && (focus.name || focus.dataset.note) ? { name: focus.name, note: focus.dataset.note, pos: focus.selectionStart } : null;
+    var total = lines.reduce(function (a, l) { return a + l.cant * l.p.precio; }, 0);
+    var oldF = { cliente: ($('[name=cliente]', foot) || {}).value || '', nota: ($('[name=nota]', foot) || {}).value || '', mesa: ($('[name=mesa]', foot) || {}).value || String(MESA || 1) };
+    DP.html(body, h`<ul class="list-group list-group-flush cart-list">${lines.map(function (l) {
+      return h`<li class="list-group-item px-0"><div class="d-flex gap-3 align-items-center"><span class="cart-art">${dishArt(l.p)}</span>
+        <div class="flex-grow-1 min-w-0"><b class="d-block">${l.p.nombre}</b><span class="small text-body-secondary num">${DP.money(l.p.precio)} c/u · ${DP.money(l.p.precio * l.cant)}</span></div>${stepper(l.p, l.cant, 'btn-group-sm')}</div>
+        <label class="visually-hidden" for="${'nt-' + l.p.id}">${'Indicaciones para ' + l.p.nombre}</label><input class="form-control form-control-sm mt-2" id="${'nt-' + l.p.id}" data-note="${l.p.id}" value="${l.nota}" placeholder="Indicaciones (ej. sin cebolla)"></li>`;
+    })}</ul>`);
+    DP.html(foot, h`<div class="d-flex justify-content-between align-items-baseline mb-3"><span class="text-body-secondary">Total</span><b class="cart-total num">${DP.money(total)}</b></div>
+      <div class="btn-group w-100 mb-3" role="radiogroup" aria-label="Tipo de pedido">
+        <input type="radio" class="btn-check" name="tipo" id="t-mesa" value="mesa" ${DP.raw(cartTipo === 'mesa' ? 'checked' : '')}><label class="btn btn-outline-primary" for="t-mesa">En mesa</label>
+        <input type="radio" class="btn-check" name="tipo" id="t-llevar" value="llevar" ${DP.raw(cartTipo === 'llevar' ? 'checked' : '')}><label class="btn btn-outline-primary" for="t-llevar">Para llevar</label>
       </div>
-      <div class="js-tipo-mesa" style="margin-top:12px" ${DP.raw(MESA ? '' : 'hidden')}><label class="field"><span>Número de mesa</span><select class="in" name="mesa">${Array.from({ length: settings().mesas || 12 }, function (_, i) { return h`<option ${DP.raw(i + 1 === MESA ? 'selected' : '')}>${i + 1}</option>`; })}</select></label></div>
-      <div class="js-tipo-llevar" style="margin-top:12px" ${DP.raw(MESA ? 'hidden' : '')}><label class="field"><span>Tu nombre</span><input class="in" name="cliente" autocomplete="name" placeholder="Para llamarte cuando esté listo"></label></div>
-      <label class="field"><span>Comentario general (opcional)</span><input class="in" name="nota" placeholder="Ej. traer salsas aparte"></label>`);
+      ${cartTipo === 'mesa' ? h`<div class="mb-2"><label class="form-label small" for="c-mesa">Número de mesa</label><select class="form-select" id="c-mesa" name="mesa">${Array.from({ length: settings().mesas || 12 }, function (_, i) { return h`<option ${DP.raw(String(i + 1) === oldF.mesa ? 'selected' : '')}>${i + 1}</option>`; })}</select></div>`
+        : h`<div class="mb-2"><label class="form-label small" for="c-cli">Tu nombre</label><input class="form-control" id="c-cli" name="cliente" autocomplete="name" value="${oldF.cliente}" placeholder="Para llamarte cuando esté listo"><div class="invalid-feedback">Escribe tu nombre para el pedido.</div></div>`}
+      <div class="mb-3"><label class="form-label small" for="c-nota">Comentario general (opcional)</label><input class="form-control" id="c-nota" name="nota" value="${oldF.nota}" placeholder="Ej. traer salsas aparte"></div>
+      <div class="d-grid gap-2"><button type="button" class="btn btn-primary btn-lg" data-send="app">Enviar a cocina · ${DP.money(total)}</button><button type="button" class="btn btn-wa" data-send="wa">${DP.icon('wa')}Pedir por WhatsApp</button></div>`);
+    if (keep) { var el = keep.note ? $('[data-note="' + keep.note + '"]') : $('.js-cart-foot [name="' + keep.name + '"]'); if (el) { el.focus(); try { el.setSelectionRange(keep.pos, keep.pos); } catch (e) {} } }
+  }
+  function sendOrder(via) {
+    var lines = cartLines(); if (!lines.length) return;
+    var foot = $('.js-cart-foot'), cli = $('[name=cliente]', foot);
+    var d = { mesa: cartTipo === 'mesa' ? +$('[name=mesa]', foot).value : null, cliente: cli ? cli.value.trim() : '', nota: $('[name=nota]', foot).value.trim() };
+    if (cartTipo === 'llevar' && !d.cliente) { cli.classList.add('is-invalid'); cli.focus(); return; }
+    var items = lines.map(function (l) { return { pid: l.p.id, nombre: l.p.nombre, precio: l.p.precio, costo: l.p.costo, cant: l.cant, nota: l.nota }; });
+    if (via === 'wa') {
+      var txt = 'Hola, quiero pedir:\n' + items.map(function (i) { return '• ' + i.cant + ' × ' + i.nombre + (i.nota ? ' (' + i.nota + ')' : ''); }).join('\n') +
+        '\nTotal: ' + DP.money(items.reduce(function (a, i) { return a + i.precio * i.cant; }, 0)) + (d.mesa ? '\nMesa ' + d.mesa : '\nPara llevar a nombre de ' + d.cliente) + (d.nota ? '\nNota: ' + d.nota : '');
+      window.open(DP.wa(settings().whatsapp, txt), '_blank', 'noopener');
+      return;
     }
-    draw();
-    body.addEventListener('click', function (e) {
-      var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
-      if (inc) { addToCart(inc.dataset.inc, 1); draw(); } else if (dec) { addToCart(dec.dataset.dec, -1); draw(); }
-    });
-    body.addEventListener('change', function (e) {
-      if (e.target.name === 'tipo') { $('.js-tipo-mesa', body).hidden = e.target.value !== 'mesa'; $('.js-tipo-llevar', body).hidden = e.target.value !== 'llevar'; }
-      if (e.target.dataset.note) S.update('carrito', function (c) { c.forEach(function (l) { if (l.pid === e.target.dataset.note) l.nota = e.target.value; }); return c; }, []);
-    });
-    function collect() {
-      var lines = cartLines(); if (!lines.length) return false;
-      var tipo = $('input[name="tipo"]:checked', body).value;
-      var cliente = $('input[name="cliente"]', body).value.trim();
-      if (tipo === 'llevar' && !cliente) { DP.toast('Escribe tu nombre para el pedido', 'bad'); $('input[name="cliente"]', body).focus(); return false; }
-      return { tipo: tipo, mesa: tipo === 'mesa' ? +$('select[name="mesa"]', body).value : null, cliente: cliente, nota: $('input[name="nota"]', body).value.trim(), lines: lines };
-    }
-    DP.modal({
-      title: 'Tu pedido', body: body,
-      actions: [
-        { label: 'Pedir por WhatsApp', kind: 'wa', value: function () { var d = collect(); return d ? { via: 'wa', d: d } : false; } },
-        { label: 'Enviar a cocina', kind: 'pri', value: function () { var d = collect(); return d ? { via: 'app', d: d } : false; } }
-      ]
-    }).then(function (r) {
-      if (!r) return;
-      var d = r.d, items = d.lines.map(function (l) { return { pid: l.p.id, nombre: l.p.nombre, precio: l.p.precio, costo: l.p.costo, cant: l.cant, nota: l.nota }; });
-      if (r.via === 'wa') {
-        var txt = 'Hola, quiero pedir:\n' + items.map(function (i) { return '• ' + i.cant + ' × ' + i.nombre + (i.nota ? ' (' + i.nota + ')' : ''); }).join('\n') +
-          '\nTotal: ' + DP.money(items.reduce(function (a, i) { return a + i.precio * i.cant; }, 0)) + (d.mesa ? '\nMesa ' + d.mesa : '\nPara llevar a nombre de ' + d.cliente) + (d.nota ? '\nNota: ' + d.nota : '');
-        window.open(DP.wa(settings().whatsapp, txt), '_blank', 'noopener');
-        return;
-      }
-      var folio = S.update('folio', function (f) { return (f || 100) + 1; });
-      var o = order(folio, d.mesa, d.cliente, items, d.nota, 'nuevo', Date.now());
-      S.update('pedidos', function (l) { l.push(o); return l; }, []);
-      S.update('misPedidos', function (l) { l.push(o.id); return l.slice(-3); }, []);
-      S.set('carrito', []);
-      DP.toast('¡Pedido #' + folio + ' enviado a cocina!', 'ok');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    var folio = S.update('folio', function (f) { return (f || 100) + 1; });
+    var o = order(folio, d.mesa, d.cliente, items, d.nota, 'nuevo', Date.now());
+    S.update('pedidos', function (l) { l.push(o); return l; }, []);
+    S.update('misPedidos', function (l) { l.push(o.id); return l.slice(-3); }, []);
+    S.set('carrito', []);
+    var oc = window.bootstrap && bootstrap.Offcanvas.getInstance($('#cart')); if (oc) oc.hide();
+    DP.toast('¡Pedido #' + folio + ' enviado a cocina!', 'ok');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function renderTracking() {
     var mine = S.get('misPedidos', []), all = S.get('pedidos', []);
     var active = all.filter(function (o) { return mine.indexOf(o.id) >= 0 && o.estado !== 'entregado' && o.estado !== 'cancelado'; });
     DP.html($('.js-tracking'), h`${active.map(function (o) {
-      var idx = ESTADOS.indexOf(o.estado);
-      return h`<div class="track" role="status"><div class="row row--between"><b>Tu pedido #${o.folio}</b><span class="badge badge--ok">${ESTADO_TXT[o.estado]}</span></div>
-        <div class="track__steps">${ESTADOS.map(function (s, i) { return h`<div class="track__step ${i < idx ? 'is-done' : i === idx ? 'is-done is-now' : ''}">${ESTADO_TXT[s]}</div>`; })}</div></div>`;
+      var idx = ESTADOS.indexOf(o.estado), pct = [20, 55, 100][idx] || 100;
+      return h`<div class="card track mb-4" role="status"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2 gap-2"><b>Tu pedido #${o.folio}</b><span class="badge rounded-pill text-bg-success">${ESTADO_TXT[o.estado]}</span></div>
+        <div class="progress mb-2" role="progressbar" aria-label="${'Avance del pedido ' + o.folio}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="${'progress-bar' + (o.estado !== 'listo' ? ' progress-bar-striped progress-bar-animated' : ' bg-success')}" style="${'width:' + pct + '%'}"></div></div>
+        <div class="d-flex justify-content-between small track__steps">${ESTADOS.slice(0, 3).map(function (s, i) { return h`<span class="${i <= idx ? 'is-done' : ''}">${ESTADO_TXT[s]}</span>`; })}</div></div></div>`;
     })}`);
   }
 
@@ -216,16 +225,17 @@
     var next = { nuevo: ['preparando', 'Empezar'], preparando: ['listo', 'Marcar listo'], listo: ['entregado', 'Entregado'] };
     var titles = { nuevo: 'Nuevos', preparando: 'Preparando', listo: 'Listos para entregar' };
     DP.html($('.js-kboard'), h`${Object.keys(cols).map(function (k) {
-      return h`<div class="kcol" data-col="${k}"><h2>${titles[k]} <span class="badge">${cols[k].length}</span></h2>
-        ${cols[k].length ? cols[k].map(function (o) {
-          var min = (Date.now() - o.ts) / 60e3, cls = min > 25 ? 'age--bad' : min > 15 ? 'age--warn' : '';
-          return h`<article class="ticket"><div class="ticket__head"><span class="ticket__folio">#${o.folio}</span><span class="small ${cls}">${DP.ago(o.ts)}</span></div>
-            <div class="row small"><span class="badge badge--brand">${o.mesa ? 'Mesa ' + o.mesa : 'Para llevar · ' + o.cliente}</span></div>
-            <ul>${o.items.map(function (i) { return h`<li><b>${i.cant}×</b> ${i.nombre}${i.nota ? h`<small>${i.nota}</small>` : ''}</li>`; })}</ul>
-            ${o.nota ? h`<div class="ticket__note">${o.nota}</div>` : ''}
-            <div class="row"><button type="button" class="b ${k === 'listo' ? 'b--ok' : 'b--pri'} b--sm" data-move="${o.id}" data-to="${next[k][0]}">${next[k][1]}</button>
-            ${k === 'nuevo' ? h`<button type="button" class="b b--ghost b--sm b--bad" data-move="${o.id}" data-to="cancelado">Cancelar</button>` : ''}</div></article>`;
-        }) : h`<p class="muted small" style="margin:6px">Sin pedidos</p>`}</div>`;
+      return h`<div class="col-lg-4 kcol" data-col="${k}"><div class="${'kcol__in kcol--' + k}"><div class="kcol__head"><h2 class="h6 mb-0">${titles[k]}</h2><span class="badge rounded-pill">${cols[k].length}</span></div>
+        <div class="kcol__list">${cols[k].length ? cols[k].map(function (o) {
+          var min = (Date.now() - o.ts) / 60e3, cls = min > 25 ? 'text-bg-danger' : min > 15 ? 'text-bg-warning' : 'text-bg-secondary';
+          return h`<article class="card ticket"><div class="card-body p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2"><span class="ticket__folio">#${o.folio}</span><span class="${'badge ' + cls}">${ICO.clock} ${DP.ago(o.ts)}</span></div>
+            <span class="badge tag-fire mb-2">${o.mesa ? 'Mesa ' + o.mesa : 'Para llevar · ' + o.cliente}</span>
+            <ul class="list-unstyled ticket__items mb-2">${o.items.map(function (i) { return h`<li><b>${i.cant}×</b> ${i.nombre}${i.nota ? h`<small class="d-block">↳ ${i.nota}</small>` : ''}</li>`; })}</ul>
+            ${o.nota ? h`<div class="alert alert-warning py-2 px-3 small mb-2">${o.nota}</div>` : ''}
+            <div class="d-flex gap-2"><button type="button" class="${'btn btn-sm flex-grow-1 ' + (k === 'listo' ? 'btn-success' : 'btn-primary')}" data-move="${o.id}" data-to="${next[k][0]}">${next[k][1]}</button>
+            ${k === 'nuevo' ? h`<button type="button" class="btn btn-sm btn-outline-danger" data-move="${o.id}" data-to="cancelado">Cancelar</button>` : ''}</div></div></article>`;
+        }) : h`<p class="text-body-secondary small text-center py-4 mb-0">Sin pedidos</p>`}</div></div></div>`;
     })}`);
     var newest = cols.nuevo.length ? cols.nuevo[cols.nuevo.length - 1].id : null;
     if (lastNew !== null && newest && newest !== lastNew && location.hash === '#cocina') beep();
@@ -247,55 +257,58 @@
      ADMINISTRACIÓN
      ===================================================== */
   var aTab = 'resumen';
+  var BADGE = { nuevo: 'text-bg-primary', preparando: 'text-bg-warning', listo: 'text-bg-success', entregado: 'text-bg-secondary', cancelado: 'text-bg-danger' };
   function todays() { var k = DP.dayKey(); return S.get('pedidos', []).filter(function (o) { return DP.dayKey(o.ts) === k && o.estado !== 'cancelado'; }); }
   function renderSummary() {
     var t = todays(), sold = t.filter(function (o) { return o.estado === 'entregado'; });
     var venta = sold.reduce(function (a, o) { return a + o.total; }, 0);
     var costo = sold.reduce(function (a, o) { return a + o.items.reduce(function (b, i) { return b + (i.costo || 0) * i.cant; }, 0); }, 0);
-    var kpi = function (l, v, hint) { return h`<div class="kpi"><div class="kpi__label">${l}</div><div class="kpi__value">${v}</div><div class="kpi__hint">${hint}</div></div>`; };
+    var ic = { v: '<path d="M12 3v18M17 7H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>', t: '<path d="M3 4h2l2.4 11h11.2L21 8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>', g: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>', p: '<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3 0-6 1-9z"/>' };
+    var kpi = function (k, l, v, hint) { return h`<div class="col"><div class="card kpi-fire h-100"><div class="card-body"><span class="kpi-fire__ic" aria-hidden="true">${DP.raw('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ic[k] + '</svg>')}</span><div class="small text-body-secondary">${l}</div><div class="kpi-fire__v num">${v}</div><div class="small text-body-secondary">${hint}</div></div></div></div>`; };
     DP.html($('.js-kpis'), h`${[
-      kpi('Ventas de hoy', DP.money(venta), sold.length + ' pedidos cobrados'),
-      kpi('Ticket promedio', DP.money(sold.length ? venta / sold.length : 0), 'por pedido'),
-      kpi('Ganancia estimada', DP.money(venta - costo), venta ? Math.round((venta - costo) / venta * 100) + '% de margen' : '—'),
-      kpi('En proceso', String(t.length - sold.length), 'pedidos en cocina')
+      kpi('v', 'Ventas de hoy', DP.money(venta), sold.length + ' pedidos cobrados'),
+      kpi('t', 'Ticket promedio', DP.money(sold.length ? venta / sold.length : 0), 'por pedido'),
+      kpi('g', 'Ganancia estimada', DP.money(venta - costo), venta ? Math.round((venta - costo) / venta * 100) + '% de margen' : '—'),
+      kpi('p', 'En proceso', String(t.length - sold.length), 'pedidos en cocina')
     ]}`);
     var cnt = {};
     t.forEach(function (o) { o.items.forEach(function (i) { cnt[i.nombre] = (cnt[i.nombre] || 0) + i.cant; }); });
     var top = Object.keys(cnt).map(function (k) { return [k, cnt[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
     var max = top.length ? top[0][1] : 1;
-    DP.html($('.js-top'), top.length ? h`${top.map(function (x) { return h`<div class="bar"><span class="bar__name">${x[0]}</span><span class="bar__track"><span class="bar__fill" style="width:${Math.round(x[1] / max * 100)}%"></span></span><b class="num">${x[1]}</b></div>`; })}` : h`<p class="muted">Aún no hay ventas hoy.</p>`);
+    DP.html($('.js-top'), top.length ? h`${top.map(function (x, i) { return h`<li class="list-group-item"><div class="d-flex justify-content-between mb-1"><span><b class="text-primary me-2">${i + 1}</b>${x[0]}</span><b class="num">${x[1]}</b></div><div class="progress" style="height:6px" role="progressbar" aria-label="${x[0]}" aria-valuenow="${x[1]}" aria-valuemin="0" aria-valuemax="${max}"><div class="progress-bar" style="${'width:' + Math.round(x[1] / max * 100) + '%'}"></div></div></li>`; })}` : h`<li class="list-group-item text-body-secondary">Aún no hay ventas hoy.</li>`);
     var hrs = {}; sold.forEach(function (o) { var hr = new Date(o.ts).getHours(); hrs[hr] = (hrs[hr] || 0) + o.total; });
     var keys = Object.keys(hrs).map(Number).sort(function (a, b) { return a - b; });
     var hmax = Math.max.apply(null, keys.map(function (k) { return hrs[k]; }).concat([1]));
-    DP.html($('.js-hours'), keys.length ? h`${keys.map(function (k) { return h`<div class="cols__c" title="${DP.money(hrs[k])}"><div class="cols__b" style="height:${Math.round(hrs[k] / hmax * 100)}%"></div>${k}h</div>`; })}` : h`<p class="muted">Sin datos todavía.</p>`);
+    DP.html($('.js-hours'), keys.length ? h`${keys.map(function (k) { return h`<div class="hours__c" title="${DP.money(hrs[k])}"><span class="hours__v num">${'$' + Math.round(hrs[k])}</span><div class="hours__b" style="${'height:' + Math.max(4, Math.round(hrs[k] / hmax * 100)) + '%'}"></div><span>${k}h</span></div>`; })}` : h`<p class="text-body-secondary">Sin datos todavía.</p>`);
     DP.html($('.js-orders'), h`${t.slice().reverse().map(function (o) {
-      var b = { nuevo: 'badge--brand', preparando: 'badge--warn', listo: 'badge--ok', entregado: '' }[o.estado];
-      return h`<tr><td data-l="Folio"><b>#${o.folio}</b></td><td data-l="Hora" class="num">${DP.time(o.ts)}</td><td data-l="Cliente">${o.mesa ? 'Mesa ' + o.mesa : o.cliente}</td>
-        <td data-l="Productos">${o.items.map(function (i) { return i.cant + '× ' + i.nombre; }).join(', ')}</td><td><span class="badge ${b}">${ESTADO_TXT[o.estado]}</span></td><td class="r num"><b>${DP.money(o.total)}</b></td></tr>`;
+      return h`<tr><td><b>#${o.folio}</b></td><td class="num">${DP.time(o.ts)}</td><td>${o.mesa ? 'Mesa ' + o.mesa : o.cliente}</td>
+        <td class="d-none d-md-table-cell small text-body-secondary">${o.items.map(function (i) { return i.cant + '× ' + i.nombre; }).join(', ')}</td><td><span class="${'badge ' + BADGE[o.estado]}">${ESTADO_TXT[o.estado]}</span></td><td class="text-end num"><b>${DP.money(o.total)}</b></td></tr>`;
     })}`);
   }
   function renderProducts() {
     var q = DP.norm($('.js-pq').value);
     var list = prods().filter(function (p) { return !q || DP.norm(p.nombre + p.cat).indexOf(q) >= 0; });
-    DP.html($('.js-prods'), h`${list.map(function (p) {
+    DP.html($('.js-prods'), list.length ? h`${list.map(function (p) {
       var m = p.precio ? Math.round((p.precio - p.costo) / p.precio * 100) : 0;
-      return h`<tr><td><div class="prod-cell">${dishArt(p)}<b>${p.nombre}</b></div></td><td data-l="Categoría">${p.cat}</td><td data-l="Precio" class="r num">${DP.money(p.precio)}</td><td data-l="Costo" class="r num">${DP.money(p.costo)}</td>
-        <td data-l="Margen" class="r"><span class="badge ${m >= 60 ? 'badge--ok' : m >= 40 ? 'badge--warn' : 'badge--bad'}">${m}%</span></td>
-        <td><label class="switch"><input type="checkbox" data-toggle="${p.id}" ${DP.raw(p.disponible ? 'checked' : '')} aria-label="Disponible: ${p.nombre}"><span></span></label></td>
-        <td class="r"><div class="row" style="justify-content:flex-end"><button type="button" class="b b--sm b--icon" data-edit="${p.id}" aria-label="Editar ${p.nombre}">${DP.icon('edit')}</button><button type="button" class="b b--sm b--icon b--bad" data-del="${p.id}" aria-label="Eliminar ${p.nombre}">${DP.icon('trash')}</button></div></td></tr>`;
-    })}`);
+      return h`<tr><td><div class="d-flex align-items-center gap-2"><span class="prod-art">${dishArt(p)}</span><b>${p.nombre}</b></div></td><td class="d-none d-md-table-cell text-body-secondary">${p.cat}</td><td class="text-end num">${DP.money(p.precio)}</td>
+        <td class="text-end d-none d-sm-table-cell"><span class="${'badge ' + (m >= 60 ? 'text-bg-success' : m >= 40 ? 'text-bg-warning' : 'text-bg-danger')}">${m}%</span></td>
+        <td><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" data-toggle="${p.id}" ${DP.raw(p.disponible ? 'checked' : '')} aria-label="${'Disponible: ' + p.nombre}"></div></td>
+        <td class="text-end"><div class="btn-group btn-group-sm"><button type="button" class="btn btn-outline-secondary" data-edit="${p.id}" aria-label="${'Editar ' + p.nombre}">${ICO.edit}</button><button type="button" class="btn btn-outline-danger" data-del="${p.id}" aria-label="${'Eliminar ' + p.nombre}">${ICO.trash}</button></div></td></tr>`;
+    })}` : h`<tr><td colspan="6" class="text-center text-body-secondary py-4">Sin productos con esa búsqueda.</td></tr>`);
   }
   function editProduct(id) {
     var p = prods().filter(function (x) { return x.id === id; })[0] || { nombre: '', cat: CATS[0], precio: '', costo: '', desc: '', tags: [], disponible: true };
-    var body = DP.h`<label class="field"><span>Nombre</span><input class="in" name="nombre" value="${p.nombre}" required></label>
-      <label class="field"><span>Categoría</span><select class="in" name="cat">${CATS.map(function (c) { return h`<option ${DP.raw(c === p.cat ? 'selected' : '')}>${c}</option>`; })}</select></label>
-      <div class="grid grid--2"><label class="field"><span>Precio de venta</span><input class="in" type="number" name="precio" min="0" step="0.5" value="${p.precio}" required></label>
-      <label class="field"><span>Costo</span><input class="in" type="number" name="costo" min="0" step="0.5" value="${p.costo}"></label></div>
-      <label class="field"><span>Descripción</span><input class="in" name="desc" value="${p.desc}"></label>
-      <label class="field"><span>Etiquetas (separadas por coma)</span><input class="in" name="tags" value="${p.tags.join(', ')}" placeholder="Popular, Picante, Nuevo"></label>`;
+    var body = DP.h`<div class="mb-3"><label class="form-label" for="e-n">Nombre</label><input class="form-control" id="e-n" name="nombre" value="${p.nombre}" required></div>
+      <div class="mb-3"><label class="form-label" for="e-c">Categoría</label><select class="form-select" id="e-c" name="cat">${CATS.map(function (c) { return h`<option ${DP.raw(c === p.cat ? 'selected' : '')}>${c}</option>`; })}</select></div>
+      <div class="row g-3 mb-3"><div class="col-6"><label class="form-label" for="e-p">Precio de venta</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" id="e-p" type="number" name="precio" min="0" step="0.5" value="${p.precio}" required></div></div>
+      <div class="col-6"><label class="form-label" for="e-co">Costo</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" id="e-co" type="number" name="costo" min="0" step="0.5" value="${p.costo}"></div></div></div>
+      <div class="mb-3"><label class="form-label" for="e-d">Descripción</label><input class="form-control" id="e-d" name="desc" value="${p.desc}"></div>
+      <div class="mb-1"><label class="form-label" for="e-t">Etiquetas (separadas por coma)</label><input class="form-control" id="e-t" name="tags" value="${p.tags.join(', ')}" placeholder="Popular, Picante, Nuevo"></div>`;
     DP.modal({ title: id ? 'Editar producto' : 'Nuevo producto', body: body, actions: [{ label: 'Cancelar', value: null }, { label: 'Guardar', kind: 'pri', value: function (b) {
       var f = DP.formData(b);
-      if (!f.nombre || f.precio === '' || f.precio < 0) { DP.toast('Completa el nombre y el precio', 'bad'); return false; }
+      $$('.is-invalid', b).forEach(function (x) { x.classList.remove('is-invalid'); });
+      if (!f.nombre) { $('[name=nombre]', b).classList.add('is-invalid'); $('[name=nombre]', b).focus(); return false; }
+      if (f.precio === '' || f.precio < 0) { $('[name=precio]', b).classList.add('is-invalid'); $('[name=precio]', b).focus(); return false; }
       return f;
     } }] }).then(function (f) {
       if (!f) return;
@@ -311,7 +324,7 @@
   function renderQRs() {
     var n = settings().mesas || 12; $('.js-nmesas').value = n;
     var box = $('.js-qrs'), base = location.origin + location.pathname;
-    DP.html(box, h`${Array.from({ length: n }, function (_, i) { return h`<div class="card qr-card"><h3>Mesa ${i + 1}</h3><div class="qr" data-qr="${base + '?mesa=' + (i + 1) + '#menu'}"></div><p class="small muted">Escanea para ver el menú y pedir</p><a class="small" href="${'?mesa=' + (i + 1) + '#menu'}">Probar mesa ${i + 1}</a></div>`; })}`);
+    DP.html(box, h`${Array.from({ length: n }, function (_, i) { return h`<div class="col"><div class="card qr-card h-100 text-center"><div class="card-body"><h3 class="h6">Mesa ${i + 1}</h3><div class="qr" data-qr="${base + '?mesa=' + (i + 1) + '#menu'}"></div><p class="small text-body-secondary mb-1">Escanea para ver el menú y pedir</p><a class="small" href="${'?mesa=' + (i + 1) + '#menu'}">Probar mesa ${i + 1}</a></div></div></div>`; })}`);
     $$('[data-qr]', box).forEach(function (el) { DP.qr(el.dataset.qr, 160).then(function (svg) { el.innerHTML = svg; }); });
   }
   function renderSettings() {
@@ -320,7 +333,7 @@
   }
   function showATab(t) {
     aTab = t;
-    $$('.js-aseg button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === t)); });
+    $$('.js-aseg [data-tab]').forEach(function (b) { var on = b.dataset.tab === t; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); });
     $$('[data-tab-panel]').forEach(function (p) { p.hidden = p.dataset.tabPanel !== t; });
     ({ resumen: renderSummary, productos: renderProducts, mesas: renderQRs, ajustes: renderSettings })[t]();
   }
@@ -331,11 +344,11 @@
   document.addEventListener('click', function (e) {
     var t;
     if ((t = e.target.closest('.js-cats [data-cat]'))) { catSel = t.dataset.cat; renderCats(); renderMenu(); }
-    else if ((t = e.target.closest('.js-menu [data-inc]'))) addToCart(t.dataset.inc, 1);
-    else if ((t = e.target.closest('.js-menu [data-dec]'))) addToCart(t.dataset.dec, -1);
-    else if (e.target.closest('.js-cartbar')) openCart();
+    else if ((t = e.target.closest('.js-menu [data-inc], .js-stars [data-inc], .js-cart-body [data-inc]'))) addToCart(t.dataset.inc, 1);
+    else if ((t = e.target.closest('.js-menu [data-dec], .js-cart-body [data-dec]'))) addToCart(t.dataset.dec, -1);
+    else if ((t = e.target.closest('[data-send]'))) sendOrder(t.dataset.send);
     else if ((t = e.target.closest('[data-move]'))) move(t.dataset.move, t.dataset.to);
-    else if ((t = e.target.closest('.js-kseg [data-col]'))) { $$('.js-kseg button').forEach(function (b) { b.setAttribute('aria-selected', String(b === t)); }); $('.js-kboard').dataset.show = t.dataset.col; }
+    else if ((t = e.target.closest('.js-kseg [data-col]'))) { $$('.js-kseg [data-col]').forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); }); $('.js-kboard').dataset.show = t.dataset.col; }
     else if ((t = e.target.closest('.js-aseg [data-tab]'))) showATab(t.dataset.tab);
     else if (e.target.closest('.js-new')) editProduct(null);
     else if ((t = e.target.closest('[data-edit]'))) editProduct(t.dataset.edit);
@@ -353,7 +366,10 @@
   document.addEventListener('change', function (e) {
     if (e.target.dataset.toggle) { var id = e.target.dataset.toggle, on = e.target.checked; S.update('productos', function (l) { l.forEach(function (x) { if (x.id === id) x.disponible = on; }); return l; }, []); DP.toast(on ? 'Disponible de nuevo' : 'Marcado como agotado'); }
     if (e.target.classList.contains('js-nmesas')) { var n = Math.max(1, Math.min(40, +e.target.value || 1)); S.update('ajustes', function (a) { a.mesas = n; return a; }, {}); renderQRs(); }
+    if (e.target.name === 'tipo') { cartTipo = e.target.value; renderCart(); }
+    if (e.target.dataset.note) S.update('carrito', function (c) { c.forEach(function (l) { if (l.pid === e.target.dataset.note) l.nota = e.target.value; }); return c; }, []);
   });
+  document.addEventListener('input', function (e) { if (e.target.name === 'cliente') e.target.classList.remove('is-invalid'); });
   $('.js-q').addEventListener('input', function (e) { query = e.target.value; renderMenu(); });
   $('.js-pq').addEventListener('input', renderProducts);
   $('.js-settings').addEventListener('submit', function (e) {
@@ -363,15 +379,15 @@
   });
 
   // re-render cuando cambian los datos (también desde otra pestaña)
-  S.on('carrito', function () { renderMenu(); renderCartBar(); });
-  S.on('productos', function () { renderMenu(); renderCartBar(); if (aTab === 'productos') renderProducts(); });
-  S.on('pedidos', function () { renderKitchen(); renderTracking(); if (aTab === 'resumen') renderSummary(); });
+  S.on('carrito', function () { renderMenu(); renderCartBar(); renderCart(); });
+  S.on('productos', function () { renderMenu(); renderStars(); renderCartBar(); renderCart(); if (aTab === 'productos') renderProducts(); });
+  S.on('pedidos', function () { renderKitchen(); renderTracking(); renderStars(); if (aTab === 'resumen') renderSummary(); });
   S.on('misPedidos', renderTracking);
   S.on('ajustes', function () { renderHeader(); renderMenu(); });
   setInterval(renderKitchen, 30e3);
 
   DP.demoBar({ store: S, back: '../../#demos', onReset: function () { renderAll(); } });
-  function renderAll() { renderHeader(); renderCats(); renderMenu(); renderCartBar(); renderTracking(); renderKitchen(); showATab(aTab); }
+  function renderAll() { renderHeader(); renderStars(); renderCats(); renderMenu(); renderCartBar(); renderCart(); renderTracking(); renderKitchen(); showATab(aTab); }
   renderAll();
   DP.router({ home: 'menu', onChange: function (v) { renderCartBar(); if (v === 'admin') showATab(aTab); } });
 })();

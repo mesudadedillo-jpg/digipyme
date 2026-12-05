@@ -1,129 +1,151 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blade &amp; Co · Barbería en Tulancingo | Demo de página web DigiPyme</title>
   <meta name="description" content="Ejemplo de página web de negocio hecha por DigiPyme: barbería con servicios y precios, cotizador de visita, equipo, galería, horario en vivo, ubicación y reservas por WhatsApp.">
-  <meta name="theme-color" content="#16130f">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316130f'/%3E%3Cpath d='M9 22l14-12M9 10l14 12' stroke='%23c99a52' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../_base/base.css">
-  <link rel="stylesheet" href="app.css">
+  <meta name="theme-color" content="#0d0c0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0c0a'/%3E%3Cpath d='M9 22l14-12M9 10l14 12' stroke='%23c99a52' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap-apps.min.css?v=2">
+  <link rel="stylesheet" href="../_base/bs.css?v=2">
+  <link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap nav__in">
-      <a href="#inicio" class="logo" aria-label="Blade and Co, inicio">
+  <nav class="navbar navbar-expand-lg bc-nav" aria-label="Principal">
+    <div class="container">
+      <a href="#inicio" class="navbar-brand logo" aria-label="Blade and Co, inicio">
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 28l16-16M12 12l16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
         <span>Blade <i>&amp;</i> Co</span>
       </a>
-      <nav class="nav__links" id="nav-links" aria-label="Secciones">
-        <a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#galeria">Galería</a><a href="#horario">Horario</a><a href="#ubicacion">Ubicación</a>
-      </nav>
-      <a class="bt bt--brass nav__cta" href="../barberia/#reservar">Reservar</a>
-      <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="offcanvas offcanvas-end bc-off" tabindex="-1" id="menu" aria-labelledby="menu-t">
+        <div class="offcanvas-header"><p class="offcanvas-title h5 mb-0" id="menu-t">Blade &amp; Co</p><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button></div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+            <li class="nav-item"><a class="nav-link" href="#horario">Horario</a></li>
+            <li class="nav-item"><a class="nav-link" href="#preguntas">Preguntas</a></li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0"><a class="btn btn-primary w-100" href="../barberia/#reservar">Reservar cita</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="wrap hero__in">
-        <div class="hero__text">
-          <p class="status js-status"><span class="dot"></span><span class="js-status-txt">Revisando horario…</span></p>
-          <h1>Cortes clásicos,<br><em>estilo de hoy.</em></h1>
-          <p class="lead">Barbería en el centro de Tulancingo. Corte, barba y afeitado a navaja con toalla caliente, sin prisas y con buena plática.</p>
-          <div class="hero__cta">
-            <a class="bt bt--brass" href="#servicios">Arma tu visita</a>
-            <a class="bt bt--line js-wa" data-msg="Hola, quiero reservar una cita en Blade & Co." href="#ubicacion">Reservar por WhatsApp</a>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="status js-status"><span class="dot"></span><span class="js-status-txt">Revisando horario…</span></p>
+            <h1 class="hero__title">Cortes clásicos, <em>estilo de hoy.</em></h1>
+            <p class="lead hero__lead">Barbería en el centro de Tulancingo. Corte, barba y afeitado a navaja con toalla caliente, sin prisas y con buena plática.</p>
+            <div class="d-flex flex-wrap gap-3 my-4">
+              <a class="btn btn-primary btn-lg" href="#servicios">Arma tu visita</a>
+              <a class="btn btn-outline-light btn-lg js-wa" data-msg="Hola, quiero reservar una cita en Blade & Co." href="#horario">Reservar por WhatsApp</a>
+            </div>
+            <div class="row row-cols-3 g-2 facts">
+              <div class="col"><div class="fact"><b>12</b><span>años en el barrio</span></div></div>
+              <div class="col"><div class="fact"><b>3</b><span>barberos</span></div></div>
+              <div class="col"><div class="fact"><b>45</b><span>min por servicio</span></div></div>
+            </div>
           </div>
-          <ul class="hero__facts">
-            <li><b>12</b> años en el barrio</li>
-            <li><b>3</b> barberos</li>
-            <li><b>45</b> min por servicio</li>
-          </ul>
-        </div>
-        <div class="hero__art" aria-hidden="true">
-          <div class="pole"><div class="pole__glass"><div class="pole__stripes"></div></div></div>
-          <div class="chair">
-            <svg viewBox="0 0 240 260"><rect x="40" y="20" width="160" height="110" rx="26" fill="#3a2a1d"/><rect x="54" y="32" width="132" height="86" rx="18" fill="#5a3f2a"/><rect x="24" y="130" width="192" height="44" rx="16" fill="#3a2a1d"/><rect x="10" y="118" width="40" height="18" rx="8" fill="#c99a52"/><rect x="190" y="118" width="40" height="18" rx="8" fill="#c99a52"/><rect x="108" y="174" width="24" height="52" fill="#8d8d8d"/><ellipse cx="120" cy="236" rx="74" ry="14" fill="#8d8d8d"/></svg>
+          <div class="col-lg-6">
+            <div class="arch">
+              <div id="cortes" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000" aria-label="Trabajos recientes">
+                <div class="carousel-inner js-car"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#cortes" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#cortes" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span></button>
+              </div>
+              <div class="pole" aria-hidden="true"><div class="pole__glass"><div class="pole__stripes"></div></div></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="strip" aria-hidden="true"><div class="strip__track"><span>Corte clásico</span><span>✦</span><span>Fade</span><span>✦</span><span>Barba con toalla caliente</span><span>✦</span><span>Afeitado a navaja</span><span>✦</span><span>Diseño de cejas</span><span>✦</span><span>Corte infantil</span><span>✦</span><span>Corte clásico</span><span>✦</span><span>Fade</span><span>✦</span><span>Barba con toalla caliente</span><span>✦</span><span>Afeitado a navaja</span><span>✦</span><span>Diseño de cejas</span><span>✦</span><span>Corte infantil</span><span>✦</span></div></div>
 
     <section class="sec" id="servicios">
-      <div class="wrap">
-        <header class="sec__head"><p class="kicker">Servicios</p><h2>Elige y arma tu visita</h2><p>Marca lo que quieres y te decimos el total y el tiempo. Lo mandas por WhatsApp y te apartamos tu lugar.</p></header>
-        <div class="svc-layout">
-          <ul class="svc-list js-services"></ul>
-          <aside class="ticket" aria-live="polite">
-            <h3>Tu visita</h3>
-            <div class="js-sel"><p class="muted">Aún no eliges servicios.</p></div>
-            <label class="field"><span>Barbero</span><select class="in js-barber"><option value="">Cualquiera disponible</option></select></label>
-            <label class="field"><span>¿Qué día te acomoda?</span><select class="in js-day"></select></label>
-            <div class="ticket__total"><span>Total</span><b class="js-total num">$0</b></div>
-            <p class="muted small js-dur">Duración aproximada: 0 min</p>
-            <a class="bt bt--brass bt--block js-app" href="../barberia/#reservar">Reservar en la app</a>
-            <button class="bt bt--line bt--block js-send" type="button" disabled style="margin-top:10px">Apartar por WhatsApp</button>
-          </aside>
+      <div class="container">
+        <header class="sec-head"><p class="kicker">Servicios</p><h2>Elige y arma tu visita</h2><p>Marca lo que quieres y te decimos el total y el tiempo. Lo mandas por WhatsApp y te apartamos tu lugar.</p></header>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7"><div class="list-group svc-list js-services"></div></div>
+          <div class="col-lg-5">
+            <aside class="card visit" aria-live="polite"><div class="card-body p-4">
+              <h3 class="h4 mb-3">Tu visita</h3>
+              <div class="js-sel mb-3"><p class="text-body-secondary mb-0">Aún no eliges servicios.</p></div>
+              <div class="mb-3"><label class="form-label" for="barb">Barbero</label><select class="form-select js-barber" id="barb"></select></div>
+              <div class="mb-3"><label class="form-label" for="dia">¿Qué día te acomoda?</label><select class="form-select js-day" id="dia"></select></div>
+              <div class="d-flex justify-content-between align-items-baseline visit__total"><span>Total</span><b class="js-total num">$0</b></div>
+              <p class="small text-body-secondary js-dur">Duración aproximada: 0 min</p>
+              <div class="d-grid gap-2"><a class="btn btn-primary btn-lg js-app" href="../barberia/#reservar">Reservar en la app</a><button class="btn btn-outline-light js-send" type="button" disabled>Apartar por WhatsApp</button></div>
+            </div></aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--dark" id="equipo">
-      <div class="wrap">
-        <header class="sec__head"><p class="kicker">Equipo</p><h2>Manos que saben</h2></header>
-        <div class="team js-team"></div>
+    <section class="sec sec--deep" id="equipo">
+      <div class="container">
+        <header class="sec-head"><p class="kicker">Equipo</p><h2>Manos que saben</h2></header>
+        <div class="row row-cols-1 row-cols-md-3 g-4 js-team"></div>
       </div>
     </section>
 
     <section class="sec" id="galeria">
-      <div class="wrap">
-        <header class="sec__head"><p class="kicker">Galería</p><h2>Trabajos recientes</h2><p>Toca una foto para verla en grande.</p></header>
+      <div class="container">
+        <header class="sec-head"><p class="kicker">Galería</p><h2>Trabajos recientes</h2><p>Toca una foto para verla en grande.</p></header>
         <div class="gallery js-gallery"></div>
       </div>
     </section>
 
     <section class="sec sec--paper" id="horario">
-      <div class="wrap two">
-        <div>
-          <p class="kicker">Horario</p><h2>Cuándo encontrarnos</h2>
-          <table class="hours"><caption class="sr">Horario de la semana</caption><tbody class="js-hours"></tbody></table>
-        </div>
-        <div id="ubicacion">
-          <p class="kicker">Ubicación</p><h2>Centro de Tulancingo</h2>
-          <div class="map" role="img" aria-label="Mapa ilustrativo de la ubicación">
-            <svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#e8dcc4"/><path d="M0 90h400M0 190h400M120 0v260M290 0v260" stroke="#fffaf0" stroke-width="18"/><path d="M0 40l400 60" stroke="#fffaf0" stroke-width="10"/><rect x="140" y="110" width="130" height="60" rx="6" fill="#cdbb98"/><circle cx="330" cy="60" r="22" fill="#b9c99a"/><text x="205" y="146" text-anchor="middle" font-size="13" fill="#5a4630" font-family="Georgia,serif">Jardín</text><g transform="translate(290 190)"><circle r="20" fill="#16130f"/><path d="M-7 7l14-14M-7-7l14 14" stroke="#c99a52" stroke-width="3" stroke-linecap="round"/></g></svg>
-          </div>
-          <p><b>Calle Hidalgo 214, Centro, Tulancingo, Hgo.</b><br><span class="muted">A media cuadra del jardín principal. Hay estacionamiento en la calle.</span></p>
-          <div class="row"><a class="bt bt--dark" href="https://www.google.com/maps/search/?api=1&query=Centro+Tulancingo+Hidalgo" target="_blank" rel="noopener">Cómo llegar</a><a class="bt bt--line-dark js-wa" data-msg="Hola, ¿tienen lugar hoy?" href="#horario">¿Hay lugar hoy?</a></div>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6"><div class="card paper-card h-100"><div class="card-body p-4">
+            <p class="kicker">Horario</p><h2>Cuándo encontrarnos</h2>
+            <table class="table table-borderless hours mb-0"><caption class="visually-hidden">Horario de la semana</caption><tbody class="js-hours"></tbody></table>
+          </div></div></div>
+          <div class="col-lg-6" id="ubicacion"><div class="card paper-card h-100"><div class="card-body p-4">
+            <p class="kicker">Ubicación</p><h2>Centro de Tulancingo</h2>
+            <div class="map mb-3" role="img" aria-label="Mapa ilustrativo de la ubicación">
+              <svg viewBox="0 0 400 220"><rect width="400" height="220" fill="#e8dcc4"/><path d="M0 80h400M0 170h400M120 0v220M290 0v220" stroke="#fffaf0" stroke-width="18"/><path d="M0 30l400 60" stroke="#fffaf0" stroke-width="10"/><rect x="140" y="96" width="130" height="58" rx="6" fill="#cdbb98"/><circle cx="330" cy="50" r="22" fill="#b9c99a"/><text x="205" y="130" text-anchor="middle" font-size="13" fill="#5a4630" font-family="Georgia,serif">Jardín</text><g transform="translate(290 170)"><circle r="20" fill="#0d0c0a"/><path d="M-7 7l14-14M-7-7l14 14" stroke="#c99a52" stroke-width="3" stroke-linecap="round"/></g></svg>
+            </div>
+            <p><b>Calle Hidalgo 214, Centro, Tulancingo, Hgo.</b><br><span class="paper-muted">A media cuadra del jardín principal. Hay estacionamiento en la calle.</span></p>
+            <div class="d-flex flex-wrap gap-2"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Tulancingo+Hidalgo" target="_blank" rel="noopener">Cómo llegar</a><a class="btn btn-outline-dark js-wa" data-msg="Hola, ¿tienen lugar hoy?" href="#horario">¿Hay lugar hoy?</a></div>
+          </div></div></div>
         </div>
       </div>
     </section>
 
     <section class="sec" id="preguntas">
-      <div class="wrap narrow">
-        <header class="sec__head"><p class="kicker">Preguntas</p><h2>Antes de venir</h2></header>
-        <div class="faq">
-          <details><summary>¿Necesito cita?</summary><p>No es obligatoria, pero con cita no esperas. Puedes apartar por WhatsApp desde esta página.</p></details>
-          <details><summary>¿Aceptan tarjeta?</summary><p>Sí: efectivo, tarjeta y transferencia.</p></details>
-          <details><summary>¿Atienden niños?</summary><p>Claro. El corte infantil es para menores de 12 años.</p></details>
-          <details><summary>¿Venden productos?</summary><p>Tenemos ceras, aceites y bálsamos para barba de marcas mexicanas.</p></details>
+      <div class="container narrow">
+        <header class="sec-head"><p class="kicker">Preguntas</p><h2>Antes de venir</h2></header>
+        <div class="accordion accordion-flush bc-faq" id="faq">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="false" aria-controls="q1">¿Necesito cita?</button></h3><div id="q1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">No es obligatoria, pero con cita no esperas. Puedes apartar por WhatsApp desde esta página o reservar en la app.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">¿Aceptan tarjeta?</button></h3><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sí: efectivo, tarjeta y transferencia.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">¿Atienden niños?</button></h3><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Claro. El corte infantil es para menores de 12 años.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">¿Venden productos?</button></h3><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Tenemos ceras, aceites y bálsamos para barba de marcas mexicanas.</div></div></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap foot__in">
-      <p><b>Blade &amp; Co</b> · Barbería · Tulancingo, Hidalgo</p>
-      <p class="small">Página de ejemplo hecha por DigiPyme. Negocio ficticio.</p>
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <p class="mb-0"><b>Blade &amp; Co</b> · Barbería · Tulancingo, Hidalgo</p>
+      <p class="small mb-0">Página de ejemplo hecha por DigiPyme. Negocio ficticio.</p>
     </div>
   </footer>
 
   <a class="wa-fab js-wa" data-msg="Hola, quiero reservar una cita en Blade & Co." href="#servicios" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
-  <script src="../_base/base.js"></script>
-  <script src="app.js"></script>
+  <script src="../_base/base.js?v=3"></script>
+  <script src="app.js?v=2"></script>
+  <script src="../../vendor/bootstrap/bootstrap.bundle.min.js?v=1" defer></script>
 </body>
 </html>

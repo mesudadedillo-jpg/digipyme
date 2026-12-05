@@ -81,12 +81,12 @@
 
   /* ---------- avisos ---------- */
   DP.toast = function (msg, type) {
-    var box = DP.$('.toasts');
-    if (!box) { box = document.createElement('div'); box.className = 'toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+    var box = DP.$('.dp-toasts');
+    if (!box) { box = document.createElement('div'); box.className = 'dp-toasts'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
     var t = document.createElement('div');
-    t.className = 'toast' + (type ? ' toast--' + type : '');
+    t.className = 'dp-toast' + (type ? ' dp-toast--' + type : '');
     var ico = type === 'bad' ? '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>' : type === 'ok' ? '<path d="M5 12l5 5L19 7"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>';
-    t.innerHTML = '<svg class="toast__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico + '</svg><span></span><i class="toast__bar" aria-hidden="true"></i>';
+    t.innerHTML = '<svg class="dp-toast__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico + '</svg><span></span><i class="dp-toast__bar" aria-hidden="true"></i>';
     t.querySelector('span').textContent = msg;
     box.appendChild(t);
     while (box.children.length > 3) box.removeChild(box.firstChild);
@@ -98,19 +98,20 @@
   DP.modal = function (o) {
     return new Promise(function (resolve) {
       var d = document.createElement('dialog');
-      d.className = 'modal';
+      d.className = 'dp-modal';
       d.setAttribute('aria-label', o.title || 'Ventana');
       var acts = (o.actions || [{ label: 'Cerrar', value: null }]).map(function (a, i) {
-        return '<button type="button" class="b ' + (a.kind ? 'b--' + a.kind : '') + '" data-i="' + i + '">' + DP.esc(a.label) + '</button>';
+        var bs = { pri: 'btn-primary', ok: 'btn-success', wa: 'btn-wa', bad: 'btn-outline-danger' }[a.kind] || 'btn-outline-secondary';
+        return '<button type="button" class="b ' + (a.kind ? 'b--' + a.kind : '') + ' btn ' + bs + '" data-i="' + i + '">' + DP.esc(a.label) + '</button>';
       }).join('');
-      d.innerHTML = '<form method="dialog" class="modal__head"><h2>' + DP.esc(o.title || '') + '</h2>' +
-        '<button class="b b--ghost b--icon b--sm" value="" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>' +
-        '<div class="modal__body"></div><div class="modal__foot">' + acts + '</div>';
-      var body = d.querySelector('.modal__body');
+      d.innerHTML = '<form method="dialog" class="dp-modal__head"><h2>' + DP.esc(o.title || '') + '</h2>' +
+        '<button class="b b--ghost b--icon b--sm btn-close-dp" value="" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>' +
+        '<div class="dp-modal__body"></div><div class="dp-modal__foot">' + acts + '</div>';
+      var body = d.querySelector('.dp-modal__body');
       if (o.body instanceof Node) body.appendChild(o.body); else if (o.body) DP.html(body, o.body);
       document.body.appendChild(d);
       var result = null;
-      d.querySelector('.modal__foot').addEventListener('click', function (e) {
+      d.querySelector('.dp-modal__foot').addEventListener('click', function (e) {
         var b = e.target.closest('button[data-i]'); if (!b) return;
         var a = o.actions[+b.dataset.i];
         var v = typeof a.value === 'function' ? a.value(body) : a.value;
@@ -151,8 +152,10 @@
         if (show && v.hidden) { v.classList.remove('dp-enter'); void v.offsetWidth; v.classList.add('dp-enter'); clearTimeout(v._dpT); v._dpT = setTimeout(function () { v.classList.remove('dp-enter'); }, 700); }
         v.hidden = !show;
       });
-      DP.$$('.app-tabs a').forEach(function (a) {
-        if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      DP.$$('.app-tabs a, [data-dp-nav] a').forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + name;
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        a.classList.toggle('active', on);
       });
       if (opts.onChange) opts.onChange(name);
       window.scrollTo(0, 0);

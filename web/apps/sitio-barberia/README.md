@@ -8,3 +8,5 @@ Ejemplo del servicio **Páginas web de negocio**: una barbería ficticia del cen
 - Menú móvil, 100 % responsiva, sin librerías.
 
 Para un cliente real: cambiar `WA`, `SERVICIOS`, `BARBEROS` y `HORARIO` en `app.js`, y las fotos de la galería por imágenes `.webp`.
+
+**Diseño (diciembre 2026):** rehecha con Bootstrap 5 como “barbería de autor” (negro carbón, latón y crema, títulos editoriales): navbar con menú lateral (offcanvas) en celular, portada con estado abierto/cerrado en vivo y carrusel de trabajos en marco de arco con poste giratorio, cinta de servicios, servicios en lista con casillas y resumen fijo de la visita (barbero, día, total, duración, reservar en la app o apartar por WhatsApp), equipo en tarjetas, galería en mosaico con vista ampliada, horario y ubicación en tarjetas de papel y preguntas en acordeón.

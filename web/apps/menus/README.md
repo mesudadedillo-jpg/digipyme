@@ -8,3 +8,5 @@ Ejemplo del servicio **Diseño de menús**. Herramienta para armar un menú impr
 - Vista previa tamaño carta en vivo; **Imprimir / Guardar PDF** con márgenes listos; **Compartir** el menú en texto por WhatsApp.
 
 Datos: localStorage `dp:menus:menu`. En celular hay pestañas Editar / Ver menú.
+
+**Diseño (diciembre 2026):** rehecho con Bootstrap 5 como estudio gráfico (papel cálido, tinta y rojo jitomate): editor en acordeón de tres pasos (estilo con tarjetas de plantilla, datos del negocio, platillos en tarjetas por sección con precio en input-group), interruptores para dos columnas y QR, hoja tamaño carta sobre una mesa de corte con animación al cambiar de estilo, pestañas Editar/Ver en celular y barra inferior con Compartir e Imprimir. Los cuatro estilos de menú (noche, pizarra, fresco, mexicano) se conservan.

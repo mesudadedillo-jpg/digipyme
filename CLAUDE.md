@@ -5,7 +5,7 @@ Este repositorio es el material de trabajo de **DigiPyme** (Joshua, Tulancingo, 
 ## Estructura
 
 ```
-web/                      ← lo que se publica (Netlify publica esta carpeta, ver netlify.toml)
+web/                      ← lo que se publica (Netlify y Vercel publican esta carpeta: netlify.toml y vercel.json; si se agrega una redirección, ponerla en web/_redirects y en vercel.json)
   index.html, css/site.css, js/site.js, assets/   sitio principal de DigiPyme (Bootstrap 5 + capa propia)
   vendor/bootstrap/       Bootstrap 5.3 compilado a la medida (herramientas/bootstrap/compilar.sh); no editar a mano
   apps/_base/             base compartida de las apps (base.css, base.js, vendor/)
