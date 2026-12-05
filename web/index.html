@@ -1,155 +1,184 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>DigiPyme | Páginas web, apps y sistemas para tu negocio · Tulancingo</title>
-  <meta name="description" content="DigiPyme crea páginas web, tiendas en línea, apps móviles y de escritorio, sistemas con bases de datos, menús QR y diseño para negocios de Tulancingo y todo México. Te explico todo con calma.">
+  <meta name="description" content="DigiPyme crea páginas web, tiendas en línea, apps móviles y de escritorio, sistemas con bases de datos, menús QR y diseño para negocios de Tulancingo y todo México. Prueba los ejemplos en vivo.">
   <meta name="theme-color" content="#030d22">
   <meta name="author" content="DigiPyme">
-
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="DigiPyme · Impulso digital para tu negocio">
-  <meta property="og:description" content="Páginas web, apps, sistemas, menús QR y diseño a la medida. Platiquemos tu idea sin compromiso.">
+  <meta property="og:description" content="Páginas web, apps, sistemas, menús QR y diseño a la medida. Prueba los ejemplos en vivo y platiquemos tu idea.">
   <meta property="og:image" content="assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-
   <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=4">
-
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css?v=1">
+  <link rel="stylesheet" href="css/site.css?v=1">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "DigiPyme",
-    "slogan": "Impulso digital · Soluciones digitales",
-    "description": "Páginas web, tiendas en línea, apps móviles y de escritorio, sistemas con bases de datos, menús QR y diseño para negocios.",
-    "telephone": "+52 775 360 2078",
-    "image": "assets/img/logo.jpg",
-    "address": { "@type": "PostalAddress", "addressLocality": "Tulancingo", "addressRegion": "Hidalgo", "addressCountry": "MX" },
-    "areaServed": ["Tulancingo", "Hidalgo", "México"],
-    "knowsLanguage": "es"
-  }
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"DigiPyme","slogan":"Impulso digital · Soluciones digitales","description":"Páginas web, tiendas en línea, apps móviles y de escritorio, sistemas con bases de datos, menús QR y diseño para negocios.","telephone":"+52 775 360 2078","image":"assets/img/logo.jpg","address":{"@type":"PostalAddress","addressLocality":"Tulancingo","addressRegion":"Hidalgo","addressCountry":"MX"},"areaServed":["Tulancingo","Hidalgo","México"],"knowsLanguage":"es"}
   </script>
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="visually-hidden-focusable skip" href="#contenido">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ============ ENCABEZADO ============ -->
-  <header class="topbar" id="top">
-    <div class="wrap topbar__in">
-      <a href="#top" class="brand" aria-label="DigiPyme, ir al inicio">
-        <img src="assets/img/mark.webp" alt="" width="44" height="44">
-        <span class="brand__name">Digi<span>Pyme</span></span>
+  <!-- ============ NAVEGACIÓN ============ -->
+  <nav class="navbar navbar-expand-lg fixed-top nav-glass" id="top" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand brand" href="#inicio" aria-label="DigiPyme, ir al inicio">
+        <img src="assets/img/mark.webp" alt="" width="42" height="42">
+        <span>Digi<b>Pyme</b></span>
       </a>
-
-      <nav class="nav" id="menu" aria-label="Navegación principal">
-        <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#demos">Demos</a></li>
-          <li><a href="#negocios">Para tu negocio</a></li>
-          <li><a href="#proceso">Cómo trabajo</a></li>
-          <li><a href="#preguntas">Preguntas</a></li>
-          <li class="nav__cta-mobile"><a class="btn btn--wa" href="#contacto">Escríbeme</a></li>
-        </ul>
-      </nav>
-
-      <a class="btn btn--wa btn--sm topbar__cta" href="#contacto">Escríbeme</a>
-      <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú"><span class="burger"><i></i><i></i><i></i></span></button>
+      <div class="offcanvas offcanvas-end offcanvas-glass" tabindex="-1" id="menu" aria-labelledby="menu-title">
+        <div class="offcanvas-header">
+          <p class="offcanvas-title h5 mb-0" id="menu-title">Menú</p>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1" id="nav-principal">
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#demos">Demos en vivo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#negocios">Para tu negocio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#proceso">Cómo trabajo</a></li>
+            <li class="nav-item"><a class="nav-link" href="#preguntas">Preguntas</a></li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0"><a class="btn btn-wa w-100" data-wa="Hola, me interesan tus servicios para mi negocio." href="#contacto"><svg viewBox="0 0 24 24" class="ic-wa" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbeme</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main id="contenido">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero">
+    <!-- ============ INICIO ============ -->
+    <section class="hero" id="inicio">
       <div class="hero__bg" aria-hidden="true">
-        <span class="aurora aurora--a"></span><span class="aurora aurora--b"></span>
+        <span class="aurora aurora--a"></span><span class="aurora aurora--b"></span><span class="aurora aurora--c"></span>
         <canvas class="hero__fx"></canvas>
         <div class="hero__floor"><i></i></div>
-        <svg class="circuit" viewBox="0 0 600 400" preserveAspectRatio="none">
-          <path d="M0 60 H140 L180 100 H320" /><path d="M0 140 H90 L130 180 H260 L300 140 H420" />
-          <path d="M600 300 H470 L430 260 H300" /><path d="M600 220 H520 L480 180 H380" />
-          <circle cx="320" cy="100" r="5"/><circle cx="420" cy="140" r="5"/><circle cx="300" cy="260" r="5"/><circle cx="380" cy="180" r="5"/>
-        </svg>
       </div>
-      <div class="wrap hero__in">
-        <div class="hero__text">
-          <p class="pill"><span class="dot"></span> Disponible para nuevos proyectos</p>
-          <h1>Tu negocio, <span class="grad">en digital.</span></h1>
-          <p class="hero__term" aria-hidden="true"><span class="hero__prompt">&gt;_</span> creando <span class="js-scramble">páginas web</span><span class="caret"></span></p>
-          <p class="lead">Sitios web, apps y bases de datos a la medida para pequeñas empresas y emprendedores de Tulancingo y todo México. Rápido, profesional y a precio accesible.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#demos">Ver demos en vivo</a>
-            <a class="btn btn--ghost" data-wa="Hola, me interesan tus servicios para mi negocio." href="#contacto">Hablar por WhatsApp</a>
-          </div>
-
-          <nav class="finder" aria-labelledby="finder-label">
-            <p class="finder__label" id="finder-label">¿Qué estás buscando?</p>
-            <div class="finder__chips">
-              <a href="#srv-web" class="chip">Página web</a>
-              <a href="#srv-landing" class="chip">Landing page</a>
-              <a href="#srv-tienda" class="chip">Tienda en línea</a>
-              <a href="#srv-movil" class="chip">App móvil</a>
-              <a href="#srv-escritorio" class="chip">App de escritorio</a>
-              <a href="#srv-webapp" class="chip">App web</a>
-              <a href="#srv-sistema" class="chip">Sistema / inventario</a>
-              <a href="#srv-qr" class="chip">Menú QR</a>
-              <a href="#srv-menus" class="chip">Diseño de menú</a>
-              <a href="#srv-rediseno" class="chip">Rediseño</a>
-              <a href="#srv-marca" class="chip">Logo y marca</a>
-              <a href="#srv-redes" class="chip">Redes y videos</a>
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 hero__text">
+            <p class="pill-live"><span class="dot-live"></span>Disponible para nuevos proyectos</p>
+            <h1>Tu negocio, <span class="text-grad">en digital.</span></h1>
+            <p class="hero__term" aria-hidden="true"><span class="hero__prompt">&gt;_</span> creando <span class="js-scramble">páginas web</span><span class="caret"></span></p>
+            <p class="lead">Sitios web, apps y sistemas a la medida para pequeñas empresas y emprendedores de Tulancingo y todo México. Rápido, profesional y a precio accesible.</p>
+            <div class="d-flex flex-wrap gap-3 hero__actions" data-reveal="up">
+              <a class="btn btn-lg btn-glow magnetic" href="#demos"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar demos en vivo</a>
+              <a class="btn btn-lg btn-outline-light btn-ghost magnetic" data-wa="Hola, me interesan tus servicios para mi negocio." href="#contacto"><svg viewBox="0 0 24 24" class="ic-wa" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Hablar por WhatsApp</a>
             </div>
-          </nav>
+            <nav class="finder glass" aria-labelledby="finder-label" data-reveal="up">
+              <p class="finder__label" id="finder-label">¿Qué estás buscando?</p>
+              <div class="finder__chips">
+              <a href="#srv-web" class="chip-neo">Página web</a>
+              <a href="#srv-landing" class="chip-neo">Landing page</a>
+              <a href="#srv-tienda" class="chip-neo">Tienda en línea</a>
+              <a href="#srv-movil" class="chip-neo">App móvil</a>
+              <a href="#srv-escritorio" class="chip-neo">App de escritorio</a>
+              <a href="#srv-webapp" class="chip-neo">App web</a>
+              <a href="#srv-sistema" class="chip-neo">Sistema / inventario</a>
+              <a href="#srv-qr" class="chip-neo">Menú QR</a>
+              <a href="#srv-menus" class="chip-neo">Diseño de menú</a>
+              <a href="#srv-rediseno" class="chip-neo">Rediseño</a>
+              <a href="#srv-marca" class="chip-neo">Logo y marca</a>
+              <a href="#srv-redes" class="chip-neo">Redes y videos</a>
+              </div>
+            </nav>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero__visual">
+              <div class="halo" aria-hidden="true"></div>
+              <div class="hero-win">
+                <div class="hero-win__bar" aria-hidden="true"><i></i><i></i><i></i><span>demos.digipyme · en vivo</span></div>
+                <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-pause="hover" aria-label="Demos funcionando">
+                  <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="3200">
+                  <img src="apps/sitio-barberia/preview.webp" alt="Página web de la barbería Blade and Co" width="640" height="400" fetchpriority="high" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Blade &amp; Co · Página de negocio<button type="button" class="js-try" data-src="apps/sitio-barberia/" data-name="Blade &amp; Co · Página de negocio">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/landing-gym/preview.webp" alt="Landing de la promoción de Gym Titán" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Gym Titán · Promoción de diciembre<button type="button" class="js-try" data-src="apps/landing-gym/" data-name="Gym Titán · Promoción de diciembre">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/restaurante/preview.webp" alt="Menú digital de El Fogón" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>El Fogón · Menú QR y pedidos<button type="button" class="js-try" data-src="apps/restaurante/" data-name="El Fogón · Menú QR y pedidos">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/menus/preview.webp" alt="Diseñador de menús con estilo negro y dorado" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Diseñador de menús<button type="button" class="js-try" data-src="apps/menus/" data-name="Diseñador de menús">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/rediseno/preview.webp" alt="Comparación antes y después de una página" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Antes y después de un rediseño<button type="button" class="js-try" data-src="apps/rediseno/" data-name="Antes y después de un rediseño">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/barberia/preview.webp" alt="App móvil de la barbería Blade and Co dentro de un celular" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Blade &amp; Co App · Citas y puntos<button type="button" class="js-try" data-src="apps/barberia/" data-name="Blade &amp; Co App · Citas y puntos">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/punto-de-venta/preview.webp" alt="Punto de venta de escritorio de Abarrotes Lupita con una venta en curso" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Abarrotes Lupita · Punto de venta<button type="button" class="js-try" data-src="apps/punto-de-venta/" data-name="Abarrotes Lupita · Punto de venta">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/tienda/preview.webp" alt="Tienda en línea de ropa Nova Boutique con catálogo y filtros" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Nova Boutique · Tienda en línea<button type="button" class="js-try" data-src="apps/tienda/" data-name="Nova Boutique · Tienda en línea">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/cotizador/preview.webp" alt="Panel del cotizador de Obras Ramírez con cotizaciones, seguimiento y gráfica" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Obras Ramírez · Cotizador de servicios<button type="button" class="js-try" data-src="apps/cotizador/" data-name="Obras Ramírez · Cotizador de servicios">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/taller/preview.webp" alt="Sistema del Taller Hernández con órdenes de servicio por estado" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Taller Hernández · Sistema de órdenes<button type="button" class="js-try" data-src="apps/taller/" data-name="Taller Hernández · Sistema de órdenes">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                <div class="carousel-item" data-bs-interval="3200">
+                  <img src="apps/constructor/preview.webp" alt="Editor de marca con vista previa de la página en un celular" width="640" height="400" loading="lazy" decoding="async">
+                  <div class="hero-win__cap"><span class="dot-live"></span>Constructor Visual · Arma tu marca<button type="button" class="js-try" data-src="apps/constructor/" data-name="Constructor Visual · Arma tu marca">Probar <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                </div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span></button>
+                </div>
+              </div>
+              <div class="hero-phone">
+                <video class="hero__video" data-src="assets/video/hero.mp4" poster="assets/video/hero.webp" width="180" height="320" muted loop playsinline preload="none" aria-label="Video corto con ejemplos de páginas web, apps y sistemas"></video>
+              </div>
+              <div class="float-chip fc1"><b>100%</b> funcional</div>
+              <div class="float-chip fc2"><b>Celular</b> y compu</div>
+                          </div>
+          </div>
         </div>
 
-        <div class="hero__visual">
-          <div class="halo" aria-hidden="true"></div>
-          <div class="orbit" aria-hidden="true">
-            <i style="--a:0deg"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/></svg></i>
-            <i style="--a:72deg"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i>
-            <i style="--a:144deg"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></i>
-            <i style="--a:216deg"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></i>
-            <i style="--a:288deg"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></i>
-          </div>
-          <div class="device">
-            <video class="device__screen hero__video" data-src="assets/video/hero.mp4" poster="assets/video/hero.webp" width="280" height="498" muted loop playsinline preload="none" aria-label="Video corto con ejemplos de páginas web, apps y sistemas"></video>
-          </div>
-          <div class="float-card fc1"><b>Funciona</b> en celular y compu</div>
-          <div class="float-card fc2"><b>El código</b> es tuyo</div>
-        </div>
+        <ul class="row row-cols-2 row-cols-lg-4 g-3 stats list-unstyled" aria-label="Por qué trabajar conmigo">
+          <li class="col" data-reveal="up"><div class="stat glass"><b class="text-grad" data-count="11">11</b><span>Demos funcionando en vivo</span></div></li>
+          <li class="col" data-reveal="up"><div class="stat glass"><b class="text-grad" data-count="48" data-suf=" h">48 h</b><span>Entrega de páginas sencillas</span></div></li>
+          <li class="col" data-reveal="up"><div class="stat glass"><b class="text-grad" data-count="100" data-suf="%">100%</b><span>Código limpio y tuyo</span></div></li>
+          <li class="col" data-reveal="up"><div class="stat glass"><b class="text-grad">0</b><span>Plantillas genéricas</span></div></li>
+        </ul>
       </div>
-
-      <ul class="wrap stats" aria-label="Por qué trabajar conmigo">
-        <li><b class="grad" data-count="100" data-suf="%">100%</b><span>Código limpio y tuyo</span></li>
-        <li><b class="grad" data-count="48" data-suf=" h">48 h</b><span>Entrega de páginas sencillas</span></li>
-        <li><b class="grad">&infin;</b><span>Ideas posibles</span></li>
-        <li><b class="grad">0</b><span>Plantillas genéricas</span></li>
-      </ul>
-
       <div class="ticker" role="region" aria-label="Demos funcionando en vivo">
         <div class="ticker__track">
           <ul class="ticker__list">
-            <li><a href="apps/restaurante/">El Fogón <small>Menú QR y pedidos</small></a></li>
-            <li><a href="apps/barberia/">Blade &amp; Co <small>App móvil de citas</small></a></li>
-            <li><a href="apps/punto-de-venta/">Abarrotes Lupita <small>Punto de venta</small></a></li>
-            <li><a href="apps/tienda/">Nova Boutique <small>Tienda en línea</small></a></li>
-            <li><a href="apps/cotizador/">Obras Ramírez <small>Cotizador web</small></a></li>
-            <li><a href="apps/taller/">Taller Hernández <small>Sistema de órdenes</small></a></li>
-            <li><a href="apps/constructor/">Constructor Visual <small>Logo y marca</small></a></li>
-            <li><a href="apps/landing-gym/">Gym Titán <small>Landing con registro</small></a></li>
-            <li><a href="apps/sitio-barberia/">Blade &amp; Co <small>Página web</small></a></li>
-            <li><a href="apps/menus/">Diseñador de menús <small>Imprime tu menú</small></a></li>
+              <li><button type="button" class="js-try" data-src="apps/sitio-barberia/" data-name="Blade &amp; Co · Página de negocio">Blade &amp; Co <small>Página web</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/landing-gym/" data-name="Gym Titán · Promoción de diciembre">Gym Titán <small>Landing page</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/restaurante/" data-name="El Fogón · Menú QR y pedidos">El Fogón <small>Menú QR</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/menus/" data-name="Diseñador de menús">Diseñador de menús <small>Diseño de menú</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/rediseno/" data-name="Antes y después de un rediseño">Antes y después de un rediseño <small>Rediseño</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/barberia/" data-name="Blade &amp; Co App · Citas y puntos">Blade &amp; Co App <small>App móvil</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/punto-de-venta/" data-name="Abarrotes Lupita · Punto de venta">Abarrotes Lupita <small>App de escritorio</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/tienda/" data-name="Nova Boutique · Tienda en línea">Nova Boutique <small>Tienda en línea</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/cotizador/" data-name="Obras Ramírez · Cotizador de servicios">Obras Ramírez <small>App web</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/taller/" data-name="Taller Hernández · Sistema de órdenes">Taller Hernández <small>Sistema</small></button></li>
+              <li><button type="button" class="js-try" data-src="apps/constructor/" data-name="Constructor Visual · Arma tu marca">Constructor Visual <small>Logo y marca</small></button></li>
           </ul>
         </div>
       </div>
@@ -157,96 +186,96 @@
 
     <!-- ============ SERVICIOS ============ -->
     <section class="section" id="servicios">
-      <div class="wrap">
-        <header class="section__head reveal">
+      <div class="container">
+        <header class="section-head" data-reveal="up">
           <p class="eyebrow">¿Qué hago?</p>
           <h2>Servicios digitales para tu negocio</h2>
-          <p>Desde cero o mejorando lo que ya tienes. Elige lo que te interesa y escríbeme con un toque.</p>
+          <p>Desde cero o mejorando lo que ya tienes. Cada servicio tiene un ejemplo funcionando que puedes probar aquí mismo.</p>
         </header>
-        <div class="grid services">
-          <article class="card svc reveal" id="srv-web">
-            <span class="svc__badge">Más popular</span><div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+        <div class="bento">
+          <article class="bento__item svc bento--xl" id="srv-web" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></span><span class="svc__n">01 //</span><span class="badge rounded-pill text-bg-glow">Más popular</span></div>
             <h3>Páginas web de negocio</h3>
             <p>Tu negocio visible en Google: servicios, precios, galería, horario, ubicación y botón de WhatsApp.</p>
             <p class="tags"><span>Negocios locales</span><span>Profesionistas</span><span>SEO</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una página web para mi negocio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/sitio-barberia/">Ver ejemplo</a></div>
+            <button type="button" class="svc__shot js-try" data-src="apps/sitio-barberia/" data-name="Páginas web de negocio" aria-label="Probar ejemplo de Páginas web de negocio"><img src="apps/sitio-barberia/preview.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></button><div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/sitio-barberia/" data-name="Páginas web de negocio"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa una página web para mi negocio." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-landing">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M5 15c-1 1-1.5 3.5-1.5 5.5 2 0 4.5-.5 5.5-1.5M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5z"/><circle cx="15" cy="9" r="1.5"/></svg></div>
+          <article class="bento__item svc " id="srv-landing" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1 1-1.5 3.5-1.5 5.5 2 0 4.5-.5 5.5-1.5M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5z"/><circle cx="15" cy="9" r="1.5"/></svg></span><span class="svc__n">02 //</span></div>
             <h3>Landing pages</h3>
             <p>Una página enfocada en una sola oferta o campaña, con registro de interesados y panel para darles seguimiento.</p>
             <p class="tags"><span>Promociones</span><span>Lanzamientos</span><span>Anuncios</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una landing page." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/landing-gym/">Ver ejemplo</a></div>
+            <div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/landing-gym/" data-name="Landing pages"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa una landing page." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-tienda">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div>
+          <article class="bento__item svc " id="srv-tienda" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11.2L21 8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span><span class="svc__n">03 //</span></div>
             <h3>Tiendas en línea</h3>
             <p>Catálogo con fotos, tallas y precios, carrito y pedidos por WhatsApp. Vendes aunque tu local esté cerrado.</p>
             <p class="tags"><span>Ropa y calzado</span><span>Productos</span><span>Catálogos</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una tienda en línea." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/tienda/">Ver ejemplo</a></div>
+            <div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/tienda/" data-name="Tiendas en línea"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa una tienda en línea." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-movil">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <article class="bento__item svc " id="srv-movil" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span class="svc__n">04 //</span></div>
             <h3>Apps móviles</h3>
             <p>Apps para el celular de tus clientes: citas, membresías, puntos o pedidos. Se instalan desde el navegador.</p>
             <p class="tags"><span>Android</span><span>iPhone</span><span>Citas</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una app móvil para mi negocio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/barberia/">Ver ejemplo</a></div>
+            <div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/barberia/" data-name="Apps móviles"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa una app móvil para mi negocio." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-escritorio">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 8h5M6 11h8"/></svg></div>
+          <article class="bento__item svc " id="srv-escritorio" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M6 8h5M6 11h8"/></svg></span><span class="svc__n">05 //</span></div>
             <h3>Apps de escritorio</h3>
             <p>Programas para la compu del mostrador: punto de venta, inventario y caja. Funcionan incluso sin internet.</p>
             <p class="tags"><span>Windows</span><span>Punto de venta</span><span>Sin internet</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa un programa de escritorio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/punto-de-venta/">Ver ejemplo</a></div>
+            <div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/punto-de-venta/" data-name="Apps de escritorio"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa un programa de escritorio." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-webapp">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <article class="bento__item svc " id="srv-webapp" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span><span class="svc__n">06 //</span></div>
             <h3>Apps web</h3>
             <p>Herramientas que se usan desde el navegador: cotizadores, agendas, seguimiento de clientes y portales.</p>
             <p class="tags"><span>Cotizadores</span><span>Agendas</span><span>Portales</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa una app web." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/cotizador/">Ver ejemplo</a></div>
+            <div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/cotizador/" data-name="Apps web"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa una app web." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-sistema">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <article class="bento__item svc bento--wide" id="srv-sistema" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="svc__n">07 //</span></div>
             <h3>Sistemas y bases de datos</h3>
             <p>Deja la libreta y el Excel: clientes, órdenes, inventario y reportes en orden, en la nube o en tu compu.</p>
             <p class="tags"><span>Inventario</span><span>Órdenes</span><span>Reportes</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa un sistema para controlar mi negocio." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/taller/">Ver ejemplo</a></div>
+            <button type="button" class="svc__shot js-try" data-src="apps/taller/" data-name="Sistemas y bases de datos" aria-label="Probar ejemplo de Sistemas y bases de datos"><img src="apps/taller/preview.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></button><div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/taller/" data-name="Sistemas y bases de datos"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa un sistema para controlar mi negocio." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-qr">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></div>
+          <article class="bento__item svc bento--tall" id="srv-qr" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg></span><span class="svc__n">08 //</span></div>
             <h3>Menús QR y pedidos</h3>
             <p>Tus clientes escanean, ven tu menú y piden desde la mesa. El pedido llega a cocina al instante.</p>
             <p class="tags"><span>Restaurantes</span><span>Cafeterías</span><span>Fondas</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa un menú QR con pedidos." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/restaurante/">Ver ejemplo</a></div>
+            <button type="button" class="svc__shot js-try" data-src="apps/restaurante/" data-name="Menús QR y pedidos" aria-label="Probar ejemplo de Menús QR y pedidos"><img src="apps/restaurante/preview.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></button><div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/restaurante/" data-name="Menús QR y pedidos"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa un menú QR con pedidos." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-menus">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></div>
+          <article class="bento__item svc bento--wide" id="srv-menus" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span class="svc__n">09 //</span></div>
             <h3>Diseño de menús</h3>
             <p>Menús impresos y digitales con tu estilo: elegantes, de pizarra, frescos o mexicanos. Listos para imprimir.</p>
             <p class="tags"><span>Impresos</span><span>Digitales</span><span>Con QR</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa el diseño de mi menú." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/menus/">Ver ejemplo</a></div>
+            <button type="button" class="svc__shot js-try" data-src="apps/menus/" data-name="Diseño de menús" aria-label="Probar ejemplo de Diseño de menús"><img src="apps/menus/preview.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></button><div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/menus/" data-name="Diseño de menús"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa el diseño de mi menú." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-rediseno">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7h5v10H4zM15 7h5v10h-5z"/></svg></div>
+          <article class="bento__item svc " id="srv-rediseno" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h5v10H4zM15 7h5v10h-5z"/></svg></span><span class="svc__n">10 //</span></div>
             <h3>Rediseño y mantenimiento</h3>
             <p>¿Tu página ya se ve vieja o lenta? La rediseño para que cargue rápido, se vea bien en celular y venda más.</p>
             <p class="tags"><span>Rediseño</span><span>Velocidad</span><span>Cambios</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, quiero rediseñar o mejorar mi página." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/rediseno/">Ver ejemplo</a></div>
+            <div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/rediseno/" data-name="Rediseño y mantenimiento"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, quiero rediseñar o mejorar mi página." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-marca">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.2-1.6-.4-1 .3-2.4 1.6-2.4H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></div>
+          <article class="bento__item svc bento--wide" id="srv-marca" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.2-1.6-.4-1 .3-2.4 1.6-2.4H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></span><span class="svc__n">11 //</span></div>
             <h3>Logo, marca y UI/UX</h3>
             <p>Logo, colores, tarjetas e interfaces bonitas y fáciles de usar para que tu marca se vea profesional.</p>
             <p class="tags"><span>Logo</span><span>Colores</span><span>Interfaces</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa diseño de logo o marca." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="apps/constructor/">Ver ejemplo</a></div>
+            <button type="button" class="svc__shot js-try" data-src="apps/constructor/" data-name="Logo, marca y UI/UX" aria-label="Probar ejemplo de Logo, marca y UI/UX"><img src="apps/constructor/preview.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></button><div class="svc__actions"><button type="button" class="btn btn-sm btn-outline-info js-try" data-src="apps/constructor/" data-name="Logo, marca y UI/UX"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar ejemplo</button><a class="link-cta" data-wa="Hola, me interesa diseño de logo o marca." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
-          <article class="card svc reveal" id="srv-redes">
-            <div class="svc__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+          <article class="bento__item svc bento--wide" id="srv-redes" data-reveal="up">
+            <div class="svc__top"><span class="svc__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="svc__n">12 //</span></div>
             <h3>Redes sociales y videos</h3>
             <p>Perfil listo, publicaciones y videos cortos para Reels, TikTok y estados de WhatsApp.</p>
             <p class="tags"><span>Facebook</span><span>Instagram</span><span>TikTok</span></p>
-            <div class="svc__actions"><a class="svc__link" data-wa="Hola, me interesa ayuda con redes sociales o videos." href="#contacto">Quiero esto <span aria-hidden="true">→</span></a><a class="svc__ex" href="#negocios">Ver ejemplo</a></div>
+            <div class="svc__actions"><a class="btn btn-sm btn-outline-info" href="#negocios"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Ver ejemplo</a><a class="link-cta" data-wa="Hola, me interesa ayuda con redes sociales o videos." href="#contacto">Quiero esto <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </article>
         </div>
       </div>
@@ -254,157 +283,145 @@
 
     <!-- ============ DEMOS ============ -->
     <section class="section section--alt" id="demos">
-      <div class="wrap">
-        <header class="section__head reveal">
+      <div class="container">
+        <header class="section-head" data-reveal="up">
           <p class="eyebrow">Demos interactivos</p>
           <h2>Mira lo que puedo hacer</h2>
-          <p>No son imágenes: son ejemplos que funcionan. Pruébalos en vivo desde tu celular.</p>
+          <p>No son imágenes: son ejemplos que funcionan. Pruébalos aquí mismo, en tu celular o en la compu.</p>
         </header>
-        <div class="demo-filter js-demo-filter" role="toolbar" aria-label="Filtrar ejemplos por servicio"></div>
-        <div class="grid demos">
+        <div class="demo-filter js-demo-filter" role="toolbar" aria-label="Filtrar ejemplos por servicio" data-reveal="up"></div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 demos">
           <!-- DEMOS:INICIO (cada demo nueva se agrega aquí, ver CLAUDE.md) -->
-          <article class="card demo reveal" data-tipo="web">
-            <a class="demo__shot" href="apps/sitio-barberia/" aria-label="Ver ejemplo: Blade &amp; Co · Página de negocio">
-              <img src="apps/sitio-barberia/preview.webp" alt="Página web de la barbería Blade and Co" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Página web</span> · Barberías</p>
-            <h3>Blade &amp; Co · Página de negocio</h3>
-            <ul class="demo__list"><li>Horario con “abierto ahora” en vivo</li><li>Arma tu visita y aparta por WhatsApp</li><li>Galería, equipo, mapa y preguntas</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/sitio-barberia/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el ejemplo de página web (Blade & Co) y quiero una así." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="web" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/sitio-barberia/" data-name="Blade &amp; Co · Página de negocio" aria-label="Probar aquí: Blade &amp; Co · Página de negocio"><img src="apps/sitio-barberia/preview.webp" alt="Página web de la barbería Blade and Co" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Página web</span> · Barberías</p>
+                <h3>Blade &amp; Co · Página de negocio</h3>
+                <ul class="demo__list"><li>Horario con “abierto ahora” en vivo</li><li>Arma tu visita y aparta por WhatsApp</li><li>Galería, equipo, mapa y preguntas</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/sitio-barberia/" data-name="Blade &amp; Co · Página de negocio"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/sitio-barberia/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el ejemplo de página web (Blade & Co) y quiero una así." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="landing">
-            <a class="demo__shot" href="apps/landing-gym/" aria-label="Ver ejemplo: Gym Titán · Promoción de diciembre">
-              <img src="apps/landing-gym/preview.webp" alt="Landing de la promoción de Gym Titán" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Landing page</span> · Gimnasios</p>
-            <h3>Gym Titán · Promoción de diciembre</h3>
-            <ul class="demo__list"><li>Cuenta regresiva y planes con descuento</li><li>Registro de interesados</li><li>Panel de prospectos con estados y CSV</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/landing-gym/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el ejemplo de landing (Gym Titán) y quiero una así." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="landing" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/landing-gym/" data-name="Gym Titán · Promoción de diciembre" aria-label="Probar aquí: Gym Titán · Promoción de diciembre"><img src="apps/landing-gym/preview.webp" alt="Landing de la promoción de Gym Titán" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Landing page</span> · Gimnasios</p>
+                <h3>Gym Titán · Promoción de diciembre</h3>
+                <ul class="demo__list"><li>Cuenta regresiva y planes con descuento</li><li>Registro de interesados</li><li>Panel de prospectos con estados y CSV</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/landing-gym/" data-name="Gym Titán · Promoción de diciembre"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/landing-gym/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el ejemplo de landing (Gym Titán) y quiero una así." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="qr">
-            <a class="demo__shot" href="apps/restaurante/" aria-label="Ver ejemplo: El Fogón · Menú QR y pedidos">
-              <img src="apps/restaurante/preview.webp" alt="Menú digital de El Fogón" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Menú QR</span> · Restaurantes</p>
-            <h3>El Fogón · Menú QR y pedidos</h3>
-            <ul class="demo__list"><li>QR por mesa, carrito y pedido a cocina</li><li>Pantalla de cocina en tiempo real</li><li>Ventas del día, productos y QR imprimibles</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/restaurante/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi la demo de El Fogón y quiero algo así para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="qr" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/restaurante/" data-name="El Fogón · Menú QR y pedidos" aria-label="Probar aquí: El Fogón · Menú QR y pedidos"><img src="apps/restaurante/preview.webp" alt="Menú digital de El Fogón" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Menú QR</span> · Restaurantes</p>
+                <h3>El Fogón · Menú QR y pedidos</h3>
+                <ul class="demo__list"><li>QR por mesa, carrito y pedido a cocina</li><li>Pantalla de cocina en tiempo real</li><li>Ventas del día, productos y QR imprimibles</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/restaurante/" data-name="El Fogón · Menú QR y pedidos"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/restaurante/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi la demo de El Fogón y quiero algo así para mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="menus">
-            <a class="demo__shot" href="apps/menus/" aria-label="Ver ejemplo: Diseñador de menús">
-              <img src="apps/menus/preview.webp" alt="Diseñador de menús con estilo negro y dorado" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Diseño de menú</span> · Restaurantes y cafeterías</p>
-            <h3>Diseñador de menús</h3>
-            <ul class="demo__list"><li>Cuatro estilos: noche, pizarra, fresco y mexicano</li><li>Edita platillos y precios en vivo</li><li>Imprime, guarda en PDF o comparte</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/menus/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el ejemplo de diseño de menús y quiero el mío." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="menus" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/menus/" data-name="Diseñador de menús" aria-label="Probar aquí: Diseñador de menús"><img src="apps/menus/preview.webp" alt="Diseñador de menús con estilo negro y dorado" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Diseño de menú</span> · Restaurantes y cafeterías</p>
+                <h3>Diseñador de menús</h3>
+                <ul class="demo__list"><li>Cuatro estilos: noche, pizarra, fresco y mexicano</li><li>Edita platillos y precios en vivo</li><li>Imprime, guarda en PDF o comparte</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/menus/" data-name="Diseñador de menús"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/menus/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el ejemplo de diseño de menús y quiero el mío." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="rediseno">
-            <a class="demo__shot" href="apps/rediseno/" aria-label="Ver ejemplo: Antes y después de un rediseño">
-              <img src="apps/rediseno/preview.webp" alt="Comparación antes y después de una página" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Rediseño</span> · Cualquier negocio</p>
-            <h3>Antes y después de un rediseño</h3>
-            <ul class="demo__list"><li>Compara arrastrando la barra</li><li>Vista en computadora y celular</li><li>Qué mejoró: velocidad, Google y WhatsApp</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/rediseno/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, quiero que revisen mi página para rediseñarla." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="rediseno" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/rediseno/" data-name="Antes y después de un rediseño" aria-label="Probar aquí: Antes y después de un rediseño"><img src="apps/rediseno/preview.webp" alt="Comparación antes y después de una página" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Rediseño</span> · Cualquier negocio</p>
+                <h3>Antes y después de un rediseño</h3>
+                <ul class="demo__list"><li>Compara arrastrando la barra</li><li>Vista en computadora y celular</li><li>Qué mejoró: velocidad, Google y WhatsApp</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/rediseno/" data-name="Antes y después de un rediseño"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/rediseno/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, quiero que revisen mi página para rediseñarla." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="redes">
-            <a class="demo__shot" href="#negocios" aria-label="Ver ejemplo: Videos para redes sociales">
-              <img src="assets/video/comercios.webp" alt="Video promocional vertical para redes" width="432" height="768" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Videos</span> · Todos los giros</p>
-            <h3>Videos para redes sociales</h3>
-            <ul class="demo__list"><li>Videos verticales para Reels, TikTok y estados</li><li>Uno por tipo de negocio</li><li>Con efectos de sonido y tu marca</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="#negocios">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, me interesan videos para las redes de mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="redes" data-reveal="up">
+            <div class="demo__card">
+              <a class="demo__shot" href="#negocios" aria-label="Ver ejemplo: Videos para redes sociales"><img src="assets/video/comercios.webp" alt="Video promocional vertical para redes" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></a>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Videos</span> · Todos los giros</p>
+                <h3>Videos para redes sociales</h3>
+                <ul class="demo__list"><li>Videos verticales para Reels, TikTok y estados</li><li>Uno por tipo de negocio</li><li>Con efectos de sonido y tu marca</li></ul>
+                <div class="demo__actions"><a class="btn btn-sm btn-glow" href="#negocios"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Ver videos</a><a class="link-cta" data-wa="Hola, me interesan videos para las redes de mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="movil">
-            <a class="demo__shot" href="apps/barberia/" aria-label="Ver ejemplo: Blade &amp; Co App · Citas y puntos">
-              <img src="apps/barberia/preview.webp" alt="App móvil de la barbería Blade and Co dentro de un celular" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">App móvil</span> · Barberías y salones</p>
-            <h3>Blade &amp; Co App · Citas y puntos</h3>
-            <ul class="demo__list"><li>Reserva con horarios libres reales</li><li>Mis citas y tarjeta de sellos</li><li>Agenda del barbero, cobro y reportes</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/barberia/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi la app de Blade & Co y quiero una app así para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="movil" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/barberia/" data-name="Blade &amp; Co App · Citas y puntos" aria-label="Probar aquí: Blade &amp; Co App · Citas y puntos"><img src="apps/barberia/preview.webp" alt="App móvil de la barbería Blade and Co dentro de un celular" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">App móvil</span> · Barberías y salones</p>
+                <h3>Blade &amp; Co App · Citas y puntos</h3>
+                <ul class="demo__list"><li>Reserva con horarios libres reales</li><li>Mis citas y tarjeta de sellos</li><li>Agenda del barbero, cobro y reportes</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/barberia/" data-name="Blade &amp; Co App · Citas y puntos"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/barberia/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi la app de Blade & Co y quiero una app así para mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="escritorio">
-            <a class="demo__shot" href="apps/punto-de-venta/" aria-label="Ver ejemplo: Abarrotes Lupita · Punto de venta">
-              <img src="apps/punto-de-venta/preview.webp" alt="Punto de venta de escritorio de Abarrotes Lupita con una venta en curso" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">App de escritorio</span> · Tiendas y abarrotes</p>
-            <h3>Abarrotes Lupita · Punto de venta</h3>
-            <ul class="demo__list"><li>Código de barras, cobro con cambio y ticket</li><li>Inventario, compras y fiado</li><li>Corte de caja y reportes; sin internet</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/punto-de-venta/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el punto de venta de Abarrotes Lupita y quiero uno para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="escritorio" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/punto-de-venta/" data-name="Abarrotes Lupita · Punto de venta" aria-label="Probar aquí: Abarrotes Lupita · Punto de venta"><img src="apps/punto-de-venta/preview.webp" alt="Punto de venta de escritorio de Abarrotes Lupita con una venta en curso" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">App de escritorio</span> · Tiendas y abarrotes</p>
+                <h3>Abarrotes Lupita · Punto de venta</h3>
+                <ul class="demo__list"><li>Código de barras, cobro con cambio y ticket</li><li>Inventario, compras y fiado</li><li>Corte de caja y reportes; sin internet</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/punto-de-venta/" data-name="Abarrotes Lupita · Punto de venta"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/punto-de-venta/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el punto de venta de Abarrotes Lupita y quiero uno para mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="tienda">
-            <a class="demo__shot" href="apps/tienda/" aria-label="Ver ejemplo: Nova Boutique · Tienda en línea">
-              <img src="apps/tienda/preview.webp" alt="Tienda en línea de ropa Nova Boutique con catálogo y filtros" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Tienda en línea</span> · Ropa y boutiques</p>
-            <h3>Nova Boutique · Tienda en línea</h3>
-            <ul class="demo__list"><li>Filtros por talla, color y precio</li><li>Bolsa, cupones y pedido por WhatsApp</li><li>Pedidos con estados e inventario por talla</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/tienda/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi la tienda en línea de Nova Boutique y quiero una para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="tienda" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/tienda/" data-name="Nova Boutique · Tienda en línea" aria-label="Probar aquí: Nova Boutique · Tienda en línea"><img src="apps/tienda/preview.webp" alt="Tienda en línea de ropa Nova Boutique con catálogo y filtros" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Tienda en línea</span> · Ropa y boutiques</p>
+                <h3>Nova Boutique · Tienda en línea</h3>
+                <ul class="demo__list"><li>Filtros por talla, color y precio</li><li>Bolsa, cupones y pedido por WhatsApp</li><li>Pedidos con estados e inventario por talla</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/tienda/" data-name="Nova Boutique · Tienda en línea"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/tienda/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi la tienda en línea de Nova Boutique y quiero una para mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="webapp">
-            <a class="demo__shot" href="apps/cotizador/" aria-label="Ver ejemplo: Obras Ramírez · Cotizador de servicios">
-              <img src="apps/cotizador/preview.webp" alt="Panel del cotizador de Obras Ramírez con cotizaciones, seguimiento y gráfica" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">App web</span> · Construcción y servicios</p>
-            <h3>Obras Ramírez · Cotizador de servicios</h3>
-            <ul class="demo__list"><li>Cotización con catálogo, IVA y anticipo</li><li>PDF con folio y envío por WhatsApp</li><li>El cliente la acepta desde su celular</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/cotizador/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el cotizador de Obras Ramírez y quiero uno para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="webapp" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/cotizador/" data-name="Obras Ramírez · Cotizador de servicios" aria-label="Probar aquí: Obras Ramírez · Cotizador de servicios"><img src="apps/cotizador/preview.webp" alt="Panel del cotizador de Obras Ramírez con cotizaciones, seguimiento y gráfica" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">App web</span> · Construcción y servicios</p>
+                <h3>Obras Ramírez · Cotizador de servicios</h3>
+                <ul class="demo__list"><li>Cotización con catálogo, IVA y anticipo</li><li>PDF con folio y envío por WhatsApp</li><li>El cliente la acepta desde su celular</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/cotizador/" data-name="Obras Ramírez · Cotizador de servicios"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/cotizador/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el cotizador de Obras Ramírez y quiero uno para mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="sistema">
-            <a class="demo__shot" href="apps/taller/" aria-label="Ver ejemplo: Taller Hernández · Sistema de órdenes">
-              <img src="apps/taller/preview.webp" alt="Sistema del Taller Hernández con órdenes de servicio por estado" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Sistema</span> · Talleres y reparaciones</p>
-            <h3>Taller Hernández · Sistema de órdenes</h3>
-            <ul class="demo__list"><li>Órdenes con estados, fotos y pagos</li><li>Refacciones que descuentan inventario</li><li>El cliente sigue su auto y autoriza en línea</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/taller/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el sistema del Taller Hernández y quiero uno para mi negocio." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="sistema" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/taller/" data-name="Taller Hernández · Sistema de órdenes" aria-label="Probar aquí: Taller Hernández · Sistema de órdenes"><img src="apps/taller/preview.webp" alt="Sistema del Taller Hernández con órdenes de servicio por estado" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Sistema</span> · Talleres y reparaciones</p>
+                <h3>Taller Hernández · Sistema de órdenes</h3>
+                <ul class="demo__list"><li>Órdenes con estados, fotos y pagos</li><li>Refacciones que descuentan inventario</li><li>El cliente sigue su auto y autoriza en línea</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/taller/" data-name="Taller Hernández · Sistema de órdenes"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/taller/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el sistema del Taller Hernández y quiero uno para mi negocio." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
-          <article class="card demo reveal" data-tipo="marca">
-            <a class="demo__shot" href="apps/constructor/" aria-label="Ver ejemplo: Constructor Visual · Arma tu marca">
-              <img src="apps/constructor/preview.webp" alt="Editor de marca con vista previa de la página en un celular" width="640" height="400" loading="lazy" decoding="async">
-            </a>
-            <p class="demo__giro"><span class="demo__type">Logo y marca</span> · Todos los giros</p>
-            <h3>Constructor Visual · Arma tu marca</h3>
-            <ul class="demo__list"><li>Logo, colores, letras y botones en vivo</li><li>Vista en celular y PC con revisión de contraste</li><li>Hoja de marca, tarjeta y página para descargar</li></ul>
-            <div class="demo__actions">
-              <a class="btn btn--primary btn--sm" href="apps/constructor/">Ver ejemplo</a>
-              <a class="svc__link" data-wa="Hola, vi el Constructor Visual y quiero ayuda con mi logo y marca." href="#contacto">Quiero algo así <span aria-hidden="true">→</span></a>
+          <article class="col demo" data-tipo="marca" data-reveal="up">
+            <div class="demo__card">
+              <button type="button" class="demo__shot js-try" data-src="apps/constructor/" data-name="Constructor Visual · Arma tu marca" aria-label="Probar aquí: Constructor Visual · Arma tu marca"><img src="apps/constructor/preview.webp" alt="Editor de marca con vista previa de la página en un celular" width="640" height="400" loading="lazy" decoding="async"><span class="demo__live">En vivo</span></button>
+              <div class="demo__body">
+                <p class="demo__giro"><span class="demo__type">Logo y marca</span> · Todos los giros</p>
+                <h3>Constructor Visual · Arma tu marca</h3>
+                <ul class="demo__list"><li>Logo, colores, letras y botones en vivo</li><li>Vista en celular y PC con revisión de contraste</li><li>Hoja de marca, tarjeta y página para descargar</li></ul>
+                <div class="demo__actions"><button type="button" class="btn btn-sm btn-glow js-try" data-src="apps/constructor/" data-name="Constructor Visual · Arma tu marca"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Probar aquí</button><a class="btn btn-sm btn-outline-light" href="apps/constructor/" target="_blank" rel="noopener">Abrir</a><a class="link-cta" data-wa="Hola, vi el Constructor Visual y quiero ayuda con mi logo y marca." href="#contacto">Quiero algo así <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
             </div>
           </article>
           <!-- DEMOS:FIN -->
@@ -413,28 +430,27 @@
     </section>
 
     <!-- ============ PARA TU NEGOCIO ============ -->
-    <section class="section section--alt" id="negocios">
-      <div class="wrap">
-        <header class="section__head reveal">
+    <section class="section" id="negocios">
+      <div class="container">
+        <header class="section-head" data-reveal="up">
           <p class="eyebrow">Para tu negocio</p>
           <h2>Elige tu giro y mira lo que podemos hacer</h2>
           <p>Cada video es un ejemplo de algo que puedo construir para ti.</p>
         </header>
-
-        <div class="biz reveal">
-          <div class="biz__tabs" role="tablist" aria-label="Tipo de negocio"></div>
-          <div class="biz__panel" role="tabpanel" aria-live="polite">
-            <div class="biz__info">
+        <div class="biz glass" data-reveal="up">
+          <div class="nav nav-pills biz__tabs" role="tablist" aria-label="Tipo de negocio"></div>
+          <div class="row g-4 align-items-center biz__panel" role="tabpanel" aria-live="polite">
+            <div class="col-lg-7 biz__info">
               <h3 class="biz__title"></h3>
               <p class="biz__pain"></p>
               <ul class="biz__list checklist"></ul>
               <p class="biz__tags tags"></p>
-              <a class="btn btn--primary biz__cta" href="#contacto">Quiero algo así</a>
+              <a class="btn btn-glow biz__cta" href="#contacto">Quiero algo así</a>
             </div>
-            <div class="biz__media">
-              <div class="device device--sm">
-                <video class="device__screen biz__video" width="250" height="444" playsinline preload="none"></video>
-                <button class="play" type="button" aria-label="Reproducir video de ejemplo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="col-lg-5 biz__media">
+              <div class="phone">
+                <video class="phone__screen biz__video" width="250" height="444" playsinline preload="none"></video>
+                <button class="play" type="button" aria-label="Reproducir video de ejemplo"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
               </div>
             </div>
           </div>
@@ -443,146 +459,213 @@
     </section>
 
     <!-- ============ ESTILOS ============ -->
-    <section class="section" id="estilos">
-      <div class="wrap">
-        <header class="section__head reveal">
+    <section class="section section--alt" id="estilos">
+      <div class="container">
+        <header class="section-head" data-reveal="up">
           <p class="eyebrow">Estilos de diseño</p>
           <h2>¿Con qué estilo te identificas?</h2>
           <p>Es solo un punto de partida: el diseño final se hace con tus colores y tu personalidad.</p>
         </header>
-        <div class="grid styles">
-          <article class="card style reveal" data-style="minimal">
-            <div class="mini mini--minimal" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
-            <h3>Minimalista</h3>
-            <p>Limpio y ordenado. Ideal para despachos, consultorios y tecnología.</p>
-            <a class="svc__link" data-wa="Hola, me gusta el estilo minimalista para mi página." href="#contacto">Me gusta este <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="card style reveal" data-style="natural">
-            <div class="mini mini--natural" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
-            <h3>Natural</h3>
-            <p>Cálido y cercano. Para salud, bienestar, cafeterías y productos naturales.</p>
-            <a class="svc__link" data-wa="Hola, me gusta el estilo natural para mi página." href="#contacto">Me gusta este <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="card style reveal" data-style="elegante">
-            <div class="mini mini--elegante" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
-            <h3>Elegante</h3>
-            <p>Oscuro y sofisticado. Para restaurantes, eventos y marcas premium.</p>
-            <a class="svc__link" data-wa="Hola, me gusta el estilo elegante para mi página." href="#contacto">Me gusta este <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="card style reveal" data-style="vintage">
-            <div class="mini mini--vintage" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
-            <h3>Vintage</h3>
-            <p>Retro y con historia. Para barberías, panaderías y negocios de tradición.</p>
-            <a class="svc__link" data-wa="Hola, me gusta el estilo vintage para mi página." href="#contacto">Me gusta este <span aria-hidden="true">→</span></a>
-          </article>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+          <div class="col" data-reveal="up">
+            <article class="glass style h-100">
+              <div class="mini mini--minimal" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
+              <h3>Minimalista</h3><p>Limpio y ordenado. Ideal para despachos, consultorios y tecnología.</p>
+              <a class="link-cta" data-wa="Hola, me gusta el estilo minimalista para mi página." href="#contacto">Me gusta este <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+          </div>
+          <div class="col" data-reveal="up">
+            <article class="glass style h-100">
+              <div class="mini mini--natural" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
+              <h3>Natural</h3><p>Cálido y cercano. Para salud, bienestar, cafeterías y productos naturales.</p>
+              <a class="link-cta" data-wa="Hola, me gusta el estilo natural para mi página." href="#contacto">Me gusta este <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+          </div>
+          <div class="col" data-reveal="up">
+            <article class="glass style h-100">
+              <div class="mini mini--elegante" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
+              <h3>Elegante</h3><p>Oscuro y sofisticado. Para restaurantes, eventos y marcas premium.</p>
+              <a class="link-cta" data-wa="Hola, me gusta el estilo elegante para mi página." href="#contacto">Me gusta este <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+          </div>
+          <div class="col" data-reveal="up">
+            <article class="glass style h-100">
+              <div class="mini mini--vintage" aria-hidden="true"><i class="m-nav"></i><i class="m-h"></i><i class="m-p"></i><i class="m-btn"></i><i class="m-img"></i></div>
+              <h3>Vintage</h3><p>Retro y con historia. Para barberías, panaderías y negocios de tradición.</p>
+              <a class="link-cta" data-wa="Hola, me gusta el estilo vintage para mi página." href="#contacto">Me gusta este <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ============ PROCESO ============ -->
-    <section class="section section--alt" id="proceso">
-      <div class="wrap">
-        <header class="section__head reveal">
+    <section class="section" id="proceso">
+      <div class="container">
+        <header class="section-head" data-reveal="up">
           <p class="eyebrow">¿Cómo funciona?</p>
           <h2>De idea a realidad en 4 pasos</h2>
         </header>
-        <ol class="steps">
-          <li class="step reveal"><span class="step__n">1</span><h3>Conversamos</h3><p>Me cuentas qué necesitas, para qué y para cuándo. Por WhatsApp o en persona.</p></li>
-          <li class="step reveal"><span class="step__n">2</span><h3>Propuesta</h3><p>Te envío precio, tiempo de entrega y alcance, todo claro y por escrito.</p></li>
-          <li class="step reveal"><span class="step__n">3</span><h3>Desarrollo</h3><p>Te muestro avances constantes y apruebas cada etapa.</p></li>
-          <li class="step reveal"><span class="step__n">4</span><h3>Entrega</h3><p>Lo dejamos publicado, te enseño a usarlo y el soporte posterior va incluido.</p></li>
+        <ol class="tl list-unstyled">
+          <li class="tl__step" data-reveal="up">
+            <span class="tl__n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><b>1</b></span>
+            <div><h3>Conversamos</h3><p>Me cuentas qué necesitas, para qué y para cuándo. Por WhatsApp o en persona.</p></div>
+          </li>
+          <li class="tl__step" data-reveal="up">
+            <span class="tl__n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b>2</b></span>
+            <div><h3>Propuesta</h3><p>Te envío precio, tiempo de entrega y alcance, todo claro y por escrito.</p></div>
+          </li>
+          <li class="tl__step" data-reveal="up">
+            <span class="tl__n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg><b>3</b></span>
+            <div><h3>Desarrollo</h3><p>Te muestro avances constantes y apruebas cada etapa.</p></div>
+          </li>
+          <li class="tl__step" data-reveal="up">
+            <span class="tl__n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1 1-1.5 3.5-1.5 5.5 2 0 4.5-.5 5.5-1.5M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5z"/><circle cx="15" cy="9" r="1.5"/></svg><b>4</b></span>
+            <div><h3>Entrega</h3><p>Lo dejamos publicado, te enseño a usarlo y el soporte posterior va incluido.</p></div>
+          </li>
         </ol>
       </div>
     </section>
 
     <!-- ============ PREGUNTAS ============ -->
-    <section class="section" id="preguntas">
-      <div class="wrap wrap--narrow">
-        <header class="section__head reveal">
+    <section class="section section--alt" id="preguntas">
+      <div class="container narrow">
+        <header class="section-head" data-reveal="up">
           <p class="eyebrow">Preguntas frecuentes</p>
           <h2>Lo que más me preguntan</h2>
         </header>
-        <div class="faq">
-          <details class="reveal"><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites: una página sencilla no cuesta lo mismo que un sistema con inventario. Cuéntame tu idea y te doy una cotización clara, sin compromiso.</p></details>
-          <details class="reveal"><summary>¿Cuánto tiempo tarda?</summary><p>Una página sencilla puede estar lista en 48 horas. Los proyectos más grandes se trabajan por etapas para que veas avances desde el principio.</p></details>
-          <details class="reveal"><summary>No sé nada de tecnología, ¿me puedes ayudar?</summary><p>Claro. Te explico todo con palabras sencillas y te enseño a usar lo que hacemos. No necesitas saber nada técnico.</p></details>
-          <details class="reveal"><summary>¿Necesito dominio y hosting?</summary><p>Para una página web sí. Te ayudo a elegir, comprar y configurar todo, y quedan a tu nombre.</p></details>
-          <details class="reveal"><summary>¿Puedo hacer cambios después?</summary><p>Sí. Puedo dejarte un panel para que actualices precios o información tú mismo, o me pides los cambios cuando los necesites.</p></details>
-          <details class="reveal"><summary>¿Trabajas fuera de Tulancingo?</summary><p>Sí. Trabajo con negocios de cualquier parte de México por WhatsApp y videollamada.</p></details>
-          <details class="reveal"><summary>¿El trabajo es mío?</summary><p>Sí. Al terminar te entrego tu proyecto y el código es tuyo.</p></details>
+        <div class="accordion faq" id="faq">
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq0" aria-expanded="false" aria-controls="faq0">¿Cuánto cuesta?</button></h3>
+              <div id="faq0" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Depende de lo que necesites: una página sencilla no cuesta lo mismo que un sistema con inventario. Cuéntame tu idea y te doy una cotización clara, sin compromiso.</div></div>
+            </div>
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">¿Cuánto tiempo tarda?</button></h3>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Una página sencilla puede estar lista en 48 horas. Los proyectos más grandes se trabajan por etapas para que veas avances desde el principio.</div></div>
+            </div>
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">No sé nada de tecnología, ¿me puedes ayudar?</button></h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Claro. Te explico todo con palabras sencillas y te enseño a usar lo que hacemos. No necesitas saber nada técnico.</div></div>
+            </div>
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">¿Necesito dominio y hosting?</button></h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Para una página web sí. Te ayudo a elegir, comprar y configurar todo, y quedan a tu nombre.</div></div>
+            </div>
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">¿Puedo hacer cambios después?</button></h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sí. Puedo dejarte un panel para que actualices precios o información tú mismo, o me pides los cambios cuando los necesites.</div></div>
+            </div>
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">¿Trabajas fuera de Tulancingo?</button></h3>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sí. Trabajo con negocios de cualquier parte de México por WhatsApp y videollamada.</div></div>
+            </div>
+            <div class="accordion-item" data-reveal="up">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">¿El trabajo es mío?</button></h3>
+              <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Sí. Al terminar te entrego tu proyecto y el código es tuyo.</div></div>
+            </div>
         </div>
       </div>
     </section>
 
     <!-- ============ CONTACTO ============ -->
     <section class="section section--contact" id="contacto">
-      <div class="wrap contact">
-        <div class="contact__text reveal">
-          <p class="eyebrow">Contacto</p>
-          <h2>¿Tienes un proyecto en mente?</h2>
-          <p class="lead">Platiquemos sin compromiso. Te envío una propuesta personalizada en menos de 24 horas.</p>
-          <a class="btn btn--wa btn--lg" data-wa="Hola, me gustaría platicar sobre un proyecto para mi negocio." href="https://wa.me/527753602078" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" class="ic-wa"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-            Escríbeme por WhatsApp
-          </a>
-          <p class="contact__alt">775 360 2078 · Tulancingo, Hidalgo</p>
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 contact__text" data-reveal="up">
+            <p class="eyebrow">Contacto</p>
+            <h2>¿Tienes un proyecto en mente?</h2>
+            <p class="lead">Platiquemos sin compromiso. Te envío una propuesta personalizada en menos de 24 horas.</p>
+            <a class="btn btn-lg btn-wa magnetic" data-wa="Hola, me gustaría platicar sobre un proyecto para mi negocio." href="https://wa.me/527753602078" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ic-wa" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escríbeme por WhatsApp</a>
+            <p class="contact__alt">775 360 2078 · Tulancingo, Hidalgo</p>
+          </div>
+          <div class="col-lg-6" data-reveal="up">
+            <form class="glass form neon needs-validation" id="form" novalidate>
+              <h3>Cuéntame tu idea</h3>
+              <div class="mb-3">
+                <label class="form-label" for="f-nombre">Tu nombre</label>
+                <input class="form-control" id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej. Laura" required minlength="2">
+                <div class="invalid-feedback">Escribe tu nombre para poder saludarte.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="f-giro">Tu negocio</label>
+                <select class="form-select" id="f-giro" name="giro"><option value="">Elige una opción</option></select>
+              </div>
+              <fieldset class="mb-3">
+                <legend class="form-label fs-6">¿Qué necesitas? <small class="text-body-secondary">(puedes elegir varias)</small></legend>
+                <div class="d-flex flex-wrap gap-2">
+                <input type="checkbox" class="btn-check" name="necesita" id="n0" value="Página web" autocomplete="off"><label class="btn btn-sm btn-pill" for="n0">Página web</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n1" value="Tienda en línea" autocomplete="off"><label class="btn btn-sm btn-pill" for="n1">Tienda en línea</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n2" value="App para celular" autocomplete="off"><label class="btn btn-sm btn-pill" for="n2">App para celular</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n3" value="Sistema / inventario" autocomplete="off"><label class="btn btn-sm btn-pill" for="n3">Sistema / inventario</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n4" value="Menú QR" autocomplete="off"><label class="btn btn-sm btn-pill" for="n4">Menú QR</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n5" value="Logo o diseño" autocomplete="off"><label class="btn btn-sm btn-pill" for="n5">Logo o diseño</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n6" value="Redes o videos" autocomplete="off"><label class="btn btn-sm btn-pill" for="n6">Redes o videos</label>
+                <input type="checkbox" class="btn-check" name="necesita" id="n7" value="No estoy seguro" autocomplete="off"><label class="btn btn-sm btn-pill" for="n7">No estoy seguro</label>
+                </div>
+              </fieldset>
+              <div class="mb-3">
+                <label class="form-label" for="f-msg">Cuéntame un poco más <small class="text-body-secondary">(opcional)</small></label>
+                <textarea class="form-control" id="f-msg" name="mensaje" rows="3" placeholder="Ej. Tengo una taquería y quiero que me encuentren en Google"></textarea>
+              </div>
+              <button class="btn btn-wa w-100 btn-lg" type="submit"><svg viewBox="0 0 24 24" class="ic-wa" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar por WhatsApp</button>
+              <p class="form__note">Se abrirá WhatsApp con tu mensaje listo. Tú decides si lo envías.</p>
+            </form>
+          </div>
         </div>
-
-        <form class="form card reveal" id="form" novalidate>
-          <h3>Cuéntame tu idea</h3>
-          <div class="field">
-            <label for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" placeholder="Ej. Laura" required>
-          </div>
-          <div class="field">
-            <label for="f-giro">Tu negocio</label>
-            <select id="f-giro" name="giro">
-              <option value="">Elige una opción</option>
-            </select>
-          </div>
-          <fieldset class="field">
-            <legend>¿Qué necesitas? <small>(puedes elegir varias)</small></legend>
-            <div class="checks">
-              <label><input type="checkbox" name="necesita" value="Página web"><span>Página web</span></label>
-              <label><input type="checkbox" name="necesita" value="Tienda en línea"><span>Tienda en línea</span></label>
-              <label><input type="checkbox" name="necesita" value="App para celular"><span>App</span></label>
-              <label><input type="checkbox" name="necesita" value="Sistema / inventario"><span>Sistema</span></label>
-              <label><input type="checkbox" name="necesita" value="Menú QR"><span>Menú QR</span></label>
-              <label><input type="checkbox" name="necesita" value="Logo o diseño"><span>Diseño</span></label>
-              <label><input type="checkbox" name="necesita" value="Redes o videos"><span>Redes</span></label>
-              <label><input type="checkbox" name="necesita" value="No estoy seguro"><span>No estoy seguro</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="f-msg">Cuéntame un poco más <small>(opcional)</small></label>
-            <textarea id="f-msg" name="mensaje" rows="3" placeholder="Ej. Tengo una taquería y quiero que me encuentren en Google"></textarea>
-          </div>
-          <p class="form__error" role="alert" hidden>Escribe tu nombre para poder saludarte.</p>
-          <button class="btn btn--wa btn--block" type="submit">Enviar por WhatsApp</button>
-          <p class="form__note">Se abrirá WhatsApp con tu mensaje listo. Tú decides si lo envías.</p>
-        </form>
       </div>
     </section>
   </main>
 
   <!-- ============ PIE ============ -->
   <footer class="footer">
-    <div class="wrap footer__in">
-      <div class="footer__brand">
-        <a href="#top" class="brand"><img src="assets/img/mark.webp" alt="" width="40" height="40" loading="lazy"><span class="brand__name">Digi<span>Pyme</span></span></a>
-        <p>Impulso digital · Soluciones digitales<br>Hecho con código y café en Tulancingo.</p>
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5">
+          <a href="#inicio" class="brand"><img src="assets/img/mark.webp" alt="" width="40" height="40" loading="lazy"><span>Digi<b>Pyme</b></span></a>
+          <p class="footer__txt">Impulso digital · Soluciones digitales<br>Hecho con código y café en Tulancingo.</p>
+        </div>
+        <nav class="col-md-7 footer__nav" aria-label="Enlaces del pie">
+          <a href="#servicios">Servicios</a><a href="#demos">Demos</a><a href="#negocios">Para tu negocio</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+        </nav>
       </div>
-      <nav aria-label="Enlaces del pie">
-        <a href="#servicios">Servicios</a><a href="#demos">Demos</a><a href="#negocios">Para tu negocio</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
-      </nav>
       <p class="footer__copy">© <span id="year">2026</span> DigiPyme · Tulancingo, Hidalgo</p>
     </div>
   </footer>
 
-  <a class="fab" href="https://wa.me/527753602078" data-wa="Hola, vi tu página y me gustaría platicar sobre un proyecto." target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-  </a>
+  <a class="fab" href="https://wa.me/527753602078" data-wa="Hola, vi tu página y me gustaría platicar sobre un proyecto." target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 24 24" class="ic-wa" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+  <button type="button" class="to-top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="js/app.js?v=4" defer></script>
+  <!-- ============ PROBAR DEMO AQUÍ ============ -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModal-t" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-centered">
+      <div class="modal-content demo-modal">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="demoModal-t"><span class="dot-live"></span><span class="js-dm-name">Demo</span></h2>
+          <div class="btn-group btn-group-sm ms-auto me-2 d-none d-md-inline-flex" role="group" aria-label="Tamaño de la vista">
+            <button type="button" class="btn btn-outline-info js-dm-dev active" data-dev="pc" aria-pressed="true">Computadora</button>
+            <button type="button" class="btn btn-outline-info js-dm-dev" data-dev="cel" aria-pressed="false">Celular</button>
+          </div>
+          <a class="btn btn-sm btn-outline-light me-2 js-dm-open" href="#" target="_blank" rel="noopener">Abrir aparte</a>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="dm-stage js-dm-stage">
+            <div class="dm-loader js-dm-loader" aria-hidden="true"><span class="spinner"></span>Cargando demo…</div>
+            <iframe class="js-dm-frame" title="Demo en vivo" loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <p class="small text-body-secondary mb-0">Es una demo real: lo que cambies se guarda en este navegador.</p>
+          <a class="btn btn-wa btn-sm js-dm-wa" href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ic-wa" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quiero algo así</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div class="toast toast-glass js-toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3500"><div class="toast-body js-toast-body"></div></div>
+  </div>
+
+  <script src="js/site.js?v=1" defer></script>
 </body>
 </html>

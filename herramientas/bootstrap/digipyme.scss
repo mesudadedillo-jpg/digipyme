@@ -1,0 +1,61 @@
+// DigiPyme · Bootstrap 5.3 a la medida (solo lo que usa el sitio y las apps)
+// Compilar: bash herramientas/bootstrap/compilar.sh
+$primary: #1e7bff;
+$info: #22d3ee;
+$success: #2ee6c5;
+$warning: #fbbf24;
+$danger: #fb7185;
+$dark: #030d22;
+$body-bg-dark: #030d22;
+$body-color-dark: #eaf2ff;
+$body-secondary-color-dark: #9db0d1;
+$border-color-dark: rgba(120, 170, 255, .16);
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$headings-font-family: "Poppins", system-ui, sans-serif;
+$headings-font-weight: 700;
+$border-radius: .75rem;
+$border-radius-lg: 1.25rem;
+$border-radius-xl: 1.75rem;
+$btn-border-radius: 999px;
+$btn-border-radius-lg: 999px;
+$btn-border-radius-sm: 999px;
+$btn-font-weight: 600;
+$enable-shadows: false;
+$enable-negative-margins: true;
+$link-decoration: none;
+$min-contrast-ratio: 4.5;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+// Solo las utilidades que se usan (el CSS pesa mucho menos)
+$dp-keep: ("display", "flex-wrap", "flex-direction", "gap", "margin", "margin-top", "margin-bottom", "margin-start", "margin-end", "padding", "align-items", "justify-content", "position", "top", "bottom", "start", "translate-middle", "width", "height", "color", "font-size", "font-weight", "text-align");
+$dp-utils: ();
+@each $k, $v in $utilities { @if index($dp-keep, $k) { $dp-utils: map-merge($dp-utils, ($k: map-merge($v, ("responsive": false)))); } }
+$utilities: $dp-utils;
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/carousel";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
