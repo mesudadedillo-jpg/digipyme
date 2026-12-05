@@ -66,7 +66,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
   - [x] `sitio-barberia` · Blade & Co (página, “barbería de autor”)
   - [x] `landing-gym` · Gym Titán (póster deportivo lima)
   - [x] `menus` · Diseñador de menús (estudio gráfico)
-  - [ ] `rediseno` · Antes y después
+  - [x] `rediseno` · Antes y después (futurista DigiPyme)
 
 ## Fase 2 · Refinamiento (cuando la Fase 1 esté completa)
 - [ ] Revisar cada app a 360 px y con teclado; corregir lo que se vea apretado o confuso

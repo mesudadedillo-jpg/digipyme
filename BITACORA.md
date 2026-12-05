@@ -131,3 +131,8 @@
 - Se ocultó el estudio hasta el primer render (clase `boot`) porque el llenado del editor provocaba un salto de diseño (CLS 0.75).
 - Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (plantilla, columnas, QR, nombre con HTML escapado, agregar/editar/quitar platillo con precio decimal, nueva sección, subir y borrar sección, compartir por WhatsApp, vista en celular, persistencia tras recarga) sin errores.
 - Lighthouse (celular · PC): 98/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Antes y después rehecha con Bootstrap
+- Con el lenguaje futurista de DigiPyme: comparador en marco de navegador/teléfono con manija de neón y barra de dirección, selector de dispositivo (btn-group), puntajes que suben con barras animadas al hacer scroll, tabla de cambios y nuevo formulario “Revisar mi página” (validación de Bootstrap, preocupaciones con btn-check, WhatsApp armado). Las dos páginas de ejemplo (2011 y rediseño) se conservan.
+- Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (comparador, cambio a celular, puntajes animados, validación y mensaje de WhatsApp) sin errores.
+- Lighthouse (celular · PC): 98/100/100/100 · 100/100/100/100.
