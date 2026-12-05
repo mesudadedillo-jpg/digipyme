@@ -112,3 +112,9 @@
 - Pruebas: recorrido.py sin errores; recorrido Playwright propio en celular y PC (filtros, búsqueda con HTML escapado, agregar/quitar, agotado, carrito con nota escapada, validación de nombre, envío a cocina, cocina en otra pestaña con avance de estados reflejado en el seguimiento, WhatsApp, CSV, alta/edición/disponible/borrado de producto con validación, QR por mesa, ajustes, mesa por QR, cerrado y reinicio) sin errores; las otras 10 apps siguen sin errores ni desbordes y el Constructor pasa su recorrido.
 - Lighthouse El Fogón (celular · PC): 97/100/100/100 · 100/100/100/100 (#admin 96–97 · 100).
 - Siguiente: rehacer `barberia` con Bootstrap.
+
+## 2026-12-05 · Blade & Co (página) rehecha con Bootstrap
+- Concepto “barbería de autor”: negro carbón, latón y crema con títulos tipo Didot. Navbar con menú lateral en celular, portada con estado abierto/cerrado en vivo y carrusel de trabajos en marco de arco con poste de barbería animado, cinta de servicios, servicios como lista con casillas y resumen de visita fijo (barbero, día, total, duración, enlace a la app con los servicios elegidos y WhatsApp), equipo en tarjetas, galería en mosaico con vista ampliada, horario y ubicación en tarjetas de papel, preguntas en acordeón de Bootstrap.
+- Base: se volvieron a incluir acordeón y carrusel en el Bootstrap de apps; regla en `bs.css` que quita el `backdrop-filter` de una navbar con offcanvas en celular (si no, el menú lateral se desborda).
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright a 360, 390 y 1366 px (menú lateral, cotizador de visita con total y duración, enlace a la app, mensaje de WhatsApp, galería con “Lo quiero”, acordeón, carrusel, horario de hoy) sin errores.
+- Lighthouse (celular · PC): 97/100/100/100 · 100/100/100/100.

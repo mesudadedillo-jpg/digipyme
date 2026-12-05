@@ -27,10 +27,9 @@
   /* enlaces de WhatsApp */
   $$('.js-wa').forEach(function (a) { a.href = DP.wa(WA, a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
 
-  /* menú móvil */
-  var burger = $('.nav__burger'), links = $('#nav-links');
-  burger.addEventListener('click', function () { var o = links.classList.toggle('is-open'); burger.setAttribute('aria-expanded', String(o)); });
-  links.addEventListener('click', function (e) { if (e.target.closest('a')) { links.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); } });
+  /* menú lateral: se cierra al elegir una sección */
+  $('#menu').addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]') && window.bootstrap) { var oc = bootstrap.Offcanvas.getInstance($('#menu')); if (oc) oc.hide(); } });
+  window.addEventListener('scroll', function () { $('.bc-nav').classList.toggle('is-scrolled', window.scrollY > 20); }, { passive: true });
 
   /* abierto ahora */
   function status() {
@@ -51,12 +50,12 @@
   var today = new Date().getDay();
   DP.html($('.js-hours'), h`${[1, 2, 3, 4, 5, 6, 0].map(function (d) {
     var r = HORARIO[d];
-    return h`<tr class="${d === today ? 'is-today' : ''}"><td>${DIAS[d]}${d === today ? ' (hoy)' : ''}</td><td>${r ? fmtH(r[0]) + ' – ' + fmtH(r[1]) : 'Cerrado'}</td></tr>`;
+    return h`<tr class="${d === today ? 'is-today' : ''}"><td>${DIAS[d]}${d === today ? h` <span class="badge text-bg-dark">hoy</span>` : ''}</td><td class="text-end num">${r ? fmtH(r[0]) + ' – ' + fmtH(r[1]) : 'Cerrado'}</td></tr>`;
   })}`);
 
   /* servicios y cotizador de visita */
   DP.html($('.js-services'), h`${SERVICIOS.map(function (s) {
-    return h`<li class="svc"><label><input type="checkbox" value="${s.id}"><b>${s.n}</b><span class="price num">${DP.money(s.p).replace('.00', '')}</span><small>${s.d} · ${s.m} min</small></label></li>`;
+    return h`<label class="list-group-item list-group-item-action svc"><input class="form-check-input" type="checkbox" value="${s.id}"><span class="svc__txt"><b>${s.n}</b><small>${s.d} · ${s.m} min</small></span><span class="svc__price num">${DP.money(s.p).replace('.00', '')}</span></label>`;
   })}`);
   DP.html($('.js-barber'), h`<option value="">Cualquiera disponible</option>${BARBEROS.map(function (b) { return h`<option>${b.n}</option>`; })}`);
   var days = []; for (var i = 0; i < 7; i++) { var dt = new Date(); dt.setDate(dt.getDate() + i); if (HORARIO[dt.getDay()]) days.push(dt); }
@@ -67,7 +66,8 @@
   function calc() {
     var sel = SERVICIOS.filter(function (s) { return $('.js-services input[value="' + s.id + '"]').checked; });
     var total = sel.reduce(function (a, s) { return a + s.p; }, 0), mins = sel.reduce(function (a, s) { return a + s.m; }, 0);
-    DP.html($('.js-sel'), sel.length ? h`<ul>${sel.map(function (s) { return h`<li><span>${s.n}</span><span class="num">${DP.money(s.p)}</span></li>`; })}</ul>` : h`<p class="muted">Aún no eliges servicios.</p>`);
+    DP.html($('.js-sel'), sel.length ? h`<ul class="list-unstyled visit__list mb-0">${sel.map(function (s) { return h`<li><span>${s.n}</span><span class="num">${DP.money(s.p)}</span></li>`; })}</ul>` : h`<p class="text-body-secondary mb-0">Aún no eliges servicios.</p>`);
+    $$('.js-services .svc').forEach(function (l) { l.classList.toggle('active', l.querySelector('input').checked); });
     $('.js-total').textContent = DP.money(total);
     $('.js-dur').textContent = 'Duración aproximada: ' + (mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min');
     $('.js-send').disabled = !sel.length;
@@ -87,7 +87,7 @@
   /* equipo */
   DP.html($('.js-team'), h`${BARBEROS.map(function (b) {
     var ini = b.n.split(' ').map(function (x) { return x[0]; }).join('');
-    return h`<article class="member"><div class="member__face" style="background:${b.c};color:${b.fg || '#16130f'}">${ini}</div><h3>${b.n}</h3><p>${b.d}</p><div class="tags">${b.t.map(function (t) { return h`<span>${t}</span>`; })}</div></article>`;
+    return h`<div class="col"><article class="card member h-100 text-center lift"><div class="card-body p-4"><div class="member__face" style="${'background:' + b.c + ';color:' + (b.fg || '#16130f')}">${ini}</div><h3 class="h4">${b.n}</h3><p class="text-body-secondary">${b.d}</p><div class="d-flex flex-wrap justify-content-center gap-1">${b.t.map(function (t) { return h`<span class="badge rounded-pill brass-pill">${t}</span>`; })}</div></div></article></div>`;
   })}`);
 
   /* galería (ilustraciones generadas) */
@@ -116,7 +116,8 @@
       '<ellipse cx="110" cy="110" rx="50" ry="64" fill="#e2b98f"/>' + hair + extra +
       '<rect x="0" y="241" width="220" height="34" fill="rgba(0,0,0,.45)"/><text x="12" y="263" font-family="Georgia,serif" font-size="14" fill="#fff">' + DP.esc(s.t) + '</text></svg>');
   }
-  DP.html($('.js-gallery'), h`${STY.map(function (s, i) { return h`<button type="button" data-i="${i}" aria-label="Ver foto: ${s.t}">${art(s)}</button>`; })}`);
+  DP.html($('.js-gallery'), h`${STY.map(function (s, i) { return h`<button type="button" data-i="${i}" aria-label="${'Ver foto: ' + s.t}">${art(s)}</button>`; })}`);
+  DP.html($('.js-car'), h`${STY.map(function (s, i) { return h`<div class="${'carousel-item' + (i ? '' : ' active')}">${art(s)}</div>`; })}`);
   $('.js-gallery').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var s = STY[+b.dataset.i];

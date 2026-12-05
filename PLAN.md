@@ -63,7 +63,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
   - [ ] `cotizador` · Obras Ramírez
   - [ ] `taller` · Taller Hernández
   - [ ] `constructor` · Constructor Visual
-  - [ ] `sitio-barberia` · Blade & Co (página)
+  - [x] `sitio-barberia` · Blade & Co (página, “barbería de autor”)
   - [ ] `landing-gym` · Gym Titán
   - [ ] `menus` · Diseñador de menús
   - [ ] `rediseno` · Antes y después
