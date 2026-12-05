@@ -64,3 +64,24 @@
 - Pruebas: recorrido.py sin errores ni desbordes (también 360 y 768 px); recorrido Playwright propio en celular y PC (recepción con validación y WhatsApp, escape de HTML, flujo completo de 6 etapas, bloqueo sin diagnóstico, refacción descuenta inventario, foto, autorización desde el portal en otra pestaña con aviso, pago con validación, cobro y entrega, impresión, cancelación que regresa piezas, búsqueda, recibir vehículo existente, CRUD de refacciones con entradas, cliente + vehículo, reportes y reinicio) sin errores de consola. Se corrigió que guardar un campo de la orden repintara la vista y borrara lo que se empezaba a escribir en otro.
 - Lighthouse (celular · PC): taller 99/100/100/100 · 100/100/100/100 (orden, recibir, refacciones 100, clientes, reportes y portal: todas 99–100 en celular y 100 en PC, accesibilidad 100).
 - Siguiente: `constructor` (Constructor Visual, marca y UI/UX).
+
+## 2026-12-05 · Constructor Visual (`constructor`)
+- Nueva app **Constructor Visual** (marca y UI/UX; identidad de estudio de diseño: papel con retícula, tinta, violeta y coral, muestras de color como firma). Con ella **los 12 servicios del sitio ya tienen su ejemplo**.
+- Cliente: 10 plantillas por giro + desde cero; editor con logo (17 símbolos/iniciales, 6 formas o logo propio con extracción de colores), 12 paletas y colores libres con revisión de contraste AA y “Arreglar contraste”, 7 estilos de letra del sistema, botones (forma, relleno, sombra), secciones (activar/ordenar) y textos (servicios con precio, razones, horario, ubicación, WhatsApp). Vista previa en vivo celular/PC en iframe aislado, deshacer/rehacer, guardado automático, descarga de la página en HTML de un archivo.
+- Hoja de marca imprimible: logo en 4 versiones (SVG, PNG, PNG blanco), colores con HEX/RGB/contraste, letras, botones, tarjeta de presentación 9 × 5 cm frente y vuelta.
+- Envío a DigiPyme con validación → folio CV-###, WhatsApp a 775 360 2078 con el resumen armado; panel **Estudio** con KPIs, filtros, búsqueda, CSV, detalle con vista previa, estados, notas internas, WhatsApp al cliente según estado y “abrir copia en el editor”.
+- Sitio: tarjeta en demos (filtro “Logo y marca”) y “Ver ejemplo” en el servicio Logo, marca y UI/UX; `/ejemplos/constructor.html` redirige a la app.
+- Pruebas: recorrido.py sin errores ni desbordes; recorrido Playwright propio en celular y PC (plantilla, escape de HTML, símbolo, paletas, HEX inválido, contraste bajo y arreglo, letras, botones, secciones, servicios/razones, deshacer/rehacer, recarga, vista PC escalada, logo propio con colores, descargas HTML/SVG/PNG, envío con validaciones, aviso en vivo en el estudio en otra pestaña, estados, notas, CSV, copia al editor, duplicar/renombrar/borrar, reinicio) sin errores de consola. Se corrigió que rehacer se perdiera tras deshacer.
+- Lighthouse (celular · PC): inicio 97/100/100/100 · 100/100/100/100; editor 98 · 100; hoja de marca 99 · 100; estudio 98 · 100 (accesibilidad 100 en todas).
+- Siguiente: rediseño futurista del sitio principal (pedido de Joshua), luego `consultorio`.
+
+## 2026-12-05 · Rediseño futurista del sitio principal (pedido de Joshua)
+- Joshua pidió un sitio más futurista y con animaciones acordes a lo que se promociona. Se rehízo la capa visual sin cambiar el contenido:
+  - Inicio: aurora de luz animada, retícula de neón en perspectiva que avanza, red de partículas conectadas que reacciona al cursor (se pausa fuera de pantalla), título con degradado en movimiento, terminal que “decodifica” los servicios (páginas web, tiendas, apps, menús QR, puntos de venta…), teléfono con inclinación 3D, halo giratorio y órbita de íconos de servicios, contadores que suben.
+  - Cinta “demos en vivo” que corre con enlaces a las 10 apps (se pausa al pasar el mouse o con el teclado).
+  - Encabezado en cápsula de vidrio, subrayado de neón en el menú, barra de progreso de lectura.
+  - Tarjetas de vidrio con luz que sigue al cursor y borde de neón giratorio, servicios numerados (01 // … 12 //) con íconos en tres tonos, demos con barrido de escáner y etiqueta “Pruébalo en vivo”, títulos con destello al aparecer, apariciones con desenfoque escalonado, línea del proceso que se llena y enciende cada paso, formulario con borde de neón vivo, botones con brillo.
+  - Todo se desactiva con “reducir movimiento”; la luz del cursor y la inclinación solo con mouse.
+- Pruebas: sin errores de consola ni desbordes a 360, 390, 768 y 1366 px; menú móvil revisado.
+- Lighthouse del sitio (celular · PC): 100/100/100/100 · 100/100/100/100.
+- Siguiente: `consultorio` (Consultorio Dr. García).
