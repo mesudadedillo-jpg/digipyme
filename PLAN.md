@@ -24,7 +24,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 | Tiendas en línea (`srv-tienda`) | `tienda` · Nova Boutique | hecho |
 | Apps web (`srv-webapp`) | `cotizador` · Obras Ramírez | hecho |
 | Sistemas y bases de datos (`srv-sistema`) | `taller` · Taller Hernández | hecho |
-| Logo, marca y UI/UX (`srv-marca`) | `constructor` | pendiente |
+| Logo, marca y UI/UX (`srv-marca`) | `constructor` · Constructor Visual | hecho |
 
 - [x] `restaurante` · **El Fogón**: menú QR por mesa, carrito, pedidos a cocina en tiempo real, pantalla de cocina, ventas del día, productos, QR imprimibles
 - [x] `sitio-barberia` · **Blade & Co** (página web): abierto/cerrado en vivo, arma tu visita → WhatsApp, equipo, galería con vista ampliada, horario, mapa, preguntas
@@ -36,7 +36,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
 - [x] `tienda` · **Nova Boutique**: catálogo con filtros (categoría, talla, color, precio), ficha con galería y tallas, carrito, pedido por WhatsApp; panel de inventario por talla, pedidos y estados
 - [x] `cotizador` · **Cotizador de servicios** (Obras Ramírez) (app web): arma cotizaciones con conceptos e IVA, folio, PDF imprimible, envío por WhatsApp, historial y estado (enviada/aceptada/rechazada), catálogo de conceptos
 - [x] `taller` · **Taller Hernández** (sistema con base de datos): clientes, equipos/vehículos, órdenes de servicio con estados, refacciones usadas (inventario), seguimiento público por folio, fotos (imagen local), aviso por WhatsApp, reportes del mes; README con el esquema de tablas para Supabase
-- [ ] `constructor` · **Constructor Visual** (marca y UI/UX): el cliente elige colores, tipografía, logo (texto o imagen local), secciones y estilo de botones; vista previa en vivo celular/PC; plantillas por giro; envía el resumen por WhatsApp y descarga el HTML
+- [x] `constructor` · **Constructor Visual** (marca y UI/UX): el cliente elige colores, tipografía, logo (texto o imagen local), secciones y estilo de botones; vista previa en vivo celular/PC; plantillas por giro; envía el resumen por WhatsApp y descarga el HTML
 - [ ] `consultorio` · **Consultorio Dr. García**: agenda por especialidad, ficha del paciente con historial, receta imprimible, recordatorios
 - [ ] `gimnasio` · **Gym Titán App**: socios, membresías y vencimientos, entrada con código/QR, pagos, rutinas, vista del socio
 - [ ] `cursos` · **Academia Digital**: cursos y lecciones, avance, exámenes, certificado imprimible, panel del maestro
