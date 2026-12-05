@@ -207,3 +207,109 @@ body.has-tabs .toasts { bottom: calc(90px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   Base v2 · lenguaje visual y de movimiento común (diciembre 2026)
+   Cada app conserva su paleta (--brand, --accent, --bg…); aquí se
+   define cómo se mueven y responden las cosas.
+   ========================================================= */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.3, 1.4, .5, 1); --glow-brand: 0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent), 0 10px 26px -10px color-mix(in srgb, var(--brand) 70%, transparent); }
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--brand) 40%, transparent) transparent; }
+::selection { background: color-mix(in srgb, var(--brand) 28%, transparent); }
+
+/* barra de demo: franja DigiPyme futurista */
+.demo-bar { background: linear-gradient(90deg, #020a1c, #061733 50%, #020a1c); border-bottom: 1px solid rgba(34, 211, 238, .28); box-shadow: 0 6px 18px -10px rgba(34, 211, 238, .45); }
+.demo-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #22d3ee, #2ee6c5, transparent); background-size: 200% 100%; animation: dpScan 6s linear infinite; }
+@keyframes dpScan { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.demo-bar__live { width: 8px; height: 8px; border-radius: 50%; background: #2ee6c5; box-shadow: 0 0 10px #2ee6c5; animation: dpBlink 2s ease-in-out infinite; flex: none; }
+@keyframes dpBlink { 50% { opacity: .35; } }
+.demo-bar button { transition: background .2s, border-color .2s; }
+.demo-bar button:hover { background: rgba(34, 211, 238, .14); border-color: #22d3ee; }
+.demo-bar a:hover { color: #a5f3fc; }
+
+/* entrada de cada vista y de su contenido (escalonado) */
+.dp-enter { animation: dpView .42s var(--ease) both; }
+.dp-enter > * { animation: dpUp .5s var(--ease) both; }
+.dp-enter > *:nth-child(2) { animation-delay: .05s; } .dp-enter > *:nth-child(3) { animation-delay: .1s; } .dp-enter > *:nth-child(4) { animation-delay: .15s; } .dp-enter > *:nth-child(n+5) { animation-delay: .2s; }
+@keyframes dpView { from { opacity: .35; } }
+@keyframes dpUp { from { opacity: .35; transform: translateY(14px); } }
+.dp-enter .grid > * { animation: dpUp .45s var(--ease) both; }
+.dp-enter .grid > *:nth-child(2) { animation-delay: .04s; } .dp-enter .grid > *:nth-child(3) { animation-delay: .08s; } .dp-enter .grid > *:nth-child(4) { animation-delay: .12s; } .dp-enter .grid > *:nth-child(n+5) { animation-delay: .16s; }
+
+/* superficies */
+.card, .kpi { transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.kpi { position: relative; overflow: hidden; }
+.kpi::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--brand), var(--accent)); opacity: .85; }
+.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.kpi__value { letter-spacing: -.02em; }
+
+/* botones: brillo, elevación y onda */
+.b { position: relative; isolation: isolate; transition: transform .15s var(--ease), background .2s, box-shadow .25s var(--ease), border-color .2s, color .2s; }
+.b:hover { transform: translateY(-1px); }
+.b:active { transform: scale(.96); }
+.b--pri { background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 88%, #fff), var(--brand) 55%, color-mix(in srgb, var(--brand) 82%, #000)); }
+.b--pri:hover { box-shadow: var(--glow-brand); background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 80%, #000)); }
+.dp-ripple-box { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; }
+.dp-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .18; transform: scale(0); animation: dpRipple .6s var(--ease) forwards; }
+@keyframes dpRipple { to { transform: scale(1); opacity: 0; } }
+
+/* campos: foco con resplandor de la marca */
+.in { transition: border-color .2s, box-shadow .25s var(--ease), background .2s; }
+.in:hover:not(:focus) { border-color: color-mix(in srgb, var(--brand) 35%, var(--line)); }
+.in:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent), 0 6px 20px -12px color-mix(in srgb, var(--brand) 60%, transparent); }
+.switch span { transition: background .25s var(--ease); }
+.switch span::after { transition: transform .3s var(--spring); }
+
+/* chips y segmentos */
+.chip { transition: background .2s, color .2s, border-color .2s, transform .15s var(--ease), box-shadow .2s; position: relative; isolation: isolate; }
+.chip:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); transform: translateY(-1px); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--ink) 70%, transparent); }
+.seg button { position: relative; isolation: isolate; transition: background .2s, color .2s, box-shadow .25s var(--ease); }
+
+/* pestañas: vidrio e indicador */
+.app-tabs a { position: relative; isolation: isolate; transition: background .2s, color .2s; }
+@media (min-width: 721px) {
+  .app-tabs a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--brand); transform: scaleX(0); transition: transform .3s var(--ease); }
+  .app-tabs a[aria-current="page"]::after { transform: scaleX(1); }
+}
+@media (max-width: 720px) {
+  .app-tabs { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
+  .app-tabs a svg { transition: transform .3s var(--spring); }
+  .app-tabs a[aria-current="page"] svg { transform: translateY(-2px) scale(1.08); }
+}
+.app-top { backdrop-filter: saturate(140%); }
+
+/* tablas */
+.tbl tbody tr { transition: background .15s; }
+.tbl tbody tr:hover { background: color-mix(in srgb, var(--brand) 5%, transparent); }
+
+/* ventanas: resorte en PC y hoja que sube en celular */
+.modal[open] { animation: dpPop .32s var(--spring); }
+@keyframes dpPop { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+dialog.modal::backdrop { backdrop-filter: blur(4px); animation: dpFade .25s ease; }
+@keyframes dpFade { from { opacity: 0; } }
+@media (max-width: 640px) {
+  .modal[open] { animation: dpSheet .34s var(--ease); }
+  .modal__head::before { content: ""; position: absolute; left: 50%; top: 6px; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--line); }
+}
+@keyframes dpSheet { from { transform: translateY(40%); opacity: .4; } }
+
+/* avisos con ícono y barra de tiempo */
+.toast { position: relative; overflow: hidden; backdrop-filter: blur(10px); animation: dpToast .35s var(--spring); transition: opacity .25s, transform .25s; }
+.toast.is-out { opacity: 0; transform: translateY(10px) scale(.97); }
+.toast__i { width: 20px; height: 20px; flex: none; }
+.toast__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, .45); transform-origin: 0 50%; animation: dpBar 2.8s linear forwards; }
+@keyframes dpToast { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+@keyframes dpBar { to { transform: scaleX(0); } }
+
+/* estados vacíos y barras */
+.empty svg { animation: dpFloat 4s ease-in-out infinite; }
+@keyframes dpFloat { 50% { transform: translateY(-6px); } }
+.bar__fill { transform-origin: 0 50%; animation: dpGrow .8s var(--ease) both; }
+.cols__b { transform-origin: 50% 100%; animation: dpRise .7s var(--ease) both; }
+@keyframes dpGrow { from { transform: scaleX(0); } }
+@keyframes dpRise { from { transform: scaleY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-enter, .dp-enter > *, .dp-enter .grid > * { animation: none !important; }
+}
