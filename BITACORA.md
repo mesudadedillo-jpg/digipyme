@@ -136,3 +136,6 @@
 - Con el lenguaje futurista de DigiPyme: comparador en marco de navegador/teléfono con manija de neón y barra de dirección, selector de dispositivo (btn-group), puntajes que suben con barras animadas al hacer scroll, tabla de cambios y nuevo formulario “Revisar mi página” (validación de Bootstrap, preocupaciones con btn-check, WhatsApp armado). Las dos páginas de ejemplo (2011 y rediseño) se conservan.
 - Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (comparador, cambio a celular, puntajes animados, validación y mensaje de WhatsApp) sin errores.
 - Lighthouse (celular · PC): 98/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Vercel
+- El proyecto nuevo de Vercel daba 404 porque buscaba el sitio en la raíz del repositorio. Se agregó `vercel.json` (sin compilación, publica `web/`, mismas redirecciones y cabeceras que Netlify).

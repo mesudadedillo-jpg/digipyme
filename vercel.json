@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "web",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/contacto.html", "destination": "/#contacto", "permanent": true },
+    { "source": "/detalle-minimalista.html", "destination": "/#estilos", "permanent": true },
+    { "source": "/detalle-natural.html", "destination": "/#estilos", "permanent": true },
+    { "source": "/detalle-elegante.html", "destination": "/#estilos", "permanent": true },
+    { "source": "/detalle-vintage.html", "destination": "/#estilos", "permanent": true },
+    { "source": "/ejemplos/restaurante.html", "destination": "/apps/restaurante/", "permanent": true },
+    { "source": "/ejemplos/mexicana.html", "destination": "/apps/restaurante/", "permanent": true },
+    { "source": "/ejemplos/constructor.html", "destination": "/apps/constructor/", "permanent": true },
+    { "source": "/ejemplos/ropa.html", "destination": "/apps/tienda/", "permanent": true },
+    { "source": "/ejemplos/zapatos.html", "destination": "/apps/tienda/", "permanent": true },
+    { "source": "/ejemplos/barberia.html", "destination": "/apps/barberia/", "permanent": true },
+    { "source": "/ejemplos/:path*", "destination": "/#demos", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
+    { "source": "/css/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/js/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/apps/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ]
+}
