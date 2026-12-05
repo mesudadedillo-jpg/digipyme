@@ -1,49 +1,61 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diseñador de menús · Demo DigiPyme</title>
   <meta name="description" content="Ejemplo del servicio de diseño de menús de DigiPyme: elige un estilo, escribe tus platillos y precios, y descarga tu menú listo para imprimir o compartir.">
-  <meta name="theme-color" content="#1b1a17">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Cpath d='M10 7h12v18H10z' fill='none' stroke='%23d4a94f' stroke-width='2'/%3E%3Cpath d='M13 12h6M13 16h6M13 20h4' stroke='%23d4a94f' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../_base/base.css">
-  <link rel="stylesheet" href="app.css">
+  <meta name="theme-color" content="#1f1b16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d9480f'/%3E%3Cpath d='M10 7h12v18H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M13 12h6M13 16h6M13 20h4' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap-apps.min.css?v=2">
+  <link rel="stylesheet" href="../_base/bs.css?v=2">
+  <link rel="stylesheet" href="app.css?v=2">
 </head>
-<body>
-  <header class="app-top no-print">
-    <a class="app-brand" href="#" aria-label="Diseñador de menús"><span class="app-brand__logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span>Diseñador de menús</span></a>
-    <div class="seg mob-tabs" role="tablist" aria-label="Vista">
-      <button type="button" role="tab" data-pane="edit" aria-selected="true">Editar</button>
-      <button type="button" role="tab" data-pane="view" aria-selected="false">Ver menú</button>
+<body class="boot">
+  <nav class="navbar studio-nav no-print" aria-label="Diseñador de menús">
+    <div class="container-fluid px-3 gap-2">
+      <a class="navbar-brand brand" href="#" aria-label="Diseñador de menús"><span class="brand__logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg></span><span>Estudio de menús</span></a>
+      <div class="nav nav-pills mob-tabs" role="tablist" aria-label="Vista">
+        <button class="nav-link active" type="button" role="tab" data-pane="edit" aria-selected="true">Editar</button>
+        <button class="nav-link" type="button" role="tab" data-pane="view" aria-selected="false">Ver menú</button>
+      </div>
+      <div class="d-flex gap-2 top-actions">
+        <button class="btn btn-sm btn-outline-light js-wa-share" type="button">Compartir</button>
+        <button class="btn btn-sm btn-primary js-print" type="button">Imprimir / PDF</button>
+      </div>
     </div>
-    <div class="top-actions">
-      <button class="b b--sm js-wa-share" type="button">Compartir</button>
-      <button class="b b--pri b--sm js-print" type="button">Imprimir / PDF</button>
-    </div>
-  </header>
+  </nav>
 
   <main class="studio" data-pane="edit">
     <aside class="editor no-print" aria-label="Editor del menú">
-      <section class="ed-block">
-        <h2>Estilo</h2>
-        <div class="tpls js-tpls" role="radiogroup" aria-label="Plantilla"></div>
-        <div class="row" style="margin-top:12px">
-          <label class="row small"><span class="switch"><input type="checkbox" class="js-cols"><span></span></span> Dos columnas</label>
-          <label class="row small"><span class="switch"><input type="checkbox" class="js-qr"><span></span></span> Código QR</label>
+      <div class="accordion ed-acc" id="ed">
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ed1" aria-expanded="true" aria-controls="ed1"><span class="step">1</span>Estilo</button></h2>
+          <div id="ed1" class="accordion-collapse collapse show"><div class="accordion-body">
+            <div class="row row-cols-4 g-2 js-tpls" role="radiogroup" aria-label="Plantilla"></div>
+            <div class="d-flex flex-wrap gap-4 mt-3">
+              <div class="form-check form-switch m-0"><input class="form-check-input js-cols" type="checkbox" role="switch" id="sw-cols"><label class="form-check-label" for="sw-cols">Dos columnas</label></div>
+              <div class="form-check form-switch m-0"><input class="form-check-input js-qr" type="checkbox" role="switch" id="sw-qr"><label class="form-check-label" for="sw-qr">Código QR</label></div>
+            </div>
+          </div></div>
         </div>
-      </section>
-      <section class="ed-block">
-        <h2>Tu negocio</h2>
-        <label class="field"><span>Nombre</span><input class="in" data-k="negocio"></label>
-        <label class="field"><span>Frase o eslogan</span><input class="in" data-k="eslogan"></label>
-        <label class="field"><span>Pie del menú</span><input class="in" data-k="pie" placeholder="Ej. Pregunta por nuestros platillos del día"></label>
-        <label class="field"><span>WhatsApp para pedidos</span><input class="in" data-k="whatsapp" inputmode="tel"></label>
-      </section>
-      <section class="ed-block">
-        <div class="row row--between"><h2>Platillos</h2><button class="b b--sm js-add-sec" type="button">+ Sección</button></div>
-        <div class="js-secs"></div>
-      </section>
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ed2" aria-expanded="false" aria-controls="ed2"><span class="step">2</span>Tu negocio</button></h2>
+          <div id="ed2" class="accordion-collapse collapse"><div class="accordion-body">
+            <div class="mb-3"><label class="form-label" for="k-neg">Nombre</label><input class="form-control" id="k-neg" data-k="negocio"></div>
+            <div class="mb-3"><label class="form-label" for="k-esl">Frase o eslogan</label><input class="form-control" id="k-esl" data-k="eslogan"></div>
+            <div class="mb-3"><label class="form-label" for="k-pie">Pie del menú</label><input class="form-control" id="k-pie" data-k="pie" placeholder="Ej. Pregunta por nuestros platillos del día"></div>
+            <div><label class="form-label" for="k-wa">WhatsApp para pedidos</label><input class="form-control" id="k-wa" data-k="whatsapp" inputmode="tel"></div>
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ed3" aria-expanded="true" aria-controls="ed3"><span class="step">3</span>Platillos y precios</button></h2>
+          <div id="ed3" class="accordion-collapse collapse show"><div class="accordion-body">
+            <div class="js-secs d-grid gap-3"></div>
+            <button class="btn btn-outline-primary w-100 mt-3 js-add-sec" type="button">+ Agregar sección</button>
+          </div></div>
+        </div>
+      </div>
     </aside>
 
     <section class="viewer" aria-label="Vista previa del menú">
@@ -51,7 +63,8 @@
     </section>
   </main>
 
-  <script src="../_base/base.js"></script>
-  <script src="app.js"></script>
+  <script src="../_base/base.js?v=3"></script>
+  <script src="app.js?v=2"></script>
+  <script src="../../vendor/bootstrap/bootstrap.bundle.min.js?v=1" defer></script>
 </body>
 </html>

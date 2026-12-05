@@ -125,3 +125,9 @@
 - Base: los SVG dentro de botones, insignias y pestañas tienen tamaño por defecto; `.table-responsive` es contenedor posicionado (los textos solo para lectores dentro de tablas ensanchaban la página en celular).
 - Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (reloj, periodo de planes, plan elegido en el formulario, validaciones, registro con HTML escapado, WhatsApp, aparición en el panel abierto en otra pestaña, filtros, cambio de estado, CSV, acordeón) sin errores.
 - Lighthouse (celular · PC): landing 98/100/100/100 · 100/100/100/100; panel 96/100/100/100 · 100/100/100/100.
+
+## 2026-12-05 · Diseñador de menús rehecho con Bootstrap
+- Concepto “estudio gráfico”: papel cálido, tinta y rojo jitomate. Navbar oscura, editor en acordeón de 3 pasos (tarjetas de plantilla con btn-check, interruptores, datos del negocio, secciones como tarjetas con platillos y precio en input-group), hoja carta sobre mesa de corte con animación al cambiar de estilo; en celular pestañas Editar/Ver y barra inferior de acciones. Se conservaron los 4 estilos del menú.
+- Se ocultó el estudio hasta el primer render (clase `boot`) porque el llenado del editor provocaba un salto de diseño (CLS 0.75).
+- Pruebas: recorrido.py sin errores ni desbordes; Playwright en celular y PC (plantilla, columnas, QR, nombre con HTML escapado, agregar/editar/quitar platillo con precio decimal, nueva sección, subir y borrar sección, compartir por WhatsApp, vista en celular, persistencia tras recarga) sin errores.
+- Lighthouse (celular · PC): 98/100/100/100 · 100/100/100/100.

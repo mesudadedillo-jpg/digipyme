@@ -65,7 +65,7 @@ El sitio tiene 12 servicios y cada uno debe tener su botón **Ver ejemplo**. Pri
   - [ ] `constructor` · Constructor Visual
   - [x] `sitio-barberia` · Blade & Co (página, “barbería de autor”)
   - [x] `landing-gym` · Gym Titán (póster deportivo lima)
-  - [ ] `menus` · Diseñador de menús
+  - [x] `menus` · Diseñador de menús (estudio gráfico)
   - [ ] `rediseno` · Antes y después
 
 ## Fase 2 · Refinamiento (cuando la Fase 1 esté completa)
